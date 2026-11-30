@@ -8,6 +8,15 @@ public enum SurfaceRole: Sendable {
     case focus
 }
 
+public extension Theme {
+    /// The fill for a control (a field, a key, a chip). Under the ruled
+    /// finish a control takes the tone it is not sitting on: the card colour
+    /// on the ground, the ground inside a card. Otherwise the control colour.
+    func controlFill(inCard: Bool) -> Color {
+        finish == .ruled && inCard ? colors.background : colors.surfaceControl
+    }
+}
+
 public extension View {
     /// Fills the view's background for `role` and draws the edge the theme's
     /// finish calls for. The one place a card's fill and edge are decided, so
@@ -39,11 +48,15 @@ struct DKSurfaceModifier: ViewModifier {
                 .background(theme.colors.surfaceFocus)
                 .clipShape(shape)
                 .overlay(shape.stroke(theme.colors.border, lineWidth: 1))
-        case (.ruled, _):
-            // Flat on the ground, separated from what follows by a rule. The
-            // active item gets no box either; its content carries it.
+        case (.ruled, .container):
+            // Flat on the ground, separated from what follows by a rule.
             content
                 .overlay(alignment: .bottom) { DKRule(theme: theme) }
+        case (.ruled, .focus):
+            // A unit worth holding together: the card colour, no outline.
+            content
+                .background(theme.colors.surfaceFocus)
+                .clipShape(shape)
         }
     }
 }

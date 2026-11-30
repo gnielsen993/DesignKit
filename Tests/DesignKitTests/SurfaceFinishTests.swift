@@ -37,6 +37,7 @@ final class SurfaceFinishTests: XCTestCase {
         XCTAssertEqual(hex(ruled.colors.background), hex(standard.colors.background))
         XCTAssertEqual(hex(ruled.colors.surface), hex(standard.colors.background), "no card fill")
         XCTAssertEqual(hex(ruled.colors.surfaceControl), hex(standard.colors.surface), "the card colour moves to controls")
+        XCTAssertEqual(hex(ruled.colors.surfaceFocus), hex(standard.colors.surface), "a card keeps the preset's card colour")
     }
 
     func testAPresetWithItsOwnGroundKeepsItsColourButGoesFlat() {
@@ -53,7 +54,9 @@ final class SurfaceFinishTests: XCTestCase {
         let theme = ThemeResolver.resolve(preset: .forest, scheme: .dark, finish: .ruled)
         XCTAssertEqual(hex(theme.colors.background), "#000000")
         XCTAssertEqual(hex(theme.colors.surface), "#000000")
-        XCTAssertEqual(hex(theme.colors.surfaceFocus), "#000000", "nothing is highlighted by a box")
+        XCTAssertEqual(hex(theme.colors.surfaceFocus), "#131313", "the preset's own card colour, not a chosen grey")
+        XCTAssertEqual(hex(theme.controlFill(inCard: true)), "#000000", "a field inside the card is a well")
+        XCTAssertEqual(hex(theme.controlFill(inCard: false)), "#131313", "a chip on the ground takes the card tone")
         XCTAssertEqual(alpha(theme.colors.border), 0, accuracy: 0.001, "a card that strokes the border loses its rim")
         XCTAssertEqual(theme.finish, .ruled)
     }
@@ -71,6 +74,7 @@ final class SurfaceFinishTests: XCTestCase {
         let overrides = ThemeOverrides(colors: ThemeColorOverrides(surface: navy))
         let theme = ThemeResolver.resolve(preset: .forest, scheme: .dark, overrides: overrides, finish: .ruled)
         XCTAssertEqual(hex(theme.colors.surfaceControl), "#0B1220")
+        XCTAssertEqual(hex(theme.colors.surfaceFocus), "#0B1220", "the user's card colour is the card")
         XCTAssertEqual(hex(theme.colors.background), "#000000")
     }
 

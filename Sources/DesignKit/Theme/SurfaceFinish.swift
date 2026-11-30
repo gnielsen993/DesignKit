@@ -18,25 +18,26 @@ import SwiftUI
 public enum SurfaceFinish: String, CaseIterable, Sendable {
     /// Cards: a surface fill with a one-point border.
     case standard
-    /// Flat. Content sits on the background with no fill and no border, a rule
-    /// in the theme's own text colour separates one item from the next, and
-    /// only controls keep a body (the card colour). Nothing is highlighted by
-    /// a box: the active item is carried by its content.
+    /// Two tones: the ground and the card, never an outline. Content that
+    /// belongs together as one unit (`SurfaceRole.focus`: the live set, the
+    /// next workout) is a card filled with the theme's own card colour;
+    /// everything else sits flat on the ground with a rule beneath it, in the
+    /// theme's text colour. A control takes whichever tone it is not sitting
+    /// on (`Theme.controlFill(inCard:)`).
     ///
-    /// Chosen 2026-11-30 after flat, lifted and edged were built side by side,
-    /// and a grey-highlight version after them. Gabe: flat "becomes too
-    /// similar through everything"; the rules between items feel "smooth yet
-    /// stable"; grey boxes on black "feel like a settings screen" (the
-    /// inset-grouped list is the Settings app's own style); the grey
-    /// highlight "is very standout with all the accents"; in Muse, Gemini and
-    /// Claude "there are no borders, it's pretty flat", which is "seamless
-    /// rather than grey/whiteish/black".
+    /// Decided 2026-11-30 after five versions on the simulator. Gabe: cards
+    /// with a border are three tones ("dark grey -> light grey border ->
+    /// black"), a borderless card is two and reads better; a carded screen of
+    /// grey boxes "feels like a settings screen"; fully flat "is bad,
+    /// especially given the train card"; a fixed grey "clashes a lot with the
+    /// color", and "a pink/barbie may not have grey". So the card colour is the
+    /// preset's or the user's, never one chosen here.
     case ruled
 
     public var displayName: String {
         switch self {
         case .standard: "Cards"
-        case .ruled: "Flat, ruled"
+        case .ruled: "Borderless cards, ruled"
         }
     }
 
@@ -73,7 +74,7 @@ public enum SurfaceFinish: String, CaseIterable, Sendable {
             surface: ground,
             surfaceElevated: colors.surfaceElevated,
             surfaceControl: colors.surfaceControl,
-            surfaceFocus: ground,
+            surfaceFocus: colors.surface,
             border: userOverrides?.border ?? Color.clear
         )
     }
