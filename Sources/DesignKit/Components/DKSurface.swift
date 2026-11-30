@@ -6,9 +6,20 @@ public enum SurfaceRole: Sendable {
     case container
     /// The one dominant surface on the screen.
     case focus
+    /// A list of rows that belong together, such as a settings section.
+    /// Several can sit on one screen, so under the ruled finish a group is
+    /// filled with the card colour and never outlined (outlined boxes side by
+    /// side were the clunk).
+    case group
 }
 
 public extension Theme {
+    /// The line between items, and around a ruled card: the theme's text
+    /// colour at 10% under the ruled finish, the border otherwise.
+    var ruleColor: Color {
+        finish == .ruled ? colors.textPrimary.opacity(SurfaceFinish.ruleOpacity) : colors.border
+    }
+
     /// The fill for a control (a field, a key, a chip). Under the ruled
     /// finish a control takes the tone it is not sitting on: the card colour
     /// on the ground, the ground inside a card. Otherwise the control colour.
@@ -50,6 +61,15 @@ struct DKSurfaceModifier: ViewModifier {
                 .background(theme.colors.surface)
                 .clipShape(shape)
                 .overlay(shape.stroke(theme.colors.border, lineWidth: 1))
+        case (.standard, .group):
+            content
+                .background(theme.colors.surface)
+                .clipShape(shape)
+                .overlay(shape.stroke(theme.colors.border, lineWidth: 1))
+        case (.ruled, .group):
+            content
+                .background(theme.colors.surfaceFocus)
+                .clipShape(shape)
         case (.standard, .focus):
             content
                 .background(theme.colors.surfaceFocus)
@@ -68,7 +88,7 @@ struct DKSurfaceModifier: ViewModifier {
             content
                 .background(theme.colors.surfaceFocus)
                 .clipShape(shape)
-                .overlay(shape.strokeBorder(theme.colors.textPrimary.opacity(SurfaceFinish.ruleOpacity), lineWidth: 1))
+                .overlay(shape.strokeBorder(theme.ruleColor, lineWidth: 1))
         }
     }
 }

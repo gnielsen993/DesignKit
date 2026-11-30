@@ -20,7 +20,7 @@ public struct DKRule: View {
         case .standard:
             Divider().overlay(theme.colors.border)
         case .ruled:
-            Rectangle().fill(theme.colors.textPrimary.opacity(SurfaceFinish.ruleOpacity)).frame(height: 1).accessibilityHidden(true)
+            Rectangle().fill(theme.ruleColor).frame(height: 1).accessibilityHidden(true)
         }
     }
 }
