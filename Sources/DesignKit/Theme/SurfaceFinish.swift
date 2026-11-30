@@ -1,62 +1,52 @@
 import SwiftUI
 
-/// How surfaces sit on the background in dark mode.
+/// Whether content sits in cards or flat on the background.
 ///
 /// One token used to paint two different things: containers (cards,
-/// sections) and controls that need a visible fill to be usable (keys,
-/// fields, steppers). A black finish has to treat them differently, so a
-/// theme now carries three surface roles (`ThemeColors.surface`,
-/// `surfaceControl`, `surfaceFocus`) and the finish decides their values.
+/// sections) and controls that need a visible body to be usable (keys,
+/// fields, steppers). A flat layout has to treat them differently, so a theme
+/// carries three surface roles (`ThemeColors.surface`, `surfaceControl`,
+/// `surfaceFocus`) and the finish decides their values.
 ///
-/// **Scope.** Dark mode only, and only for presets whose dark background is
-/// already a neutral near-black (the classic family). A preset with its own
-/// ground (Dracula's slate, a loud theme's colour) keeps it: forcing black
-/// there would erase the preset. A user's own background or surface override
-/// always wins over the finish.
+/// **Structure, not colour.** Presets and users choose the background and the
+/// card colour; the finish only decides where each is used. The one colour it
+/// sets is the 2.2 dark direction: a dark ground that is already a neutral
+/// near-black deepens to true black. A user's own background always wins.
 ///
-/// `.standard` is the finish every app had before this existed, and leaves
+/// `.standard` is the layout every app had before this existed, and leaves
 /// every token as the preset derives it.
 public enum SurfaceFinish: String, CaseIterable, Sendable {
-    /// Near-black background, charcoal cards with a one-point border.
+    /// Cards: a surface fill with a one-point border.
     case standard
-    /// True black. Content sits flat on the ground, a full-width hairline
-    /// separates one item from the next, and a neutral grey fill marks only
-    /// the active item (`surfaceFocus`). Controls keep a body.
+    /// Flat. Content sits on the background with no fill and no border, a rule
+    /// in the theme's own text colour separates one item from the next, and
+    /// only controls keep a body (the card colour). Nothing is highlighted by
+    /// a box: the active item is carried by its content.
     ///
-    /// Chosen 2026-11-30 over three directions built side by side. Gabe:
-    /// flat "becomes too similar through everything"; the rules between items
-    /// feel "smooth yet stable"; the accent-tinted lift "just doesn't work" in
-    /// places; grey boxes of different shapes on black "feel like a settings
-    /// screen" (the inset-grouped list is literally the Settings app's
-    /// style). The reference is Claude, Gemini, Muse: options flat on black,
-    /// the active one highlighted in grey.
+    /// Chosen 2026-11-30 after flat, lifted and edged were built side by side,
+    /// and a grey-highlight version after them. Gabe: flat "becomes too
+    /// similar through everything"; the rules between items feel "smooth yet
+    /// stable"; grey boxes on black "feel like a settings screen" (the
+    /// inset-grouped list is the Settings app's own style); the grey
+    /// highlight "is very standout with all the accents"; in Muse, Gemini and
+    /// Claude "there are no borders, it's pretty flat", which is "seamless
+    /// rather than grey/whiteish/black".
     case ruled
 
     public var displayName: String {
         switch self {
-        case .standard: "Standard"
-        case .ruled: "Black, ruled"
+        case .standard: "Cards"
+        case .ruled: "Flat, ruled"
         }
     }
 
-    // MARK: - Values
-
     static let black = Color(hex: "#000000")
-    /// Fill for keys, fields and steppers on black, so a key still reads as a
-    /// key with no border.
-    static let controlOnBlack = Color(hex: "#171717")
-    /// Overlays that float above content: banners, sheets, menus.
-    static let elevatedOnBlack = Color(hex: "#121212")
-    /// The active item's highlight: neutral, a step above a control, never
-    /// tinted (a tinted lift read wrong on some screens).
-    static let activeOnBlack = Color(hex: "#1C1C1E")
-    /// The rule between items. Drawn only by `DKRule` and a container's
-    /// bottom edge; `border` itself goes clear, so a card that strokes it
-    /// loses its rim instead of keeping a box.
-    static let ruleOnBlack = Color.white.opacity(0.10)
+    /// How strongly the theme's text colour draws a rule.
+    static let ruleOpacity = 0.10
 
-    /// A neutral ground darker than this is "near-black" and takes the finish.
-    /// `#090909` (the classic anchor) passes; Dracula's `#282A36` does not.
+    /// A neutral ground darker than this is "near-black" and deepens to black
+    /// in dark mode. `#090909` (the classic anchor) passes; Dracula's
+    /// `#282A36` does not.
     static func qualifies(background: Color) -> Bool {
         guard let rgb = ColorDerivation.rgbComponents(background) else { return false }
         let maxChannel = max(rgb.r, rgb.g, rgb.b)
@@ -64,26 +54,27 @@ public enum SurfaceFinish: String, CaseIterable, Sendable {
         return maxChannel <= 0.08 && spread <= 0.02
     }
 
-    /// Applies the finish to resolved colours.
+    /// Applies the finish to resolved colours, in either scheme.
     ///
-    /// - Parameter userOverrides: the user's own colour choices. Any surface
-    ///   token they set is kept as they set it.
+    /// - Parameter userOverrides: the user's own colour choices. Their
+    ///   background is the ground; their card colour becomes the controls'.
     func apply(
         to colors: ThemeColors,
         scheme: ColorScheme,
         userOverrides: ThemeColorOverrides?
     ) -> ThemeColors {
-        guard self == .ruled, scheme == .dark, Self.qualifies(background: colors.background) else {
-            return colors
-        }
-        let user = userOverrides
+        guard self == .ruled else { return colors }
+        let deepens = scheme == .dark
+            && userOverrides?.background == nil
+            && Self.qualifies(background: colors.background)
+        let ground = deepens ? Self.black : colors.background
         return colors.replacingSurfaces(
-            background: user?.background ?? Self.black,
-            surface: user?.surface ?? Self.black,
-            surfaceElevated: user?.surfaceElevated ?? Self.elevatedOnBlack,
-            surfaceControl: user?.surface ?? Self.controlOnBlack,
-            surfaceFocus: user?.surface ?? Self.activeOnBlack,
-            border: user?.border ?? Color.clear
+            background: ground,
+            surface: ground,
+            surfaceElevated: colors.surfaceElevated,
+            surfaceControl: colors.surfaceControl,
+            surfaceFocus: ground,
+            border: userOverrides?.border ?? Color.clear
         )
     }
 }

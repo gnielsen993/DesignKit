@@ -31,54 +31,54 @@ final class SurfaceFinishTests: XCTestCase {
         }
     }
 
-    func testLightModeIsUntouchedByEveryFinish() {
-        for finish in SurfaceFinish.allCases {
-            let light = ThemeResolver.resolve(preset: .forest, scheme: .light, finish: finish)
-            let standard = ThemeResolver.resolve(preset: .forest, scheme: .light)
-            XCTAssertEqual(hex(light.colors.background), hex(standard.colors.background), "\(finish)")
-            XCTAssertEqual(hex(light.colors.surface), hex(standard.colors.surface), "\(finish)")
-        }
+    func testRuledInLightKeepsThePresetGroundAndDropsTheCards() {
+        let standard = ThemeResolver.resolve(preset: .forest, scheme: .light)
+        let ruled = ThemeResolver.resolve(preset: .forest, scheme: .light, finish: .ruled)
+        XCTAssertEqual(hex(ruled.colors.background), hex(standard.colors.background))
+        XCTAssertEqual(hex(ruled.colors.surface), hex(standard.colors.background), "no card fill")
+        XCTAssertEqual(hex(ruled.colors.surfaceControl), hex(standard.colors.surface), "the card colour moves to controls")
     }
 
-    func testAPresetWithItsOwnGroundKeepsIt() {
+    func testAPresetWithItsOwnGroundKeepsItsColourButGoesFlat() {
         let dracula = ThemeResolver.resolve(preset: .dracula, scheme: .dark)
         let ruled = ThemeResolver.resolve(preset: .dracula, scheme: .dark, finish: .ruled)
         XCTAssertEqual(hex(ruled.colors.background), hex(dracula.colors.background))
-        XCTAssertEqual(hex(ruled.colors.surface), hex(dracula.colors.surface))
+        XCTAssertEqual(hex(ruled.colors.surface), hex(dracula.colors.background), "flat on its own ground")
+        XCTAssertEqual(hex(ruled.colors.surfaceControl), hex(dracula.colors.surface))
     }
 
     // MARK: - Ruled
 
-    func testRuledPutsForestOnTrueBlackWithNoBoxes() {
+    func testRuledPutsForestDarkOnTrueBlackWithNoBoxes() {
         let theme = ThemeResolver.resolve(preset: .forest, scheme: .dark, finish: .ruled)
         XCTAssertEqual(hex(theme.colors.background), "#000000")
         XCTAssertEqual(hex(theme.colors.surface), "#000000")
+        XCTAssertEqual(hex(theme.colors.surfaceFocus), "#000000", "nothing is highlighted by a box")
         XCTAssertEqual(alpha(theme.colors.border), 0, accuracy: 0.001, "a card that strokes the border loses its rim")
         XCTAssertEqual(theme.finish, .ruled)
     }
 
-    func testRuledKeepsControlsAndTheActiveItemVisibleAndNeutral() {
-        let theme = ThemeResolver.resolve(preset: .forest, scheme: .dark, finish: .ruled)
-        XCTAssertEqual(hex(theme.colors.surfaceControl), "#171717")
-        XCTAssertEqual(hex(theme.colors.surfaceFocus), "#1C1C1E", "grey, never the accent")
+    func testRuledGivesControlsThePresetCardColour() {
+        let standard = ThemeResolver.resolve(preset: .forest, scheme: .dark)
+        let ruled = ThemeResolver.resolve(preset: .forest, scheme: .dark, finish: .ruled)
+        XCTAssertEqual(hex(ruled.colors.surfaceControl), hex(standard.colors.surface))
     }
 
     // MARK: - The user's choices win
 
-    func testAUserSurfaceSurvivesTheFinish() {
+    func testAUserCardColourBecomesTheControlColour() {
         let navy = Color(hex: "#0B1220")
         let overrides = ThemeOverrides(colors: ThemeColorOverrides(surface: navy))
         let theme = ThemeResolver.resolve(preset: .forest, scheme: .dark, overrides: overrides, finish: .ruled)
-        XCTAssertEqual(hex(theme.colors.surface), "#0B1220")
         XCTAssertEqual(hex(theme.colors.surfaceControl), "#0B1220")
         XCTAssertEqual(hex(theme.colors.background), "#000000")
     }
 
-    func testAUserBackgroundThatIsNotNearBlackTurnsTheFinishOff() {
+    func testAUserBackgroundIsTheGroundEvenWhenNearBlackWouldDeepen() {
         let slate = Color(hex: "#1E293B")
         let overrides = ThemeOverrides(colors: ThemeColorOverrides(background: slate))
         let theme = ThemeResolver.resolve(preset: .forest, scheme: .dark, overrides: overrides, finish: .ruled)
         XCTAssertEqual(hex(theme.colors.background), "#1E293B")
-        XCTAssertNotEqual(hex(theme.colors.surface), "#000000")
+        XCTAssertEqual(hex(theme.colors.surface), "#1E293B")
     }
 }

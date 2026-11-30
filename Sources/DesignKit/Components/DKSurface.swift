@@ -39,17 +39,11 @@ struct DKSurfaceModifier: ViewModifier {
                 .background(theme.colors.surfaceFocus)
                 .clipShape(shape)
                 .overlay(shape.stroke(theme.colors.border, lineWidth: 1))
-        case (.ruled, .container):
-            // Flat on the ground, separated from what follows by a rule: no
-            // box, so nothing reads as a settings group.
+        case (.ruled, _):
+            // Flat on the ground, separated from what follows by a rule. The
+            // active item gets no box either; its content carries it.
             content
-                .background(theme.colors.surface)
                 .overlay(alignment: .bottom) { DKRule(theme: theme) }
-        case (.ruled, .focus):
-            // The active item: the one grey fill on the screen.
-            content
-                .background(theme.colors.surfaceFocus)
-                .clipShape(shape)
         }
     }
 }
