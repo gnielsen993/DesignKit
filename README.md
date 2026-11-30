@@ -171,6 +171,14 @@ lose theme responsiveness.
 
 ---
 
+## Design language
+
+Every app is moving to the **ruled** language (borderless cards, rules between
+items, theme colours only): set `surfaceFinish = .ruled` on the app's
+`ThemeManager` and build with `dkSurface(role:)`, `DKRule` and
+`controlFill(inCard:)`. Read [docs/DESIGN-LANGUAGE.md](docs/DESIGN-LANGUAGE.md)
+before building or restyling a screen.
+
 ## Drop-in components
 
 All components take `theme: Theme` and render entirely from tokens.
