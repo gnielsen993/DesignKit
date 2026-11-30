@@ -19,35 +19,41 @@ import SwiftUI
 public enum SurfaceFinish: String, CaseIterable, Sendable {
     /// Near-black background, charcoal cards with a one-point border.
     case standard
-    /// Everything on true black. Hierarchy comes from type and spacing; only
-    /// controls keep a fill.
-    case flat
-    /// True black, with one lifted surface per screen tinted toward the
-    /// accent, so the lift reads as the theme's colour rather than grey.
-    case lifted
-    /// True black, cards outlined by an edge that catches light at the top and
-    /// fades toward the bottom.
-    case edged
+    /// True black. Content sits flat on the ground, a full-width hairline
+    /// separates one item from the next, and a neutral grey fill marks only
+    /// the active item (`surfaceFocus`). Controls keep a body.
+    ///
+    /// Chosen 2026-11-30 over three directions built side by side. Gabe:
+    /// flat "becomes too similar through everything"; the rules between items
+    /// feel "smooth yet stable"; the accent-tinted lift "just doesn't work" in
+    /// places; grey boxes of different shapes on black "feel like a settings
+    /// screen" (the inset-grouped list is literally the Settings app's
+    /// style). The reference is Claude, Gemini, Muse: options flat on black,
+    /// the active one highlighted in grey.
+    case ruled
 
     public var displayName: String {
         switch self {
         case .standard: "Standard"
-        case .flat: "Flat black"
-        case .lifted: "Black, one lifted surface"
-        case .edged: "Black, lit edges"
+        case .ruled: "Black, ruled"
         }
     }
 
     // MARK: - Values
 
     static let black = Color(hex: "#000000")
-    /// Fill for keys, fields and steppers on black. Lighter than the old
-    /// charcoal surface so a key still reads as a key with no border.
+    /// Fill for keys, fields and steppers on black, so a key still reads as a
+    /// key with no border.
     static let controlOnBlack = Color(hex: "#171717")
     /// Overlays that float above content: banners, sheets, menus.
     static let elevatedOnBlack = Color(hex: "#121212")
-    /// How much of the accent tints the lifted surface.
-    static let focusTint = 0.14
+    /// The active item's highlight: neutral, a step above a control, never
+    /// tinted (a tinted lift read wrong on some screens).
+    static let activeOnBlack = Color(hex: "#1C1C1E")
+    /// The rule between items. Drawn only by `DKRule` and a container's
+    /// bottom edge; `border` itself goes clear, so a card that strokes it
+    /// loses its rim instead of keeping a box.
+    static let ruleOnBlack = Color.white.opacity(0.10)
 
     /// A neutral ground darker than this is "near-black" and takes the finish.
     /// `#090909` (the classic anchor) passes; Dracula's `#282A36` does not.
@@ -67,27 +73,17 @@ public enum SurfaceFinish: String, CaseIterable, Sendable {
         scheme: ColorScheme,
         userOverrides: ThemeColorOverrides?
     ) -> ThemeColors {
-        guard self != .standard, scheme == .dark, Self.qualifies(background: colors.background) else {
+        guard self == .ruled, scheme == .dark, Self.qualifies(background: colors.background) else {
             return colors
         }
         let user = userOverrides
-        let background = user?.background ?? Self.black
-        let surface = user?.surface ?? Self.black
-        let focus: Color
-        switch self {
-        case .lifted:
-            focus = user?.surface ?? ColorDerivation.blend(Self.black, with: colors.accentPrimary, ratio: Self.focusTint)
-        case .standard, .flat, .edged:
-            focus = surface
-        }
-        let border: Color = user?.border ?? (self == .edged ? Color.white.opacity(0.10) : Color.clear)
         return colors.replacingSurfaces(
-            background: background,
-            surface: surface,
+            background: user?.background ?? Self.black,
+            surface: user?.surface ?? Self.black,
             surfaceElevated: user?.surfaceElevated ?? Self.elevatedOnBlack,
             surfaceControl: user?.surface ?? Self.controlOnBlack,
-            surfaceFocus: focus,
-            border: border
+            surfaceFocus: user?.surface ?? Self.activeOnBlack,
+            border: user?.border ?? Color.clear
         )
     }
 }

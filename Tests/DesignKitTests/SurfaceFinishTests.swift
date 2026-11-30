@@ -42,39 +42,25 @@ final class SurfaceFinishTests: XCTestCase {
 
     func testAPresetWithItsOwnGroundKeepsIt() {
         let dracula = ThemeResolver.resolve(preset: .dracula, scheme: .dark)
-        let flat = ThemeResolver.resolve(preset: .dracula, scheme: .dark, finish: .flat)
-        XCTAssertEqual(hex(flat.colors.background), hex(dracula.colors.background))
-        XCTAssertEqual(hex(flat.colors.surface), hex(dracula.colors.surface))
+        let ruled = ThemeResolver.resolve(preset: .dracula, scheme: .dark, finish: .ruled)
+        XCTAssertEqual(hex(ruled.colors.background), hex(dracula.colors.background))
+        XCTAssertEqual(hex(ruled.colors.surface), hex(dracula.colors.surface))
     }
 
-    // MARK: - The finishes
+    // MARK: - Ruled
 
-    func testFlatPutsForestOnTrueBlackAndKeepsControlsVisible() {
-        let theme = ThemeResolver.resolve(preset: .forest, scheme: .dark, finish: .flat)
+    func testRuledPutsForestOnTrueBlackWithNoBoxes() {
+        let theme = ThemeResolver.resolve(preset: .forest, scheme: .dark, finish: .ruled)
         XCTAssertEqual(hex(theme.colors.background), "#000000")
         XCTAssertEqual(hex(theme.colors.surface), "#000000")
-        XCTAssertEqual(hex(theme.colors.surfaceFocus), "#000000")
+        XCTAssertEqual(alpha(theme.colors.border), 0, accuracy: 0.001, "a card that strokes the border loses its rim")
+        XCTAssertEqual(theme.finish, .ruled)
+    }
+
+    func testRuledKeepsControlsAndTheActiveItemVisibleAndNeutral() {
+        let theme = ThemeResolver.resolve(preset: .forest, scheme: .dark, finish: .ruled)
         XCTAssertEqual(hex(theme.colors.surfaceControl), "#171717")
-        XCTAssertEqual(alpha(theme.colors.border), 0, accuracy: 0.001)
-    }
-
-    func testLiftedTintsTheFocusSurfaceTowardTheAccentNotGrey() {
-        let theme = ThemeResolver.resolve(preset: .forest, scheme: .dark, finish: .lifted)
-        XCTAssertEqual(hex(theme.colors.surface), "#000000")
-        guard let focus = ColorDerivation.rgbComponents(theme.colors.surfaceFocus) else {
-            return XCTFail("no components")
-        }
-        // Forest's accent is teal: green and blue lead red.
-        XCTAssertGreaterThan(focus.g, focus.r)
-        XCTAssertGreaterThan(focus.b, focus.r)
-        XCTAssertLessThan(max(focus.r, focus.g, focus.b), 0.12, "a lift, not a card")
-    }
-
-    func testEdgedKeepsAFaintBorderOnBlack() {
-        let theme = ThemeResolver.resolve(preset: .forest, scheme: .dark, finish: .edged)
-        XCTAssertEqual(hex(theme.colors.surface), "#000000")
-        XCTAssertGreaterThan(alpha(theme.colors.border), 0)
-        XCTAssertEqual(theme.finish, .edged)
+        XCTAssertEqual(hex(theme.colors.surfaceFocus), "#1C1C1E", "grey, never the accent")
     }
 
     // MARK: - The user's choices win
@@ -82,7 +68,7 @@ final class SurfaceFinishTests: XCTestCase {
     func testAUserSurfaceSurvivesTheFinish() {
         let navy = Color(hex: "#0B1220")
         let overrides = ThemeOverrides(colors: ThemeColorOverrides(surface: navy))
-        let theme = ThemeResolver.resolve(preset: .forest, scheme: .dark, overrides: overrides, finish: .flat)
+        let theme = ThemeResolver.resolve(preset: .forest, scheme: .dark, overrides: overrides, finish: .ruled)
         XCTAssertEqual(hex(theme.colors.surface), "#0B1220")
         XCTAssertEqual(hex(theme.colors.surfaceControl), "#0B1220")
         XCTAssertEqual(hex(theme.colors.background), "#000000")
@@ -91,7 +77,7 @@ final class SurfaceFinishTests: XCTestCase {
     func testAUserBackgroundThatIsNotNearBlackTurnsTheFinishOff() {
         let slate = Color(hex: "#1E293B")
         let overrides = ThemeOverrides(colors: ThemeColorOverrides(background: slate))
-        let theme = ThemeResolver.resolve(preset: .forest, scheme: .dark, overrides: overrides, finish: .flat)
+        let theme = ThemeResolver.resolve(preset: .forest, scheme: .dark, overrides: overrides, finish: .ruled)
         XCTAssertEqual(hex(theme.colors.background), "#1E293B")
         XCTAssertNotEqual(hex(theme.colors.surface), "#000000")
     }

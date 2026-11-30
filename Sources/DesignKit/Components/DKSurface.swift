@@ -26,39 +26,30 @@ struct DKSurfaceModifier: ViewModifier {
     let theme: Theme
     let cornerRadius: CGFloat
 
-    private var fill: Color {
-        switch role {
-        case .container: theme.colors.surface
-        case .focus: theme.colors.surfaceFocus
-        }
-    }
-
     func body(content: Content) -> some View {
         let shape = RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
-        content
-            .background(fill)
-            .clipShape(shape)
-            .overlay(edge(shape))
-    }
-
-    @ViewBuilder
-    private func edge(_ shape: RoundedRectangle) -> some View {
-        if theme.finish == .edged {
-            // Light catching the top edge, gone by the bottom: the card is
-            // drawn by its rim, not by a rule around it.
-            shape.strokeBorder(
-                LinearGradient(
-                    colors: [
-                        Color.white.opacity(role == .focus ? 0.32 : 0.20),
-                        Color.white.opacity(0.03)
-                    ],
-                    startPoint: .top,
-                    endPoint: .bottom
-                ),
-                lineWidth: 1
-            )
-        } else {
-            shape.stroke(theme.colors.border, lineWidth: 1)
+        switch (theme.finish, role) {
+        case (.standard, .container):
+            content
+                .background(theme.colors.surface)
+                .clipShape(shape)
+                .overlay(shape.stroke(theme.colors.border, lineWidth: 1))
+        case (.standard, .focus):
+            content
+                .background(theme.colors.surfaceFocus)
+                .clipShape(shape)
+                .overlay(shape.stroke(theme.colors.border, lineWidth: 1))
+        case (.ruled, .container):
+            // Flat on the ground, separated from what follows by a rule: no
+            // box, so nothing reads as a settings group.
+            content
+                .background(theme.colors.surface)
+                .overlay(alignment: .bottom) { DKRule(theme: theme) }
+        case (.ruled, .focus):
+            // The active item: the one grey fill on the screen.
+            content
+                .background(theme.colors.surfaceFocus)
+                .clipShape(shape)
         }
     }
 }

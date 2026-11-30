@@ -6,8 +6,8 @@ import SwiftUI
 /// A plain `Divider()` draws the system separator whatever the theme says, and
 /// tinting it with an overlay only adds a second line on top. So a rule is its
 /// own role: under the standard finish it is the divider with the theme's
-/// border over it, as before; on black with no lines (flat, lifted) it keeps
-/// its height and draws nothing; under the edged finish it is the faint border.
+/// border over it, as before; under the ruled finish it is the faint rule
+/// that separates one item from the next.
 public struct DKRule: View {
     private let theme: Theme
 
@@ -19,10 +19,8 @@ public struct DKRule: View {
         switch theme.finish {
         case .standard:
             Divider().overlay(theme.colors.border)
-        case .flat, .lifted:
-            Color.clear.frame(height: 1).accessibilityHidden(true)
-        case .edged:
-            Rectangle().fill(theme.colors.border).frame(height: 1).accessibilityHidden(true)
+        case .ruled:
+            Rectangle().fill(SurfaceFinish.ruleOnBlack).frame(height: 1).accessibilityHidden(true)
         }
     }
 }
