@@ -24,6 +24,12 @@ public final class ThemeManager: ObservableObject {
         }
     }
 
+    /// How surfaces sit on the background in dark mode. Persisted, so it can
+    /// be offered as a setting; `.standard` until an app chooses otherwise.
+    @Published public var surfaceFinish: SurfaceFinish {
+        didSet { storage.saveSurfaceFinish(surfaceFinish) }
+    }
+
     @Published public var customThemes: [CustomTheme] {
         didSet { storage.saveCustomThemes(customThemes) }
     }
@@ -41,6 +47,7 @@ public final class ThemeManager: ObservableObject {
         self.preset = storage.loadPreset()
         self.overrides = storage.loadOverrides()
         self.customThemes = storage.loadCustomThemes()
+        self.surfaceFinish = storage.loadSurfaceFinish()
         self.activeCustomThemeID = nil
     }
 
@@ -60,7 +67,8 @@ public final class ThemeManager: ObservableObject {
         Theme.resolve(
             preset: preset,
             scheme: resolvedScheme(using: systemScheme),
-            overrides: overrides
+            overrides: overrides,
+            finish: surfaceFinish
         )
     }
 

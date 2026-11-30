@@ -9,6 +9,8 @@ public protocol ThemeStorage {
     func saveOverrides(_ overrides: ThemeOverrides?)
     func loadCustomThemes() -> [CustomTheme]
     func saveCustomThemes(_ customs: [CustomTheme])
+    func loadSurfaceFinish() -> SurfaceFinish
+    func saveSurfaceFinish(_ finish: SurfaceFinish)
 }
 
 public extension ThemeStorage {
@@ -16,6 +18,8 @@ public extension ThemeStorage {
     func saveOverrides(_ overrides: ThemeOverrides?) {}
     func loadCustomThemes() -> [CustomTheme] { [] }
     func saveCustomThemes(_ customs: [CustomTheme]) {}
+    func loadSurfaceFinish() -> SurfaceFinish { .standard }
+    func saveSurfaceFinish(_ finish: SurfaceFinish) {}
 }
 
 public final class UserDefaultsThemeStorage: ThemeStorage {
@@ -24,14 +28,17 @@ public final class UserDefaultsThemeStorage: ThemeStorage {
     private let presetKey: String
     private let overridesKey: String
     private let customsKey: String
+    private let finishKey: String
 
     public init(
         defaults: UserDefaults = .standard,
         modeKey: String = "designkit.theme.mode",
         presetKey: String = "designkit.theme.preset",
         overridesKey: String = "designkit.theme.overrides",
-        customsKey: String = "designkit.theme.customs"
+        customsKey: String = "designkit.theme.customs",
+        finishKey: String = "designkit.theme.surfaceFinish"
     ) {
+        self.finishKey = finishKey
         self.defaults = defaults
         self.modeKey = modeKey
         self.presetKey = presetKey
@@ -59,6 +66,14 @@ public final class UserDefaultsThemeStorage: ThemeStorage {
 
     public func savePreset(_ preset: ThemePreset) {
         defaults.set(preset.rawValue, forKey: presetKey)
+    }
+
+    public func loadSurfaceFinish() -> SurfaceFinish {
+        defaults.string(forKey: finishKey).flatMap(SurfaceFinish.init(rawValue:)) ?? .standard
+    }
+
+    public func saveSurfaceFinish(_ finish: SurfaceFinish) {
+        defaults.set(finish.rawValue, forKey: finishKey)
     }
 
     public func loadOverrides() -> ThemeOverrides? {

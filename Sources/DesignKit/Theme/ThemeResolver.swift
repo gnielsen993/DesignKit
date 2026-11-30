@@ -4,7 +4,8 @@ public enum ThemeResolver {
     public static func resolve(
         preset: ThemePreset,
         scheme: ColorScheme,
-        overrides: ThemeOverrides? = nil
+        overrides: ThemeOverrides? = nil,
+        finish: SurfaceFinish = .standard
     ) -> Theme {
         let baseColors = Palette.colors(for: preset, scheme: scheme)
 
@@ -33,6 +34,8 @@ public enum ThemeResolver {
         // instead of keeping the base preset's hardcoded customChartColors — those
         // were tuned for the preset's original accent and visually conflict once
         // the accent is replaced.
+        let finishedColors = finish.apply(to: resolvedColors, scheme: scheme, userOverrides: overrides?.colors)
+
         let baseCharts: ChartTokens
         if overrides?.colors?.accentPrimary != nil {
             let derivedAnchors = PresetAnchors(
@@ -49,13 +52,14 @@ public enum ThemeResolver {
         let resolvedCharts = overrides?.charts?.applying(to: baseCharts) ?? baseCharts
 
         return Theme(
-            colors: resolvedColors,
+            colors: finishedColors,
             typography: overrides?.typography ?? TypographyTokens(),
             spacing: overrides?.spacing ?? SpacingTokens(),
             radii: overrides?.radii ?? RadiusTokens(),
             motion: overrides?.motion ?? MotionTokens(),
             charts: resolvedCharts,
-            cataloguePalette: CataloguePalette.palette(for: preset.paletteMood)
+            cataloguePalette: CataloguePalette.palette(for: preset.paletteMood),
+            finish: finish
         )
     }
 }

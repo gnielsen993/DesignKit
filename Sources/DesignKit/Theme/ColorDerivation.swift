@@ -197,7 +197,7 @@ enum ColorDerivation {
         return Color(hue: wrap(s.h), saturation: saturation, brightness: brightness)
     }
 
-    private static func rgbComponents(_ color: Color) -> (r: Double, g: Double, b: Double, a: Double)? {
+    static func rgbComponents(_ color: Color) -> (r: Double, g: Double, b: Double, a: Double)? {
 #if canImport(UIKit)
         let ui = UIColor(color)
         var r: CGFloat = 0, g: CGFloat = 0, b: CGFloat = 0, a: CGFloat = 0

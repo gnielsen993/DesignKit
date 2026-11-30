@@ -17,6 +17,13 @@ public struct ThemeColors {
     public let fillPressed: Color
     public let fillSelected: Color
     public let fillDisabled: Color
+    /// Fill for keys, fields, steppers and other controls that need a
+    /// visible body to be usable. Equals `surface` unless a
+    /// `SurfaceFinish` separates them.
+    public let surfaceControl: Color
+    /// The one dominant surface on a screen (the next decision, the thing
+    /// being acted on). Equals `surface` unless a `SurfaceFinish` lifts it.
+    public let surfaceFocus: Color
 
     /// Per-preset 8-color palette for Minesweeper adjacency numbers 1–8 (THEME-02).
     /// Length MUST be 8 once resolved through the production resolver path.
@@ -47,8 +54,12 @@ public struct ThemeColors {
         fillSelected: Color,
         fillDisabled: Color,
         gameNumberPalette: [Color] = [],
-        gameNumberPaletteWongSafe: [Color]? = nil
+        gameNumberPaletteWongSafe: [Color]? = nil,
+        surfaceControl: Color? = nil,
+        surfaceFocus: Color? = nil
     ) {
+        self.surfaceControl = surfaceControl ?? surface
+        self.surfaceFocus = surfaceFocus ?? surface
         self.background = background
         self.surface = surface
         self.surfaceElevated = surfaceElevated
@@ -67,6 +78,28 @@ public struct ThemeColors {
         self.fillDisabled = fillDisabled
         self.gameNumberPalette = gameNumberPalette
         self.gameNumberPaletteWongSafe = gameNumberPaletteWongSafe
+    }
+
+    /// A copy with the surface roles replaced; everything else kept.
+    func replacingSurfaces(
+        background: Color,
+        surface: Color,
+        surfaceElevated: Color,
+        surfaceControl: Color,
+        surfaceFocus: Color,
+        border: Color
+    ) -> ThemeColors {
+        ThemeColors(
+            background: background, surface: surface, surfaceElevated: surfaceElevated,
+            border: border, textPrimary: textPrimary, textSecondary: textSecondary,
+            textTertiary: textTertiary, accentPrimary: accentPrimary,
+            accentSecondary: accentSecondary, highlight: highlight, success: success,
+            warning: warning, danger: danger, fillPressed: fillPressed,
+            fillSelected: fillSelected, fillDisabled: fillDisabled,
+            gameNumberPalette: gameNumberPalette,
+            gameNumberPaletteWongSafe: gameNumberPaletteWongSafe,
+            surfaceControl: surfaceControl, surfaceFocus: surfaceFocus
+        )
     }
 }
 

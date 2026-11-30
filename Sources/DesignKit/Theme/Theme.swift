@@ -15,6 +15,10 @@ public struct Theme {
     /// previews) still have a populated catalogue.
     public let cataloguePalette: [Color]
 
+    /// How surfaces sit on the background (`SurfaceFinish`). Components read
+    /// it to decide how a card's edge is drawn.
+    public let finish: SurfaceFinish
+
     public init(
         colors: ThemeColors,
         typography: TypographyTokens = TypographyTokens(),
@@ -22,8 +26,10 @@ public struct Theme {
         radii: RadiusTokens = RadiusTokens(),
         motion: MotionTokens = MotionTokens(),
         charts: ChartTokens,
-        cataloguePalette: [Color] = CataloguePalette.bright
+        cataloguePalette: [Color] = CataloguePalette.bright,
+        finish: SurfaceFinish = .standard
     ) {
+        self.finish = finish
         self.colors = colors
         self.typography = typography
         self.spacing = spacing
@@ -40,9 +46,10 @@ public struct Theme {
     public static func resolve(
         preset: ThemePreset,
         scheme: ColorScheme,
-        overrides: ThemeOverrides?
+        overrides: ThemeOverrides?,
+        finish: SurfaceFinish = .standard
     ) -> Theme {
-        ThemeResolver.resolve(preset: preset, scheme: scheme, overrides: overrides)
+        ThemeResolver.resolve(preset: preset, scheme: scheme, overrides: overrides, finish: finish)
     }
 }
 

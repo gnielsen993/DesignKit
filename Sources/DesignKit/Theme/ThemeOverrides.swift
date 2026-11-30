@@ -73,7 +73,9 @@ public struct ThemeColorOverrides {
             fillSelected: fillSelected ?? base.fillSelected,
             fillDisabled: fillDisabled ?? base.fillDisabled,
             gameNumberPalette: base.gameNumberPalette,
-            gameNumberPaletteWongSafe: base.gameNumberPaletteWongSafe
+            gameNumberPaletteWongSafe: base.gameNumberPaletteWongSafe,
+            surfaceControl: surface ?? base.surfaceControl,
+            surfaceFocus: surface ?? base.surfaceFocus
         )
     }
 }

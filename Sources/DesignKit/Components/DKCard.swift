@@ -12,11 +12,6 @@ public struct DKCard<Content: View>: View {
     public var body: some View {
         content
             .padding(theme.spacing.l)
-            .background(theme.colors.surface)
-            .clipShape(RoundedRectangle(cornerRadius: theme.radii.card, style: .continuous))
-            .overlay(
-                RoundedRectangle(cornerRadius: theme.radii.card, style: .continuous)
-                    .stroke(theme.colors.border, lineWidth: 1)
-            )
+            .dkSurface(.container, theme: theme)
     }
 }
