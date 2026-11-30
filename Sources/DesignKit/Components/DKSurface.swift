@@ -12,8 +12,15 @@ public extension Theme {
     /// The fill for a control (a field, a key, a chip). Under the ruled
     /// finish a control takes the tone it is not sitting on: the card colour
     /// on the ground, the ground inside a card. Otherwise the control colour.
+    ///
+    /// On a loud ground (Barbie's hot pink) the ground inside a pale card is a
+    /// saturated hole, so there the well is a quiet step of the card colour.
     func controlFill(inCard: Bool) -> Color {
-        finish == .ruled && inCard ? colors.background : colors.surfaceControl
+        guard finish == .ruled, inCard else { return colors.surfaceControl }
+        if SurfaceFinish.isLoud(colors.background) {
+            return ColorDerivation.blend(colors.surfaceFocus, with: colors.textPrimary, ratio: 0.06)
+        }
+        return colors.background
     }
 }
 
@@ -53,10 +60,15 @@ struct DKSurfaceModifier: ViewModifier {
             content
                 .overlay(alignment: .bottom) { DKRule(theme: theme) }
         case (.ruled, .focus):
-            // A unit worth holding together: the card colour, no outline.
+            // A unit worth holding together: the card colour, outlined by the
+            // same hairline that separates items, so the screen keeps one
+            // line language. There is only ever one card on a screen, so the
+            // outline never sits beside another box (the clunk it caused
+            // before was outlined boxes stacked together).
             content
                 .background(theme.colors.surfaceFocus)
                 .clipShape(shape)
+                .overlay(shape.strokeBorder(theme.colors.textPrimary.opacity(SurfaceFinish.ruleOpacity), lineWidth: 1))
         }
     }
 }

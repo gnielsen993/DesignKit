@@ -55,6 +55,13 @@ public enum SurfaceFinish: String, CaseIterable, Sendable {
         return maxChannel <= 0.08 && spread <= 0.02
     }
 
+    /// A saturated ground (the bright family uses its loud colour as the
+    /// background). Wells inside a card avoid it.
+    static func isLoud(_ ground: Color) -> Bool {
+        guard let rgb = ColorDerivation.rgbComponents(ground) else { return false }
+        return max(rgb.r, rgb.g, rgb.b) - min(rgb.r, rgb.g, rgb.b) > 0.25
+    }
+
     /// Applies the finish to resolved colours, in either scheme.
     ///
     /// - Parameter userOverrides: the user's own colour choices. Their

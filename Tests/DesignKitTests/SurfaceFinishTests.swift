@@ -67,6 +67,14 @@ final class SurfaceFinishTests: XCTestCase {
         XCTAssertEqual(hex(ruled.colors.surfaceControl), hex(standard.colors.surface))
     }
 
+    func testAWellOnALoudGroundIsAStepOfTheCardNotTheGround() {
+        let barbie = ThemeResolver.resolve(preset: .barbie, scheme: .light, finish: .ruled)
+        XCTAssertTrue(SurfaceFinish.isLoud(barbie.colors.background), "Barbie's ground is its loud pink")
+        XCTAssertNotEqual(hex(barbie.controlFill(inCard: true)), hex(barbie.colors.background))
+        let forest = ThemeResolver.resolve(preset: .forest, scheme: .dark, finish: .ruled)
+        XCTAssertFalse(SurfaceFinish.isLoud(forest.colors.background))
+    }
+
     // MARK: - The user's choices win
 
     func testAUserCardColourBecomesTheControlColour() {
