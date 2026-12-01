@@ -38,10 +38,10 @@ card that stands alone, like an iOS notification.
 | `SurfaceFinish.ruled` | Set on the app's `ThemeManager` (`surfaceFinish = .ruled`) at launch. `.standard` is the old look and stays the package default until each app adopts. |
 | `dkSurface(.focus, theme:)` | The one card on a screen: card colour, hairline outline. |
 | `dkSurface(.group, theme:)` | A list of rows that belong together, such as a settings section. Filled, never outlined, because several sit on one screen. |
-| `dkSurface(.container, theme:)` / `DKCard` | Anything else: flat on the ground with a rule beneath it. |
+| `dkSurface(.container, theme:)` / `DKCard` | Anything else: flat on the ground with a rule beneath it. Flat content takes no horizontal inset of its own (`DKCard` drops it under ruled), so it lines up with the screen margin. |
 | `DKRule(theme:)` | Every divider. A plain `Divider()` ignores the theme. |
 | `theme.ruleColor` | The hairline colour, for anything drawing its own outline. |
-| `theme.controlFill(inCard:)` | A control's fill: card colour on the ground, a well in the ground colour inside a card, a quiet step of the card on a loud ground. |
+| `theme.controlFill(inCard:)` | A control's fill: card colour on the ground; inside a card, a quiet step of the card toward the text colour (never the ground: black inside grey reads as a hole). |
 | `DKThemePicker` | Redesigned for the language: one scrolling page, presets as tiny app screens three across, the selection as a ring and a check, custom colours as a group of rows. Same initializer as before. |
 
 ## What the finish does to colour
@@ -58,15 +58,18 @@ finish never invents a colour.
    widget resolves the theme, pass `finish: storage.loadSurfaceFinish()`.
 2. Replace every hand-drawn `background(surface) + clipShape + stroke(border)`
    with `dkSurface(role:)`, and every `Divider()` with `DKRule`.
-3. Decide each screen's one card (`.focus`). Most screens have one; many have
+3. One screen margin for every top-level screen (Stack uses 20 points), and
+   no extra horizontal inset on anything flat inside it.
+4. Decide each screen's one card (`.focus`). Most screens have one; many have
    none.
-4. Route control fills through `controlFill(inCard:)`.
-5. Settings: one-line rows (48 points, plain accent icon, value on the right,
+5. Route control fills through `controlFill(inCard:)`.
+6. Settings: one-line rows (48 points, plain accent icon, value on the right,
    chevron when it navigates), grouped with `.group`, equal widths. A choice of
-   a few values is check rows, not a segmented control in a box. Stack's
+   a few values is one menu row (value and an up-down chevron, the choices in
+   a menu over the row), not a segmented control in a box. Stack's
    `SettingsGroup` and `SettingsRowLabel` are the pattern; they move into
    DesignKit once a second app uses them (the two-app rule).
-6. Look at every screen in a dark classic preset, a light preset, a bright
+7. Look at every screen in a dark classic preset, a light preset, a bright
    preset (Barbie) and an identity preset (Dracula) before calling it done.
 
 ## Open

@@ -44,6 +44,9 @@ public enum SurfaceFinish: String, CaseIterable, Sendable {
     static let black = Color(hex: "#000000")
     /// How strongly the theme's text colour draws a rule.
     static let ruleOpacity = 0.10
+    /// How far a well inside a card steps from the card toward the text
+    /// colour (`Theme.controlFill(inCard:)`).
+    static let wellStep = 0.08
 
     /// A neutral ground darker than this is "near-black" and deepens to black
     /// in dark mode. `#090909` (the classic anchor) passes; Dracula's

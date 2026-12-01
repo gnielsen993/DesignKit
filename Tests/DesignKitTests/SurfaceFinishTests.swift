@@ -55,7 +55,8 @@ final class SurfaceFinishTests: XCTestCase {
         XCTAssertEqual(hex(theme.colors.background), "#000000")
         XCTAssertEqual(hex(theme.colors.surface), "#000000")
         XCTAssertEqual(hex(theme.colors.surfaceFocus), "#131313", "the preset's own card colour, not a chosen grey")
-        XCTAssertEqual(hex(theme.controlFill(inCard: true)), "#000000", "a field inside the card is a well")
+        XCTAssertNotEqual(hex(theme.controlFill(inCard: true)), "#000000", "a field inside the card is never a black hole")
+        XCTAssertNotEqual(hex(theme.controlFill(inCard: true)), "#131313", "and it still reads as a field")
         XCTAssertEqual(hex(theme.controlFill(inCard: false)), "#131313", "a chip on the ground takes the card tone")
         XCTAssertEqual(alpha(theme.colors.border), 0, accuracy: 0.001, "a card that strokes the border loses its rim")
         XCTAssertEqual(theme.finish, .ruled)
@@ -67,12 +68,13 @@ final class SurfaceFinishTests: XCTestCase {
         XCTAssertEqual(hex(ruled.colors.surfaceControl), hex(standard.colors.surface))
     }
 
-    func testAWellOnALoudGroundIsAStepOfTheCardNotTheGround() {
+    func testAWellIsAStepOfTheCardNotTheGround() {
         let barbie = ThemeResolver.resolve(preset: .barbie, scheme: .light, finish: .ruled)
         XCTAssertTrue(SurfaceFinish.isLoud(barbie.colors.background), "Barbie's ground is its loud pink")
         XCTAssertNotEqual(hex(barbie.controlFill(inCard: true)), hex(barbie.colors.background))
         let forest = ThemeResolver.resolve(preset: .forest, scheme: .dark, finish: .ruled)
         XCTAssertFalse(SurfaceFinish.isLoud(forest.colors.background))
+        XCTAssertNotEqual(hex(forest.controlFill(inCard: true)), hex(forest.colors.background))
     }
 
     // MARK: - The user's choices win

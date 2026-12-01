@@ -21,17 +21,18 @@ public extension Theme {
     }
 
     /// The fill for a control (a field, a key, a chip). Under the ruled
-    /// finish a control takes the tone it is not sitting on: the card colour
-    /// on the ground, the ground inside a card. Otherwise the control colour.
+    /// finish a control on the ground takes the card colour; a control inside
+    /// a card is a quiet step of the card colour toward the text colour, the
+    /// way iOS fills a field inside a grouped cell. Otherwise the control
+    /// colour.
     ///
-    /// On a loud ground (Barbie's hot pink) the ground inside a pale card is a
-    /// saturated hole, so there the well is a quiet step of the card colour.
+    /// The ground used to be the well inside a card. On a dark theme that is
+    /// black inside grey, which read as holes punched in the card (Gabe,
+    /// 2026-11-30, on Stack's logger), and on Barbie it was a saturated pink
+    /// hole. The step works on every ground.
     func controlFill(inCard: Bool) -> Color {
         guard finish == .ruled, inCard else { return colors.surfaceControl }
-        if SurfaceFinish.isLoud(colors.background) {
-            return ColorDerivation.blend(colors.surfaceFocus, with: colors.textPrimary, ratio: 0.06)
-        }
-        return colors.background
+        return ColorDerivation.blend(colors.surfaceFocus, with: colors.textPrimary, ratio: SurfaceFinish.wellStep)
     }
 }
 
