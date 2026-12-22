@@ -1,7 +1,7 @@
 # CLAUDE.md
 ## Ecosystem Agent Rules (DesignKit + HabitTracker + FitnessTracker + PantryPlanner)
 
-Claude Code reads this file at the start of every session. Follow it as the project constitution. :contentReference[oaicite:3]{index=3}
+This file is the project constitution. `AGENTS.md` is a symlink to it, so Claude Code and Codex read the same rules: edit only this file.
 
 ---
 
@@ -32,6 +32,7 @@ Projects:
 - Implement Export/Import JSON in every app (schemaVersion + replace import at minimum).
 - Never break existing local data without a migration path or export/import workaround.
 - Avoid bundle ID / App Group ID changes.
+- Never delete user data automatically.
 
 ### Design
 - No hard-coded colors in UI.
@@ -110,7 +111,7 @@ DesignKit uses:
 
 ## 5) Widgets guidance (when present)
 - Use WidgetKit + App Intents for quick toggles where possible.
-- Keep widget data minimal (snapshot/cache) and refresh timelines intentionally.
+- Widgets are not real-time. Keep widget data minimal (snapshot/cache) and refresh timelines intentionally.
 - If sharing theme across widgets/apps is needed later, use stable App Group storage.
 
 ---
@@ -170,11 +171,11 @@ doc-only commits.
 
 ---
 
-## 10) Brain (Obsidian knowledge base — Claude only)
+## 10) Brain (Obsidian knowledge base)
 
 Durable knowledge from this package goes in my Obsidian brain under the
 [[DesignKit]] MOC, tagged `designkit`. Global conventions — format, when to
-read/write — are in `~/.claude/CLAUDE.md`.
+read/write — are in the vault's `Meta/Brain Conventions.md`.
 
 Worth capturing here: token-system design decisions and their rationale,
 component API decisions, preset/palette decisions, consumer-migration
