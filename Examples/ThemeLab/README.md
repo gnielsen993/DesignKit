@@ -14,11 +14,15 @@ From the DesignKit root with a booted iPhone simulator, run the following with i
 
 Use Categories to jump between the preset families. Tap the saved name to find its tile. Under the ellipsis, switch between Miniatures and Palettes or choose Stack and GameDrawer. The lab also accepts optional launch arguments `game`, `dark` and `palette`.
 
-Choose light or dark for gallery thumbnails and the color editor. Tap a tile, then drag across the sample to reveal more light on the left or dark on the right. The divider starts in the middle each time and moves only the mask. VoiceOver offers quarter steps. Applying the theme keeps the host display setting. Close or drag down to discard, or tap Apply theme to update only this lab until relaunch. The two app samples have independent selections.
+Display offers Match System, Light and Dark for each sample. Open a tile to start at the current appearance. The title states what Apply will use. Tap the handle to switch to the depicted sun or moon, or drag horizontally to compare. Release near either side to select it. Fast horizontal flicks select by direction. A midpoint tie keeps the starting side. Closing discards the draft.
 
-## Appearance comparison
+Apply saves the chosen theme in memory until relaunch. Switching sides and applying also selects that appearance. Returning to the starting side before applying preserves the existing preference, including Match System. Use Display to resume following the system after an explicit change.
 
-Gabe proposed comparing one theme across appearances on one fixed scene. The Snapchat sheet informed the framing. The MD Calculator study informed real-time feedback during a drag. Verified on iPhone 18 Pro with Stack and GameDrawer. Checked full light, full dark, dragging back from the exposed grip, closing, applying and reopening. VoiceOver needs a device check.
+## Appearance picker
+
+Gabe proposed one scene with a light and dark divider. Snapchat informed the compact framing. MD Calculator informed the immediate feedback. Claude’s reversible incognito transition inspired replacing the symbol inside the moving handle. The grip expands during a drag. The symbol changes at halfway, and the title updates on release.
+
+Verified slow releases, a short fast flick, taps, dismissal, applying and reopening, and returning to Match System on the iPhone 18 Pro simulator. Physical haptics and VoiceOver need device checks. Run the nine endpoint checks from this directory with `~/.codex/background-build/run swiftc SnapRule.swift Tests/main.swift -o /private/tmp/theme-snap-check && /private/tmp/theme-snap-check`.
 
 ## Winter and holiday studies
 

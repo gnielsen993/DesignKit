@@ -15,7 +15,8 @@ struct Lab: View {
     @State private var stackCustom: [LabChoice] = []
     @State private var gameCustom: [LabChoice] = []
     @State private var palette = args.contains("palette")
-    @State private var dark = args.contains("dark")
+    @State private var stackMode: ColorScheme? = args.contains("dark") ? .dark : nil
+    @State private var gameMode: ColorScheme? = args.contains("dark") ? .dark : nil
 
     var body: some View {
         ThemeBrowser(
@@ -24,7 +25,7 @@ struct Lab: View {
             saved: game ? gamePreset : stackPreset,
             custom: game ? $gameCustom : $stackCustom,
             palette: $palette,
-            dark: $dark
+            preference: game ? $gameMode : $stackMode
         ) { selection in
             if game { gamePreset = selection } else { stackPreset = selection }
         } preview: { theme in

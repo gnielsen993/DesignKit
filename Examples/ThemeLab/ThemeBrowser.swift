@@ -8,7 +8,7 @@ struct ThemeBrowser<Sample: View, Options: View>: View {
     let saved: LabChoice
     @Binding var custom: [LabChoice]
     @Binding var palette: Bool
-    @Binding var dark: Bool
+    @Binding var preference: ColorScheme?
     let apply: (LabChoice) -> Void
     @ViewBuilder let preview: (Theme) -> Sample
     @ViewBuilder let options: () -> Options
@@ -17,9 +17,10 @@ struct ThemeBrowser<Sample: View, Options: View>: View {
     @Environment(\.dynamicTypeSize) private var size
     @Environment(\.colorScheme) private var system
 
+    private var appearance: ColorScheme { preference ?? system }
     private var host: Theme {
         // Keep navigation legible even for a custom palette with identical ink and ground.
-        saved.customID == nil ? saved.resolve(system, finish) : LabChoice(base: saved.base).resolve(system, finish)
+        saved.customID == nil ? saved.resolve(appearance, finish) : LabChoice(base: saved.base).resolve(appearance, finish)
     }
     private var s: SpacingTokens { host.spacing }
     private var families: [(PresetCategory, [PresetTheme])] { catalog.groupedByCategory() }
@@ -34,9 +35,17 @@ struct ThemeBrowser<Sample: View, Options: View>: View {
                         Label("Custom", systemImage: "paintpalette").font(.subheadline.weight(.medium))
                             .frame(minHeight: 44)
                     }
-                    Button { dark.toggle() } label: {
-                        Image(systemName: dark ? "moon.fill" : "sun.max.fill").frame(width: 44, height: 44)
-                    }.accessibilityLabel(dark ? "Preview light" : "Preview dark")
+                    Menu {
+                        Picker("Display", selection: $preference) {
+                            Text("Match System").tag(ColorScheme?.none)
+                            Text("Light").tag(ColorScheme?.some(.light))
+                            Text("Dark").tag(ColorScheme?.some(.dark))
+                        }
+                    } label: {
+                        Image(systemName: preference == nil ? "circle.lefthalf.filled" :
+                                appearance == .dark ? "moon.fill" : "sun.max.fill")
+                            .frame(width: 44, height: 44)
+                    }.accessibilityLabel("Display")
                     Menu {
                         Picker("Tiles", selection: $palette) {
                             Text("Miniatures").tag(false)
@@ -88,8 +97,9 @@ struct ThemeBrowser<Sample: View, Options: View>: View {
             .foregroundStyle(host.colors.textPrimary)
             .tint(host.colors.textPrimary)
             .background(host.colors.background.ignoresSafeArea())
+            .environment(\.colorScheme, appearance)
             .sheet(item: $editing) { item in
-                CustomEditor(source: item, mode: dark ? .dark : .light, finish: finish,
+                CustomEditor(source: item, mode: appearance, finish: finish,
                              save: { choice in
                                  custom.insert(choice, at: 0)
                                  apply(choice)
@@ -99,8 +109,9 @@ struct ThemeBrowser<Sample: View, Options: View>: View {
             }
             .sheet(item: $detail) { item in
                 PreviewSheet(
-                    finish: finish, saved: saved, item: item, dark: dark,
-                    apply: { selected in
+                    finish: finish, saved: saved, item: item, initial: appearance, followsSystem: preference == nil,
+                    apply: { selected, mode in
+                        if mode != appearance { preference = mode }
                         if selected.customID != nil && !custom.contains(where: { $0.id == selected.id }) {
                             custom.insert(selected, at: 0)
                         }
@@ -125,7 +136,7 @@ struct ThemeBrowser<Sample: View, Options: View>: View {
     }
 
     private func tile(_ preset: LabChoice) -> some View {
-        let mode: ColorScheme = dark ? .dark : .light
+        let mode: ColorScheme = appearance
         let theme = preset.resolve(mode, finish)
         let shape = RoundedRectangle(cornerRadius: host.radii.card)
         return Button { detail = preset } label: {

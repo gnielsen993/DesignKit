@@ -5,14 +5,21 @@ struct PreviewSheet<Sample: View>: View {
     let finish: SurfaceFinish
     let saved: LabChoice
     let item: LabChoice
-    let dark: Bool
+    let initial: ColorScheme
+    let followsSystem: Bool
+    @State private var selection: ColorScheme?
     @State private var editing = false
-    let apply: (LabChoice) -> Void
+    let apply: (LabChoice, ColorScheme) -> Void
     @ViewBuilder let preview: (Theme) -> Sample
     @Environment(\.dynamicTypeSize) private var size
     @Environment(\.dismiss) private var dismiss
 
-    private var mode: ColorScheme { dark ? .dark : .light }
+    private var mode: ColorScheme { selection ?? initial }
+    private var unchanged: Bool { saved.id == item.id && mode == initial }
+    private var caption: String {
+        let appearance = mode == .dark ? "Dark" : "Light"
+        return followsSystem && mode == initial ? appearance + " · Match System" : appearance
+    }
     private var theme: Theme { item.resolve(mode, finish) }
     private var c: ThemeColors {
         item.customID == nil ? theme.colors : LabChoice(base: item.base).resolve(mode, finish).colors
@@ -21,10 +28,14 @@ struct PreviewSheet<Sample: View>: View {
 
     var body: some View {
         VStack(spacing: s.l) {
-            Text(item.displayName)
-                .font(.title2.bold()).lineLimit(2)
-                .multilineTextAlignment(.center)
-                .accessibilityAddTraits(.isHeader)
+            VStack(spacing: s.xs) {
+                Text(item.displayName)
+                    .font(.title2.bold()).lineLimit(2)
+                    .multilineTextAlignment(.center)
+                    .accessibilityAddTraits(.isHeader)
+                Text(caption).font(.subheadline.weight(.medium))
+                    .foregroundStyle(c.textSecondary)
+            }
                 .padding(.horizontal, s.xxl)
                 .frame(maxWidth: .infinity, minHeight: 44)
                 .overlay(alignment: .leading) {
@@ -33,7 +44,8 @@ struct PreviewSheet<Sample: View>: View {
                             .frame(width: 44, height: 44)
                     }.accessibilityLabel("Close preview")
                 }
-            AppearanceComparison(item: item, finish: finish, preview: preview)
+            AppearanceComparison(item: item, finish: finish,
+                                 mode: Binding(get: { mode }, set: { selection = $0 }), preview: preview)
             Button { editing = true } label: {
                 Text("Customize").font(.subheadline.weight(.semibold))
                     .padding(.horizontal, s.l).padding(.vertical, s.s)
@@ -42,13 +54,13 @@ struct PreviewSheet<Sample: View>: View {
             .sheet(isPresented: $editing) {
                 CustomEditor(source: item, mode: mode, finish: finish, save: { choice in
                     editing = false
-                    apply(choice)
+                    apply(choice, mode)
                 }, preview: preview)
             }
             Button {
-                if saved.id == item.id { dismiss() } else { apply(item) }
+                if unchanged { dismiss() } else { apply(item, mode) }
             } label: {
-                Text(saved.id == item.id ? "Done" : "Apply theme")
+                Text(unchanged ? "Done" : "Apply theme")
                     .font(.headline)
                     .padding(s.l).frame(maxWidth: .infinity)
                     .foregroundStyle(c.background)
