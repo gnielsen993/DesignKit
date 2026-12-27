@@ -32,7 +32,7 @@ Verified slow releases, a short fast flick, taps, dismissal, applying and reopen
 
 The holiday tiles now default to solid colors following the Stack trial. Collections.pdf records the earlier patterned experiment. Winter draws on foliage, ice and mountain light. Holiday explores three original textile patterns. The recording suggested the warmth of holiday pajamas. Pine Flannel layers pine and red thread with gold pinstripes. Holly Stitch draws diamond shapes from individual knit stitches. Gilt Ribbon uses bands of gold. Choose Plaid, Knit or Ribbon in the custom editor to try them on another palette.
 
-Color studies tint the ground, card, text and accent together. Compare Current and Refined by column. Arctic pairs with Snowmelt, Lemonade with Honeycomb and Lavender with Lilac Rain. The Current row repeats three catalog entries for comparison only. First collection retains the six earlier palettes with working names Apricot Haze, Iris Hour, Meadow Light, Glacial Run, Star Orchard and Pearl Veil.
+Start with Palette pairs. The Lemonade tile there tests a purple night background. Bright retains the catalog version for comparison. See the [palette audit](PaletteAudit.md) and [light and dark samples](ThemeAudit.pdf). The Current and Refined rows in Collections.pdf are historical.
 
 These are static lab groups. No calendar scheduling, catalog changes or automatic theme changes. On iPhone 18 Pro, checked the three textile scenes in both appearances, the tonal comparison, category jumps and selecting Plaid on Honeycomb. Production would need contrast and accessibility checks on real screens.
 

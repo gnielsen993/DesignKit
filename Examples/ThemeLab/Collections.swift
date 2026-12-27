@@ -8,6 +8,11 @@ extension LabChoice {
     }
 
     static let collections = [
+        Collection(title: "Palette pairs", choices: [
+            snowmelt, lemonade, irisHour, starOrchard,
+            tonal("Lilac Rain", .lavender, .lavender, .lavender, strength: 0.22),
+            tonal("Honeycomb", .cream, .lemonade, .walnut, strength: 0.55)
+        ]),
         Collection(title: "Winter", choices: [
             tonal("Frost Fern", .frostlime, .mintChip, .forest, strength: 0.14),
             tonal("Ice Lantern", .nord, .poolside, .navy, strength: 0.21),
@@ -26,16 +31,53 @@ extension LabChoice {
             tonal("Harbor Rain", .midnight, .poolside, .poolside, strength: 0.40),
             tonal("Orchid Smoke", .vaporwave, .barbie, .ghostOrchid, strength: 0.20)
         ]),
-        Collection(title: "Current", choices: [.arctic, .lemonade, .lavender].map {
-            LabChoice(base: $0, name: $0.displayName)
-        }),
-        Collection(title: "Refined", choices: [
-            tonal("Snowmelt", .arctic, .poolside, .poolside, strength: 0.25),
-            tonal("Honeycomb", .cream, .lemonade, .walnut, strength: 0.55),
-            tonal("Lilac Rain", .lavender, .lavender, .lavender, strength: 0.22)
-        ]),
         Collection(title: "First collection", choices: studies)
     ]
+
+    // Keep the catalog unchanged. The Bright group still shows the original Lemonade.
+    private static var lemonade: LabChoice {
+        let lemon = PresetCatalog.theme(for: .lemonade).anchors(for: .light)
+        let plum = PresetCatalog.theme(for: .vaporwave).anchors(for: .dark)
+        return LabChoice(base: .lemonade, name: "Lemonade",
+                         dark: ThemeColorOverrides(background: blend(plum.background, lemon.accent, 0.32),
+                                                   surface: blend(plum.surface, lemon.accent, 0.45),
+                                                   accentPrimary: lemon.background))
+    }
+
+    private static var snowmelt: LabChoice {
+        var ice = tonal("Snowmelt", .arctic, .poolside, .poolside, strength: 0.25)
+        let arctic = PresetCatalog.theme(for: .arctic)
+        let pool = PresetCatalog.theme(for: .poolside)
+        ice.light.textPrimary = arctic.dark.background
+        ice.light.accentPrimary = blend(arctic.light.accent, pool.light.accent, 0.36)
+        ice.dark.accentPrimary = arctic.dark.accent
+        return ice
+    }
+
+    private static var irisHour: LabChoice {
+        var iris = study("Iris Hour", .poolside, .barbie, .lemonade)
+        iris.light.background = blend(PresetCatalog.theme(for: .poolside).light.background,
+                                      PresetCatalog.theme(for: .lavender).dark.accent, 0.60)
+        iris.light.textPrimary = PresetCatalog.theme(for: .midnight).dark.background
+        let violet = PresetCatalog.theme(for: .lavender).dark
+        let blue = PresetCatalog.theme(for: .navy).light
+        iris.dark.background = blend(violet.background, blue.accent, 0.24)
+        iris.dark.surface = blend(violet.surface, blue.accent, 0.33)
+        iris.dark.accentPrimary = violet.accent
+        return iris
+    }
+
+    private static var starOrchard: LabChoice {
+        var stars = study("Star Orchard", .vaporwave, .poolside, .walnut, .sky)
+        let ocean = PresetCatalog.theme(for: .poolside).dark
+        let gold = PresetCatalog.theme(for: .lemonade).light.background
+        stars.light.accentPrimary = blend(PresetCatalog.theme(for: .walnut).light.accent,
+                                         ocean.background, 0.36)
+        stars.dark.background = blend(ocean.background, PresetCatalog.theme(for: .mintChip).dark.background, 0.38)
+        stars.dark.surface = ocean.surface
+        stars.dark.accentPrimary = gold
+        return stars
+    }
 
     /// Give the ground, card, ink and accent a common pigment in both appearances.
     private static func tonal(_ name: String, _ base: ThemePreset, _ pigment: ThemePreset,

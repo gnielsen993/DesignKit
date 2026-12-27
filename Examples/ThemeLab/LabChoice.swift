@@ -25,14 +25,12 @@ struct LabChoice: Identifiable {
 
     static let studies: [LabChoice] = [
         study("Apricot Haze", .barbie, .lemonade, .barbie),
-        study("Iris Hour", .poolside, .barbie, .lemonade),
         study("Meadow Light", .lemonade, .mintChip, .mintChip),
         study("Glacial Run", .mintChip, .poolside, .poolside, .contour),
-        study("Star Orchard", .vaporwave, .poolside, .lemonade, .sky),
         study("Pearl Veil", .lavender, .sakura, .barbie, .silk)
     ]
 
-    private static func study(_ name: String, _ base: ThemePreset, _ tint: ThemePreset,
+    static func study(_ name: String, _ base: ThemePreset, _ tint: ThemePreset,
                               _ ink: ThemePreset, _ pattern: Pattern = .solid) -> LabChoice {
         func colors(_ mode: ColorScheme) -> ThemeColorOverrides {
             let a = PresetCatalog.theme(for: base).anchors(for: mode)
