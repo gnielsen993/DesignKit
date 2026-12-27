@@ -1,0 +1,115 @@
+Family,Theme,Mode,Ground,Card,Accent,Ink
+Greens,Meadow Light,light,c4e374,eff8d5,065f46,422006
+Greens,Meadow Light,dark,2a3312,3c471e,6ee7b7,fff4b3
+Greens,Matcha,light,f3f4e9,f9faf1,7a8c4c,2a2e1a
+Greens,Matcha,dark,101308,191d10,b8cb78,e7ebda
+Greens,Frostlime,light,effbf4,f7fefa,059669,052e1b
+Greens,Frostlime,dark,06110c,0b1b14,86efac,d1fae5
+Greens,Sage,light,e7ebe3,f2f4ee,516b52,1f2a22
+Greens,Sage,dark,131814,1c221d,8fb08b,e7ebe3
+Greens,Forest Night,light,e6ede3,f2f6ef,2f5d3a,1a2b1f
+Greens,Forest Night,dark,0e1712,152018,68b37b,e6ede3
+Greens,Frost Fern,light,cee5dc,e8f5ef,0b5c50,092521
+Greens,Frost Fern,dark,061811,173328,2dc5ab,e0faed
+Greens,Pine Flannel,light,9ec0b1,d4e2d9,0d4c38,122d1d
+Greens,Pine Flannel,dark,0c261d,20382b,6ee7b7,def2e4
+Greens,Salt Marsh,light,8eb8b0,d2e4e2,0c5c5b,0b2634
+Greens,Salt Marsh,dark,072824,1a3534,2dc5ab,dffafd
+Greens,Mint Chip,light,6ee7b7,d1fae5,065f46,042f1a
+Greens,Mint Chip,dark,0a3d2d,125540,6ee7b7,d1fae5
+Greens,Evergreen,light,9ec0b1,d4e2d9,be123c,060a14
+Greens,Evergreen,dark,0c261d,20382b,e6516c,def2e4
+Quiet,Paper,light,ffffff,f7f7f7,111111,111111
+Quiet,Paper,dark,000000,161616,ffffff,f2f2f2
+Quiet,Charcoal,light,f3f4f6,ffffff,3f3f46,18181b
+Quiet,Charcoal,dark,000000,18181b,e4e4e7,fafafa
+Quiet,Serika,light,e1e1e3,f4f4f6,e2b714,323437
+Quiet,Serika,dark,323437,3a3d40,e2b714,d1d0c5
+Quiet,Cream,light,f4ecd8,faf3e0,8c5a2b,2b1d0e
+Quiet,Cream,dark,1e1a14,2a241b,d9a771,f4ecd8
+Quiet,Sand,light,ede3d2,f6eedf,b25b3d,2f231a
+Quiet,Sand,dark,201913,2b221b,e0855f,ede3d2
+Quiet,Nord,light,eceff4,e5e9f0,5e81ac,2e3440
+Quiet,Nord,dark,2e3440,3b4252,88c0d0,eceff4
+Gold and violet,Lavender,light,f4f0fb,fbf8ff,8b5cf6,2e1b4b
+Gold and violet,Lavender,dark,140f20,1d1830,c4b5fd,ede9fe
+Gold and violet,Voltage,light,f4f0fa,fbf7ff,7c3aed,1b0a3e
+Gold and violet,Voltage,dark,0b0820,14102d,facc15,ede9fe
+Gold and violet,Lemonade trial,light,fde047,fff7cc,7e22ce,422006
+Gold and violet,Lemonade trial,dark,330f5e,47157e,fde047,fff4b3
+Gold and violet,Lemonade,light,fde047,fff7cc,7e22ce,422006
+Gold and violet,Lemonade,dark,3f2d00,52400b,fde047,fff4b3
+Gold and violet,Honeycomb,light,f9e588,faeec0,83400b,201b19
+Gold and violet,Honeycomb,dark,2e2818,433b20,f7b01c,f6f1e5
+Gold and violet,Gilt Ribbon,light,f6eabe,f8f0d4,83400b,201b19
+Gold and violet,Gilt Ribbon,dark,2e2818,433b20,f7b01c,f6f1e5
+Gold and violet,Gruvbox,light,fbf1c7,f2e5bc,d65d0e,3c3836
+Gold and violet,Gruvbox,dark,282828,32302f,fe8019,ebdbb2
+Blush,Bubblegum,light,fff1f5,fff8fa,ec4899,500724
+Blush,Bubblegum,dark,1a0c12,25121b,f472b6,ffe4ed
+Blush,Sakura,light,fff5f7,fffafb,d6587e,4a1023
+Blush,Sakura,dark,1c1015,271620,f9a8b8,ffe6ec
+Blush,Rose Gold,light,fbf0ea,fff7f3,b76e79,3e1f1a
+Blush,Rose Gold,dark,1a100e,261913,e8a9a4,f6e4de
+Blush,Coral,light,fff2ee,fff8f5,f97361,4a1a12
+Blush,Coral,dark,1a0f0b,251612,fb9a8a,ffe2da
+Blush,Apricot Haze,light,f89e8a,fcddde,831843,3d0e28
+Blush,Apricot Haze,dark,461919,5a2528,f9a8d4,fdd5e8
+Blush,Barbie,light,f472b6,fbcfe8,831843,3d0e28
+Blush,Barbie,dark,4a0c2a,5e1638,f9a8d4,fdd5e8
+Blush,Rose Dawn,light,faf4ed,fffaf3,b4637a,575279
+Blush,Rose Dawn,dark,191724,1f1d2e,eb6f92,e0def4
+Blush,Alpenglow,light,e2c8cb,f5e8e5,992952,3c3c5b
+Blush,Alpenglow,dark,271728,392e42,fa809b,eae9f7
+Orchids,Lilac Rain,light,ddcffa,f0e9fd,6a45b8,2e1b4b
+Orchids,Lilac Rain,dark,251a3f,312b49,c4b5fd,ede9fe
+Orchids,Bellflower,light,ebb6f7,f5e0fc,6a45b8,2e1b4b
+Orchids,Bellflower,dark,401b4e,372340,d1a2e9,ede9fe
+Orchids,Ghost Orchid,light,f7eef6,fdf6fc,c026d3,2e0a30
+Orchids,Ghost Orchid,dark,120a1a,1c1028,e879f9,f3e8ff
+Orchids,Orchid Smoke,light,dec3d6,f1e4f0,8a1ca0,2c093d
+Orchids,Orchid Smoke,dark,1f082d,351e4f,ed86ef,e7eefe
+Orchids,Damson Ink,light,c490a7,e8d1dd,64133c,340c2d
+Orchids,Damson Ink,dark,320e26,37223d,f9a8d4,f7e1f6
+Orchids,Vaporwave,light,f5eefb,fbf6ff,d946ef,2a0945
+Orchids,Vaporwave,dark,10062a,1a0b3d,f472b6,e0f2fe
+Orchids,Pearl Veil,light,f8f2f9,fcf9fe,831843,2e1b4b
+Orchids,Pearl Veil,dark,170f1c,20172a,f9a8d4,ede9fe
+Blues,Arctic,light,f0f9fc,f9fdfe,0891b2,082f3a
+Blues,Arctic,dark,081317,0f1d22,67e8f9,cffafe
+Blues,Snowmelt,light,b7cdd8,e1ecf1,09779a,081317
+Blues,Snowmelt,dark,091c25,1a353c,67e8f9,cffafe
+Blues,Ice Lantern,light,bdccd8,d7dfe7,2852ad,222938
+Blues,Ice Lantern,dark,293746,405666,62b8fa,f1f3f7
+Blues,Harbor Rain,light,91aec0,d0dde6,0d3856,0c2234
+Blues,Harbor Rain,dark,081b2b,192e3e,67e8f9,dbeff5
+Blues,Midnight,light,eaf0f6,f3f7fb,1e3a8a,0f172a
+Blues,Midnight,dark,060a14,0e1525,38bdf8,e2e8f0
+Blues,Iris Hour,light,9fc9fb,deebf6,7e22ce,060a14
+Blues,Iris Hour,dark,182351,20316e,c4b5fd,cffafe
+Blues,Dracula,light,f5f3fb,ffffff,6b3fa0,282a36
+Blues,Dracula,dark,282a36,343746,bd93f9,f8f8f2
+Water,Glacial Run,light,6be7d1,d0faee,0c4a6e,042f1a
+Water,Glacial Run,dark,093936,115049,67e8f9,d1fae5
+Water,Poolside,light,67e8f9,cffafe,0c4a6e,083344
+Water,Poolside,dark,083344,0f4759,67e8f9,cffafe
+Water,Star Orchard,light,bcecfa,ecf7ff,76471e,2a0945
+Water,Star Orchard,dark,09373b,0f4759,fde047,e0f2fe
+Clay and wine,Ember,light,fbf2e9,fff8f0,d54a13,2b1108
+Clay and wine,Ember,dark,110907,1d0f0a,fb923c,fee9d6
+Clay and wine,Canyon Clay,light,f1bdac,f4dccc,84420f,231e20
+Clay and wine,Canyon Clay,dark,502d24,443028,f79d2f,f2ece2
+Clay and wine,Holly Stitch,light,e4a6b4,f3d8dd,89122e,20141d
+Clay and wine,Holly Stitch,dark,360b14,361c1e,fb7185,f7eced
+Clay and wine,Oxblood,light,f6ecec,fbf4f4,7a1e2b,2a1215
+Clay and wine,Oxblood,dark,120909,1b1010,c94f5f,f6e4e4
+Classic,Forest,light,f8fafc,ffffff,0f766e,0f172a
+Classic,Forest,dark,000000,131313,14b8a6,f9fafb
+Classic,Navy,light,f8fafc,ffffff,2563eb,0f172a
+Classic,Navy,dark,000000,131313,60a5fa,f9fafb
+Classic,Maroon,light,f8fafc,ffffff,be123c,0f172a
+Classic,Maroon,dark,000000,131313,fb7185,f9fafb
+Classic,Walnut,light,f8fafc,ffffff,b45309,0f172a
+Classic,Walnut,dark,000000,131313,f59e0b,f9fafb
+Classic,Stone,light,f8fafc,ffffff,475569,0f172a
+Classic,Stone,dark,000000,131313,94a3b8,f9fafb

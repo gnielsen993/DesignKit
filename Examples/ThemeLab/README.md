@@ -10,9 +10,31 @@ From the DesignKit root with a booted iPhone simulator, run the following with i
 ~/.codex/background-build/run bash Examples/ThemeLab/run.sh "$UDID"
 ```
 
-## Shortlist study
+## Spectrum study
 
-[Compare all 16 Stack choices in light and dark](Shortlist.png). Open the ellipsis and toggle Full catalog to revisit the 56-entry comparison, or launch with `all`. A selected theme outside the current gallery stays under Saved. GameDrawer has its additional Classic slot. This experiment does not remove any shipped preset or change saved identifiers.
+[Compare nine families in both appearances](Spectrum.pdf). This is a review gallery of 34 Stack presets and 23 studies, including Evergreen and the alternate Lemonade. The order is hand arranged by color and purpose. Use Categories to jump between families and Display to change appearance without reordering. The ellipsis switches between Spectrum, Full catalog (earlier grouping) and Shortlist. The lab defaults to Spectrum. Launch with `all` or `shortlist` for the earlier comparisons.
+
+Gabe found the shortlist too narrow. Preserve quiet, vivid and distinctive choices within a family. Keep existing favorites reachable. Review the candidates in context before deciding which to combine.
+
+### Review thresholds
+
+[All 1,596 pairs](SpectrumPairs.csv) use the [resolved Stack color snapshot](SpectrumColors.csv). Run `python3 Tests/spectrum.py` here to recalculate from that snapshot. Refresh the snapshot from the ruled Progress sample after any palette change. Scores are 100 times OKLab distance, weighted 40% background, 20% card, 30% accent and 10% primary text. Lower scores mean more similar colors.
+
+These are working thresholds for this catalog. They flag 30 pairs for visual review. No theme is removed by the score.
+
+- Both appearances at or below 5 flags 18 pairs. A cutoff of 4 flags only six and misses Pine Flannel versus Salt Marsh. At 6 it flags 29, including distinct roles like Meadow Light and Mint Chip.
+- One appearance at or below 3 adds six pairs. Inspect that mode. Voltage resembles Lavender by day but has its own electric yellow at night.
+- Both appearances at or below 2 after excluding OKLab lightness adds another six pairs. This tests whether brightness accounts for most of the separation. It also flags intentional neutrals, so check the reason for choosing each one.
+
+### First decisions to explore
+
+- Keep Meadow Light, Matcha and Mint Chip for lime, quiet olive and bright mint. Compare Sage to Forest Night. Keep Frost Fern as the cool everyday green and try cranberry Evergreen for holiday instead of plain Pine Flannel. Check Salt Marsh against both.
+- Keep Voltage as a reference. The Lemonade trial borrows the same purple-to-yellow accent change even though the ground differs. Explore a golden ground with violet marks in both appearances before accepting the reversal.
+- Keep Rose Gold as the warm blush reference when evaluating Sakura and Coral. Preserve Paper and Serika as quiet choices. Serika still needs a stronger light chart. Review repeated roles, patterns and seasonal use even when scores are high.
+
+## Earlier shortlist study
+
+[Compare all 16 Stack choices in light and dark](Shortlist.png). Open the ellipsis and choose Full catalog to revisit the 56-entry comparison, or launch with `all`. A selected theme outside the current gallery stays under Saved. GameDrawer has its additional Classic slot. This experiment does not remove any shipped preset or change saved identifiers.
 
 - Soft keeps one cool blue, one blush and one olive. Snowmelt takes the blue slot over Nord and Arctic for this trial.
 - Bright keeps Lemonade, Poolside and Barbie. Poolside and Barbie use darker secondary ink by day.

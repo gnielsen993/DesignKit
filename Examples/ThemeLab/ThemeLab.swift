@@ -9,7 +9,14 @@ import DesignKit
 
 struct Lab: View {
     static let args = ProcessInfo.processInfo.arguments
-    @State private var fullCatalog = args.contains("all")
+    enum Gallery: String, CaseIterable {
+        case spectrum = "Spectrum"
+        case full = "Full catalog"
+        case shortlist = "Shortlist"
+    }
+
+    @State private var gallery: Gallery = args.contains("all") ? .full :
+        (args.contains("shortlist") ? .shortlist : .spectrum)
     @State private var game = args.contains("game")
     @State private var stackPreset = LabChoice(base: .forest)
     @State private var gamePreset = LabChoice(base: .classicMuted)
@@ -20,7 +27,8 @@ struct Lab: View {
     @State private var gameMode: ColorScheme? = args.contains("dark") ? .dark : nil
 
     private var sections: [LabChoice.Collection] {
-        guard fullCatalog else { return LabChoice.shortlist(includeClassic: game) }
+        if gallery == .shortlist { return LabChoice.shortlist(includeClassic: game) }
+        if gallery == .spectrum { return LabChoice.spectrum(includeClassic: game) }
         let presets = PresetCatalog.all.filter { game || $0.id != ThemePreset.classicMuted.rawValue }
         return LabChoice.collections + presets.groupedByCategory().map { category, entries in
             LabChoice.Collection(title: category.displayName, choices: entries.compactMap { entry in
@@ -46,7 +54,9 @@ struct Lab: View {
                 StackSample(theme: theme)
             }
         } options: {
-            Toggle("Full catalog", isOn: $fullCatalog)
+            Picker("Gallery", selection: $gallery) {
+                ForEach(Gallery.allCases, id: \.self) { Text($0.rawValue).tag($0) }
+            }
             Picker("Sample", selection: $game) {
                 Text("Stack").tag(false)
                 Text("GameDrawer").tag(true)

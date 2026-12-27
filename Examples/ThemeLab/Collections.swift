@@ -25,7 +25,7 @@ extension LabChoice {
     }
 
     // Use the narrow cranberry marks from Stack's evergreen study for the chart and check.
-    private static var evergreen: LabChoice {
+    static var evergreen: LabChoice {
         var choice = pine
         choice.name = "Evergreen"
         let berry = PresetCatalog.theme(for: .maroon)
@@ -72,7 +72,7 @@ extension LabChoice {
     private static var lemonade: LabChoice {
         let lemon = PresetCatalog.theme(for: .lemonade).anchors(for: .light)
         let plum = PresetCatalog.theme(for: .vaporwave).anchors(for: .dark)
-        return LabChoice(base: .lemonade, name: "Lemonade",
+        return LabChoice(base: .lemonade, name: "Lemonade trial",
                          dark: ThemeColorOverrides(background: blend(plum.background, lemon.accent, 0.32),
                                                    surface: blend(plum.surface, lemon.accent, 0.45),
                                                    accentPrimary: lemon.background))
