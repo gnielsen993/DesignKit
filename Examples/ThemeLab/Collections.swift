@@ -160,14 +160,14 @@ extension LabChoice {
         ]),
         Collection(title: "Holiday", choices: [
             pine,
-            tonal("Holly Stitch", .oxblood, .maroon, .maroon, strength: 0.32),
+            hollyStitch,
             giltRibbon
         ]),
         Collection(title: "Color studies", choices: [
             marsh,
             damson,
             bellflower,
-            tonal("Canyon Clay", .sand, .coral, .walnut, strength: 0.34),
+            canyonClay,
             harborRain,
             orchidSmoke
         ]),
@@ -176,6 +176,8 @@ extension LabChoice {
 
     private static let giltRibbon = tonal("Gilt Ribbon", .cream, .lemonade, .walnut, strength: 0.18)
 
+    private static let canyonClay = tonal("Canyon Clay", .sand, .coral, .walnut, strength: 0.34)
+    private static let hollyStitch = tonal("Holly Stitch", .oxblood, .maroon, .maroon, strength: 0.32)
     private static let iceLantern = tonal("Ice Lantern", .nord, .poolside, .navy, strength: 0.21)
     private static let harborRain = tonal("Harbor Rain", .midnight, .poolside, .poolside, strength: 0.40)
     private static let damson = tonal("Damson Ink", .ghostOrchid, .barbie, .barbie, strength: 0.44)
@@ -355,6 +357,27 @@ extension LabChoice {
             Collection(title: "Water", choices: [bright(.poolside), lagoon, tide]),
             Collection(title: "Neighbors", choices: [bright(.mintChip), saltMarshBlue, snowmelt]),
             Collection(title: "Alternatives", choices: [glacier, starOrchard])
+        ]
+    }()
+}
+
+extension LabChoice {
+    static let clayReview: [Collection] = {
+        let sand = PresetCatalog.theme(for: .sand).light
+        let wine = PresetCatalog.theme(for: .oxblood).light
+        var clay = canyonClay
+        clay.light.textSecondary = blend(sand.textPrimary, sand.background, 0.17)
+        var currant = hollyStitch
+        currant.name = "Red Currant"
+        currant.light.textSecondary = blend(wine.textPrimary, wine.background, 0.17)
+        return [
+            Collection(title: "Clay and wine", choices: [
+                LabChoice(base: .ember), dune, clay, currant, LabChoice(base: .oxblood)
+            ]),
+            Collection(title: "Neighbors", choices: [
+                LabChoice(base: .roseGold), LabChoice(base: .walnut), LabChoice(base: .maroon)
+            ]),
+            Collection(title: "Holiday", choices: [giltRibbon, evergreen])
         ]
     }()
 }
