@@ -10,8 +10,10 @@ import DesignKit
 struct Lab: View {
     static let args = ProcessInfo.processInfo.arguments
     @State private var game = args.contains("game")
-    @State private var stackPreset = ThemePreset.forest
-    @State private var gamePreset = ThemePreset.classicMuted
+    @State private var stackPreset = LabChoice(base: .forest)
+    @State private var gamePreset = LabChoice(base: .classicMuted)
+    @State private var stackCustom: [LabChoice] = []
+    @State private var gameCustom: [LabChoice] = []
     @State private var palette = args.contains("palette")
     @State private var dark = args.contains("dark")
 
@@ -20,6 +22,7 @@ struct Lab: View {
             catalog: PresetCatalog.all.filter { game || $0.id != ThemePreset.classicMuted.rawValue },
             finish: game ? .standard : .ruled,
             saved: game ? gamePreset : stackPreset,
+            custom: game ? $gameCustom : $stackCustom,
             palette: $palette,
             dark: $dark
         ) { selection in

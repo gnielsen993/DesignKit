@@ -5,17 +5,22 @@ import DesignKit
 struct ThemeBrowser<Sample: View, Options: View>: View {
     let catalog: [PresetTheme]
     let finish: SurfaceFinish
-    let saved: ThemePreset
+    let saved: LabChoice
+    @Binding var custom: [LabChoice]
     @Binding var palette: Bool
     @Binding var dark: Bool
-    let apply: (ThemePreset) -> Void
+    let apply: (LabChoice) -> Void
     @ViewBuilder let preview: (Theme) -> Sample
     @ViewBuilder let options: () -> Options
-    @State private var detail: ThemePreset?
+    @State private var detail: LabChoice?
+    @State private var editing: LabChoice?
     @Environment(\.dynamicTypeSize) private var size
     @Environment(\.colorScheme) private var system
 
-    private var host: Theme { Theme.resolve(preset: saved, scheme: system, overrides: nil, finish: finish) }
+    private var host: Theme {
+        // Keep navigation legible even for a custom palette with identical ink and ground.
+        saved.customID == nil ? saved.resolve(system, finish) : LabChoice(base: saved.base).resolve(system, finish)
+    }
     private var s: SpacingTokens { host.spacing }
     private var families: [(PresetCategory, [PresetTheme])] { catalog.groupedByCategory() }
 
@@ -25,6 +30,10 @@ struct ThemeBrowser<Sample: View, Options: View>: View {
                 HStack {
                     Text("Themes").font(.custom("Iowan Old Style", size: 34, relativeTo: .largeTitle))
                     Spacer()
+                    Button { editing = saved } label: {
+                        Label("Custom", systemImage: "paintpalette").font(.subheadline.weight(.medium))
+                            .frame(minHeight: 44)
+                    }
                     Button { dark.toggle() } label: {
                         Image(systemName: dark ? "moon.fill" : "sun.max.fill").frame(width: 44, height: 44)
                     }.accessibilityLabel(dark ? "Preview light" : "Preview dark")
@@ -40,6 +49,8 @@ struct ThemeBrowser<Sample: View, Options: View>: View {
                 }
                 HStack {
                     Menu {
+                        if !custom.isEmpty { Button("Saved") { scroll.scrollTo("Saved", anchor: .top) } }
+                        Button("New ideas") { scroll.scrollTo("New ideas", anchor: .top) }
                         ForEach(families, id: \.0) { family, _ in
                             Button(family.displayName) { scroll.scrollTo(family, anchor: .top) }
                         }
@@ -51,27 +62,19 @@ struct ThemeBrowser<Sample: View, Options: View>: View {
                     }
                     Spacer()
                     Button { scroll.scrollTo(saved.id, anchor: .center) } label: {
-                        Label(saved.displayName, systemImage: "checkmark.circle.fill")
+                        Label(saved.displayName, systemImage: "checkmark.circle.fill").lineLimit(1)
                             .foregroundStyle(host.colors.accentPrimary).frame(minHeight: 44)
                     }.accessibilityLabel("Find current theme, \(saved.displayName)")
                 }.font(.subheadline.weight(.medium))
                 DKRule(theme: host)
                 ScrollView {
                     VStack(alignment: .leading, spacing: s.xl) {
+                        if !custom.isEmpty { group("Saved", custom).id("Saved") }
+                        group("New ideas", LabChoice.studies).id("New ideas")
                         ForEach(families, id: \.0) { category, entries in
-                            VStack(alignment: .leading, spacing: s.m) {
-                                Text(category.displayName)
-                                    .font(.title3.weight(.semibold))
-                                    .accessibilityAddTraits(.isHeader)
-                                LazyVGrid(columns: [GridItem(.adaptive(minimum: size.isAccessibilitySize ? 150 : 102),
-                                                           spacing: s.m)], spacing: s.l) {
-                                    ForEach(entries) { entry in
-                                        if let preset = ThemePreset(rawValue: entry.id) {
-                                            tile(preset).id(entry.id)
-                                        }
-                                    }
-                                }
-                            }.padding(.top, s.m).id(category)
+                            group(category.displayName, entries.compactMap { entry in
+                                ThemePreset(rawValue: entry.id).map { LabChoice(base: $0) }
+                            }).id(category)
                         }
                     }.padding(.horizontal, s.xs).padding(.bottom, s.xl)
                 }.scrollIndicators(.hidden)
@@ -81,10 +84,22 @@ struct ThemeBrowser<Sample: View, Options: View>: View {
             .foregroundStyle(host.colors.textPrimary)
             .tint(host.colors.textPrimary)
             .background(host.colors.background.ignoresSafeArea())
+            .sheet(item: $editing) { item in
+                CustomEditor(source: item, mode: dark ? .dark : .light, finish: finish,
+                             save: { choice in
+                                 custom.insert(choice, at: 0)
+                                 apply(choice)
+                                 editing = nil
+                                 scroll.scrollTo("Saved", anchor: .top)
+                             }, preview: preview)
+            }
             .sheet(item: $detail) { item in
                 PreviewSheet(
                     finish: finish, saved: saved, item: item, dark: dark,
                     apply: { selected in
+                        if selected.customID != nil && !custom.contains(where: { $0.id == selected.id }) {
+                            custom.insert(selected, at: 0)
+                        }
                         apply(selected)
                         detail = nil
                         scroll.scrollTo(selected.id, anchor: .center)
@@ -95,20 +110,30 @@ struct ThemeBrowser<Sample: View, Options: View>: View {
         }
     }
 
-    private func tile(_ preset: ThemePreset) -> some View {
+    private func group(_ title: String, _ choices: [LabChoice]) -> some View {
+        VStack(alignment: .leading, spacing: s.m) {
+            Text(title).font(.title3.weight(.semibold)).accessibilityAddTraits(.isHeader)
+            LazyVGrid(columns: [GridItem(.adaptive(minimum: size.isAccessibilitySize ? 150 : 102),
+                                         spacing: s.m)], spacing: s.l) {
+                ForEach(choices) { choice in tile(choice).id(choice.id) }
+            }
+        }.padding(.top, s.m)
+    }
+
+    private func tile(_ preset: LabChoice) -> some View {
         let mode: ColorScheme = dark ? .dark : .light
-        let theme = Theme.resolve(preset: preset, scheme: mode, overrides: nil, finish: finish)
+        let theme = preset.resolve(mode, finish)
         let shape = RoundedRectangle(cornerRadius: host.radii.card)
         return Button { detail = preset } label: {
             VStack(spacing: s.s) {
                 TileArt(theme: theme, palette: palette)
                     .environment(\.colorScheme, mode)
                     .frame(height: 99)
-                    .background(theme.colors.background)
+                    .background { LabGround(theme: theme, pattern: preset.pattern).environment(\.colorScheme, mode) }
                     .clipShape(shape)
                     .overlay(shape.strokeBorder(host.colors.textPrimary.opacity(0.10)))
                     .overlay {
-                        if saved == preset {
+                        if saved.id == preset.id {
                             shape.inset(by: -3).stroke(host.colors.accentPrimary, lineWidth: 2)
                         }
                     }
@@ -117,7 +142,7 @@ struct ThemeBrowser<Sample: View, Options: View>: View {
             }
         }.buttonStyle(.plain)
         .accessibilityLabel(preset.displayName)
-        .accessibilityAddTraits(saved == preset ? .isSelected : [])
+        .accessibilityAddTraits(saved.id == preset.id ? .isSelected : [])
     }
 }
 

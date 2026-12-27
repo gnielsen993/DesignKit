@@ -3,23 +3,26 @@ import DesignKit
 
 struct PreviewSheet<Sample: View>: View {
     let finish: SurfaceFinish
-    let saved: ThemePreset
-    let item: ThemePreset
+    let saved: LabChoice
+    let item: LabChoice
     let dark: Bool
-    let apply: (ThemePreset) -> Void
+    @State private var editing = false
+    let apply: (LabChoice) -> Void
     @ViewBuilder let preview: (Theme) -> Sample
     @Environment(\.dynamicTypeSize) private var size
     @Environment(\.dismiss) private var dismiss
 
     private var mode: ColorScheme { dark ? .dark : .light }
-    private var theme: Theme { Theme.resolve(preset: item, scheme: mode, overrides: nil, finish: finish) }
-    private var c: ThemeColors { theme.colors }
+    private var theme: Theme { item.resolve(mode, finish) }
+    private var c: ThemeColors {
+        item.customID == nil ? theme.colors : LabChoice(base: item.base).resolve(mode, finish).colors
+    }
     private var s: SpacingTokens { theme.spacing }
 
     var body: some View {
         VStack(spacing: s.l) {
             Text(item.displayName)
-                .font(.title2.bold())
+                .font(.title2.bold()).lineLimit(2)
                 .multilineTextAlignment(.center)
                 .accessibilityAddTraits(.isHeader)
                 .padding(.horizontal, s.xxl)
@@ -34,10 +37,11 @@ struct PreviewSheet<Sample: View>: View {
                 let scale = min(space.size.width / 360, space.size.height / 480, 0.76)
                 let shape = RoundedRectangle(cornerRadius: theme.radii.sheet, style: .continuous)
                 preview(theme)
+                    .foregroundStyle(theme.colors.textPrimary)
                     .dynamicTypeSize(.large)
                     .environment(\.colorScheme, mode)
                     .frame(width: 360, height: 480)
-                    .background(c.background)
+                    .background { LabGround(theme: theme, pattern: item.pattern).environment(\.colorScheme, mode) }
                     .clipShape(shape)
                     .overlay(shape.strokeBorder(c.textPrimary.opacity(0.12)))
                     .shadow(color: c.accentPrimary.opacity(0.22), radius: s.xl, y: s.s)
@@ -46,10 +50,21 @@ struct PreviewSheet<Sample: View>: View {
                     .allowsHitTesting(false)
                     .accessibilityHidden(true)
             }
+            Button { editing = true } label: {
+                Text("Customize").font(.subheadline.weight(.semibold))
+                    .padding(.horizontal, s.l).padding(.vertical, s.s)
+                    .background(c.surfaceFocus, in: Capsule()).frame(minHeight: 44)
+            }
+            .sheet(isPresented: $editing) {
+                CustomEditor(source: item, mode: mode, finish: finish, save: { choice in
+                    editing = false
+                    apply(choice)
+                }, preview: preview)
+            }
             Button {
-                if saved == item { dismiss() } else { apply(item) }
+                if saved.id == item.id { dismiss() } else { apply(item) }
             } label: {
-                Text(saved == item ? "Done" : "Apply theme")
+                Text(saved.id == item.id ? "Done" : "Apply theme")
                     .font(.headline)
                     .padding(s.l).frame(maxWidth: .infinity)
                     .foregroundStyle(c.background)
@@ -66,6 +81,6 @@ struct PreviewSheet<Sample: View>: View {
                            startPoint: .top, endPoint: .bottom)
                 .background(c.background)
         }
-        .presentationDetents([size.isAccessibilitySize ? .large : .fraction(0.62)])
+        .presentationDetents([size.isAccessibilitySize ? .large : .fraction(0.69)])
     }
 }
