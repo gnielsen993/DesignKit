@@ -71,6 +71,12 @@ struct Workout: View {
                 Image(systemName: "chevron.down").font(.caption)
             }.padding(.vertical, s.s)
             DKRule(theme: theme)
+            HStack {
+                Text("Logged sets").font(.headline)
+                Spacer()
+                Text("2 sets").foregroundStyle(c.textSecondary)
+                Image(systemName: "chevron.down").font(.caption)
+            }
         }.foregroundStyle(c.textPrimary)
     }
 
@@ -112,7 +118,7 @@ struct Puzzle: View {
                         ForEach(0..<9) { col in cell(row * 9 + col) }
                     }
                 }
-            }.frame(maxWidth: 282)
+            }.frame(maxWidth: 340)
             HStack(spacing: s.m) {
                 Label("Reveal", systemImage: "hand.tap")
                     .padding(s.m).foregroundStyle(c.background).background(c.accentPrimary, in: Capsule())

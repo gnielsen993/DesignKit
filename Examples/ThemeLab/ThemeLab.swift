@@ -25,8 +25,17 @@ struct Lab: View {
         ) { selection in
             if game { gamePreset = selection } else { stackPreset = selection }
         } preview: { theme in
-            if game { Puzzle(theme: theme) }
-            else { Workout(theme: theme) }
+            if game {
+                GeometryReader { space in
+                    ScrollView {
+                        Puzzle(theme: theme)
+                            .padding(theme.spacing.l)
+                            .frame(minHeight: space.size.height)
+                    }.scrollBounceBehavior(.basedOnSize)
+                }
+            } else {
+                StackSample(theme: theme)
+            }
         } options: {
             Picker("Sample", selection: $game) {
                 Text("Stack").tag(false)
