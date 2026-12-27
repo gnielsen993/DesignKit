@@ -20,6 +20,7 @@ struct LabChoice: Identifiable {
 
     enum Pattern: String, CaseIterable {
         case solid = "Solid", contour = "Contour", sky = "Stars", silk = "Silk"
+        case hills = "Hills", aurora = "Aurora", koi = "Koi"
         case plaid = "Plaid", knit = "Knit", ribbon = "Ribbon"
     }
 
@@ -71,6 +72,8 @@ struct LabGround: View {
                 switch pattern {
                 case .plaid, .knit, .ribbon:
                     WinterCloth(theme: theme, pattern: pattern)
+                case .hills, .aurora, .koi:
+                    ExpressiveGround(theme: theme, pattern: pattern)
                 case .solid: EmptyView()
                 case .contour:
                     Canvas { context, size in
@@ -94,14 +97,16 @@ struct LabGround: View {
                         for i in 1...84 {
                             let x = size.width * CGFloat((i * 67) % 97) / 97
                             let y = size.height * CGFloat((i * i * 7) % 173) / 173
-                            let nearEdge = x > size.width * 0.64 || x < size.width * 0.05
+                            // Reserve the brightest stars for the open sky beside the figure.
+                            let nearEdge = x > size.width * 0.64 && y < size.height * 0.43
+                            let clearSky = nearEdge || x < size.width * 0.035
                             let r = size.width * (nearEdge && i % 3 == 0 ? 0.017 : 0.003)
                             var star = Path()
                             star.move(to: CGPoint(x: x, y: y - r))
                             for (dx, dy) in [(0.2,-0.2),(0.8,0),(0.2,0.2),(0,1),(-0.2,0.2),(-0.8,0),(-0.2,-0.2)] {
                                 star.addLine(to: CGPoint(x: x + dx * r, y: y + dy * r))
                             }
-                            context.fill(star, with: .color(c.accentPrimary.opacity(0.58)))
+                            context.fill(star, with: .color(c.accentPrimary.opacity(clearSky ? 0.58 : 0.18)))
                         }
                     }
                 case .silk:

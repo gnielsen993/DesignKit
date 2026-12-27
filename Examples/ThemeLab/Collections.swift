@@ -222,7 +222,7 @@ extension LabChoice {
         return iris
     }
 
-    private static var starOrchard: LabChoice {
+    static var starOrchard: LabChoice {
         var stars = study("Star Orchard", .vaporwave, .poolside, .walnut, .sky)
         let ocean = PresetCatalog.theme(for: .poolside).dark
         let gold = PresetCatalog.theme(for: .lemonade).light.background

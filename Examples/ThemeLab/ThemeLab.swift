@@ -10,6 +10,7 @@ import DesignKit
 struct Lab: View {
     static let args = ProcessInfo.processInfo.arguments
     enum Gallery: String, CaseIterable {
+        case expressive = "Expressive"
         case candidates = "All candidates"
         case clay = "Clay and wine"
         case water = "Water review"
@@ -25,6 +26,7 @@ struct Lab: View {
     }
 
     private static var initialGallery: Gallery {
+        if args.contains("expressive") { return .expressive }
         if args.contains("candidates") { return .candidates }
         if args.contains("clay") { return .clay }
         if args.contains("water") { return .water }
@@ -54,15 +56,23 @@ struct Lab: View {
 
     @State private var gallery = initialGallery
     @State private var game = args.contains("game")
-    @State private var stackPreset = initialGallery == .water ? LabChoice.bright(.poolside) : LabChoice(base: initialPreset)
+    private static var initialChoice: LabChoice {
+        switch initialGallery {
+        case .expressive: LabChoice.starOrchard
+        case .water: LabChoice.bright(.poolside)
+        default: LabChoice(base: initialPreset)
+        }
+    }
+    @State private var stackPreset = initialChoice
     @State private var gamePreset = LabChoice(base: .classicMuted)
     @State private var stackCustom: [LabChoice] = []
     @State private var gameCustom: [LabChoice] = []
     @State private var palette = args.contains("palette")
-    @State private var stackMode: ColorScheme? = args.contains("dark") ? .dark : ([.greens, .quiet, .blush, .orchids, .blues, .water, .clay, .candidates].contains(initialGallery) ? .light : nil)
+    @State private var stackMode: ColorScheme? = args.contains("dark") ? .dark : ([.greens, .quiet, .blush, .orchids, .blues, .water, .clay, .candidates, .expressive].contains(initialGallery) ? .light : nil)
     @State private var gameMode: ColorScheme? = args.contains("dark") ? .dark : nil
 
     private var sections: [LabChoice.Collection] {
+        if gallery == .expressive { return LabChoice.expressiveReview }
         if gallery == .candidates { return LabChoice.candidates(includeClassicMuted: game) }
         if gallery == .clay { return LabChoice.clayReview }
         if gallery == .water { return LabChoice.waterReview }
