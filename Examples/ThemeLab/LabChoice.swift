@@ -20,15 +20,16 @@ struct LabChoice: Identifiable {
 
     enum Pattern: String, CaseIterable {
         case solid = "Solid", contour = "Contour", sky = "Stars", silk = "Silk"
+        case plaid = "Plaid", knit = "Knit", ribbon = "Ribbon"
     }
 
     static let studies: [LabChoice] = [
-        study("Guava", .barbie, .lemonade, .barbie),
-        study("Bluebell", .poolside, .barbie, .lemonade),
-        study("Wasabi", .lemonade, .mintChip, .mintChip),
-        study("Ridgeline", .mintChip, .poolside, .poolside, .contour),
-        study("Stardust", .vaporwave, .poolside, .lemonade, .sky),
-        study("Opal", .lavender, .sakura, .barbie, .silk)
+        study("Apricot Haze", .barbie, .lemonade, .barbie),
+        study("Iris Hour", .poolside, .barbie, .lemonade),
+        study("Meadow Light", .lemonade, .mintChip, .mintChip),
+        study("Glacial Run", .mintChip, .poolside, .poolside, .contour),
+        study("Star Orchard", .vaporwave, .poolside, .lemonade, .sky),
+        study("Pearl Veil", .lavender, .sakura, .barbie, .silk)
     ]
 
     private static func study(_ name: String, _ base: ThemePreset, _ tint: ThemePreset,
@@ -44,7 +45,7 @@ struct LabChoice: Identifiable {
         return LabChoice(base: base, name: name, pattern: pattern, light: colors(.light), dark: colors(.dark))
     }
 
-    private static func blend(_ a: Color, _ b: Color, _ fraction: CGFloat) -> Color {
+    static func blend(_ a: Color, _ b: Color, _ fraction: CGFloat) -> Color {
         func channels(_ color: Color) -> [CGFloat] {
             var r: CGFloat = 0, g: CGFloat = 0, b: CGFloat = 0
             UIColor(color).getRed(&r, green: &g, blue: &b, alpha: nil)
@@ -67,6 +68,8 @@ struct LabGround: View {
             c.background
             if !reduce {
                 switch pattern {
+                case .plaid, .knit, .ribbon:
+                    WinterCloth(theme: theme, pattern: pattern)
                 case .solid: EmptyView()
                 case .contour:
                     Canvas { context, size in

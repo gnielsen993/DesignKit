@@ -46,7 +46,8 @@ struct CustomEditor<Sample: View>: View {
                         ForEach(LabChoice.Pattern.allCases, id: \.self) { style in
                             Text(style.rawValue).tag(style)
                         }
-                    }.pickerStyle(.segmented)
+                    }.pickerStyle(.menu).frame(minHeight: 44)
+                    .accessibilityLabel("Pattern")
                     VStack(alignment: .leading, spacing: 0) {
                         Text(mode == .dark ? "Dark colors" : "Light colors").font(.headline)
                         row("Accent", $changes.accentPrimary, c.accentPrimary)

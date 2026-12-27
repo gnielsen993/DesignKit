@@ -1,5 +1,7 @@
 # Theme Lab
 
+[View the winter, holiday and tonal studies](Collections.pdf).
+
 [Compare the custom editor, solids and patterns](Ideas.pdf). [See the compact preview](Compact.pdf). Earlier experiments compared [two galleries](Comparison.pdf) and [navigable previews](PreviewFrames.pdf).
 
 From the DesignKit root with a booted iPhone simulator, run the following with its UDID.
@@ -14,11 +16,19 @@ Use Categories to jump between the preset families. Tap the saved name to find i
 
 Choose light or dark in the gallery. Tap a tile for one still scene. Close or drag down to discard, or tap Apply theme to update only this lab until relaunch. The two app samples have independent selections.
 
-## Custom and New ideas
+## Winter and holiday studies
+
+Winter draws on foliage, ice and mountain light. Holiday explores three original textile patterns. The recording suggested the warmth of holiday pajamas. Pine Flannel layers pine and red thread with gold pinstripes. Holly Stitch draws diamond shapes from individual knit stitches. Gilt Ribbon uses bands of gold. Choose Plaid, Knit or Ribbon in the custom editor to try them on another palette.
+
+Color studies tint the ground, card, text and accent together. Compare Current and Refined by column. Arctic pairs with Snowmelt, Lemonade with Honeycomb and Lavender with Lilac Rain. The Current row repeats three catalog entries for comparison only. First collection retains the six earlier palettes with working names Apricot Haze, Iris Hour, Meadow Light, Glacial Run, Star Orchard and Pearl Veil.
+
+These are static lab groups. No calendar scheduling, catalog changes or automatic theme changes. On iPhone 18 Pro, checked the three textile scenes in both appearances, the tonal comparison, category jumps and selecting Plaid on Honeycomb. Production would need contrast and accessibility checks on real screens.
+
+## Custom and previous studies
 
 Choose Custom in the gallery to start from the active theme or Customize in a compact preview to start from that tile. Accent, background, card and text affect the previewed appearance. The pattern applies to both appearances. Save and apply creates a named copy under Saved for this app until relaunch. Cancel discards changes. This lab does not migrate or modify real saved themes.
 
-The Snapchat recording inspired comparing solids with decorated backgrounds. Guava, Bluebell and Wasabi mix existing anchors. Ridgeline, Stardust and Opal use original drawn backgrounds. They appear in tiles and samples only. Reduce Transparency suppresses decoration. All six are proposals. Check contrast and game number colors before promoting any to the catalog.
+The Snapchat recording inspired comparing solids with decorated backgrounds. The first three palettes mix existing anchors. The next three use original drawn backgrounds. They appear in tiles and samples only. Reduce Transparency suppresses decoration. All six are proposals. Check contrast and game number colors before promoting any to the catalog.
 
 On iPhone 18 Pro, checked both editor entry points, changed an accent using the system color grid, changed patterns, saved a copy, and inspected light and dark samples.
 

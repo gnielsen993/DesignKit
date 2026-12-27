@@ -50,7 +50,9 @@ struct ThemeBrowser<Sample: View, Options: View>: View {
                 HStack {
                     Menu {
                         if !custom.isEmpty { Button("Saved") { scroll.scrollTo("Saved", anchor: .top) } }
-                        Button("New ideas") { scroll.scrollTo("New ideas", anchor: .top) }
+                        ForEach(LabChoice.collections, id: \.title) { section in
+                            Button(section.title) { scroll.scrollTo(section.title, anchor: .top) }
+                        }
                         ForEach(families, id: \.0) { family, _ in
                             Button(family.displayName) { scroll.scrollTo(family, anchor: .top) }
                         }
@@ -70,7 +72,9 @@ struct ThemeBrowser<Sample: View, Options: View>: View {
                 ScrollView {
                     VStack(alignment: .leading, spacing: s.xl) {
                         if !custom.isEmpty { group("Saved", custom).id("Saved") }
-                        group("New ideas", LabChoice.studies).id("New ideas")
+                        ForEach(LabChoice.collections, id: \.title) { section in
+                            group(section.title, section.choices).id(section.title)
+                        }
                         ForEach(families, id: \.0) { category, entries in
                             group(category.displayName, entries.compactMap { entry in
                                 ThemePreset(rawValue: entry.id).map { LabChoice(base: $0) }
