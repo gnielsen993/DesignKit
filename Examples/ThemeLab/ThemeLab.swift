@@ -10,15 +10,21 @@ import DesignKit
 struct Lab: View {
     static let args = ProcessInfo.processInfo.arguments
     enum Gallery: String, CaseIterable {
+        case greens = "Green review"
         case spectrum = "Spectrum"
         case full = "Full catalog"
         case shortlist = "Shortlist"
     }
 
-    @State private var gallery: Gallery = args.contains("all") ? .full :
-        (args.contains("shortlist") ? .shortlist : .spectrum)
+    private static var initialGallery: Gallery {
+        if args.contains("greens") { return .greens }
+        if args.contains("all") { return .full }
+        return args.contains("shortlist") ? .shortlist : .spectrum
+    }
+
+    @State private var gallery = initialGallery
     @State private var game = args.contains("game")
-    @State private var stackPreset = LabChoice(base: .forest)
+    @State private var stackPreset = LabChoice(base: initialGallery == .greens ? .sage : .forest)
     @State private var gamePreset = LabChoice(base: .classicMuted)
     @State private var stackCustom: [LabChoice] = []
     @State private var gameCustom: [LabChoice] = []
@@ -27,6 +33,7 @@ struct Lab: View {
     @State private var gameMode: ColorScheme? = args.contains("dark") ? .dark : nil
 
     private var sections: [LabChoice.Collection] {
+        if gallery == .greens { return LabChoice.greenReview }
         if gallery == .shortlist { return LabChoice.shortlist(includeClassic: game) }
         if gallery == .spectrum { return LabChoice.spectrum(includeClassic: game) }
         let presets = PresetCatalog.all.filter { game || $0.id != ThemePreset.classicMuted.rawValue }

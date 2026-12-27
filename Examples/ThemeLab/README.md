@@ -10,9 +10,18 @@ From the DesignKit root with a booted iPhone simulator, run the following with i
 ~/.codex/background-build/run bash Examples/ThemeLab/run.sh "$UDID"
 ```
 
+## Green review
+
+Open Green review from the ellipsis or launch with `greens` to start on Sage. [See the proposed six everyday choices and Evergreen](Greens.png). This is one family under review. Other galleries and saved choices remain accessible. No calendar behavior is implied.
+
+- [Compare the alternatives](GreenAlternatives.png). Meadow Light and Matcha are 13.4 points apart by day and 12.1 at night. Keep both. Sage and Forest Night score 2.5 and 2.4. Try Sage for quiet green. Retain Frost Fern for cool turquoise even though it flags against Sage. Compare Frostlime to the remaining pale choices before deciding whether its brighter accent is enough.
+- Plain Pine Flannel and Frost Fern score 1.4 apart in each mode with lightness excluded. Try Evergreen for the holiday role. The everyday collection keeps Mint Chip for vivid mint.
+- [Compare Salt Marsh with the marine blue trial](SaltMarsh.png). The original and Frost Fern share their dark accent. The blue trial moves the pair from 8.2 to 13.1 in light and 3.2 to 7.3 in dark. The name distinguishes variants during review. The original remains under Alternatives.
+- The six everyday candidates and Evergreen cleared base chart and check contrast of 3:1 and primary and secondary text contrast of 4.5:1 on the sample ground and card in both appearances. Meadow Light and Mint Chip use stronger secondary ink in this study. The earlier spectrum snapshot remains unchanged.
+
 ## Spectrum study
 
-[Compare nine families in both appearances](Spectrum.pdf). This is a review gallery of 34 Stack presets and 23 studies, including Evergreen and the alternate Lemonade. The order is hand arranged by color and purpose. Use Categories to jump between families and Display to change appearance without reordering. The ellipsis switches between Spectrum, Full catalog (earlier grouping) and Shortlist. The lab defaults to Spectrum. Launch with `all` or `shortlist` for the earlier comparisons.
+[Compare nine families in both appearances](Spectrum.pdf). This is a review gallery of 34 Stack presets and 23 studies, including Evergreen and the alternate Lemonade. The order is hand arranged by color and purpose. Use Categories to jump between families and Display to change appearance without reordering. The ellipsis switches between Green review, Spectrum, Full catalog (earlier grouping) and Shortlist. The lab defaults to Spectrum. Launch with `all` or `shortlist` for the earlier comparisons.
 
 Gabe found the shortlist too narrow. Preserve quiet, vivid and distinctive choices within a family. Keep existing favorites reachable. Review the candidates in context before deciding which to combine.
 

@@ -23,9 +23,11 @@ struct LabChoice: Identifiable {
         case plaid = "Plaid", knit = "Knit", ribbon = "Ribbon"
     }
 
+    static let meadowLight = study("Meadow Light", .lemonade, .mintChip, .mintChip)
+
     static let studies: [LabChoice] = [
         study("Apricot Haze", .barbie, .lemonade, .barbie),
-        study("Meadow Light", .lemonade, .mintChip, .mintChip),
+        meadowLight,
         study("Glacial Run", .mintChip, .poolside, .poolside, .contour),
         study("Pearl Veil", .lavender, .sakura, .barbie, .silk)
     ]

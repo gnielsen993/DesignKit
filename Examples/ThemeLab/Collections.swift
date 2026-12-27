@@ -35,6 +35,31 @@ extension LabChoice {
         return choice
     }
 
+    // Keep the original Salt Marsh alongside the marine blue treatment for comparison.
+    static let greenReview: [Collection] = {
+        var coast = marsh
+        coast.name = "Salt Marsh Blue"
+        let navy = PresetCatalog.theme(for: .navy)
+        let midnight = PresetCatalog.theme(for: .midnight)
+        coast.light.textPrimary = midnight.dark.background
+        coast.light.accentPrimary = midnight.light.accent
+        coast.dark.accentPrimary = blend(navy.dark.accent, PresetCatalog.theme(for: .arctic).dark.accent, 0.30)
+
+        var meadow = meadowLight
+        let lemon = PresetCatalog.theme(for: .lemonade).light
+        meadow.light.textSecondary = blend(lemon.textPrimary, lemon.background, 0.17)
+        return [
+            Collection(title: "Everyday greens", choices: [
+                meadow, LabChoice(base: .matcha), LabChoice(base: .sage),
+                bright(.mintChip), fern, coast
+            ]),
+            Collection(title: "Holiday", choices: [evergreen]),
+            Collection(title: "Alternatives", choices: [
+                LabChoice(base: .frostlime), LabChoice(base: .forestNight), pine, marsh
+            ])
+        ]
+    }()
+
     static let collections = [
         Collection(title: "Palette pairs", choices: [
             snowmelt, lemonade, irisHour, starOrchard,
@@ -42,7 +67,7 @@ extension LabChoice {
             tonal("Honeycomb", .cream, .lemonade, .walnut, strength: 0.55)
         ]),
         Collection(title: "Winter", choices: [
-            tonal("Frost Fern", .frostlime, .mintChip, .forest, strength: 0.14),
+            fern,
             tonal("Ice Lantern", .nord, .poolside, .navy, strength: 0.21),
             tonal("Alpenglow", .roseDawn, .barbie, .maroon, strength: 0.20)
         ]),
@@ -52,7 +77,7 @@ extension LabChoice {
             giltRibbon
         ]),
         Collection(title: "Color studies", choices: [
-            tonal("Salt Marsh", .arctic, .mintChip, .forest, strength: 0.42),
+            marsh,
             tonal("Damson Ink", .ghostOrchid, .barbie, .barbie, strength: 0.44),
             tonal("Bellflower", .lavender, .vaporwave, .lavender, strength: 0.34),
             tonal("Canyon Clay", .sand, .coral, .walnut, strength: 0.34),
@@ -66,6 +91,8 @@ extension LabChoice {
 
     private static let orchidSmoke = tonal("Orchid Smoke", .vaporwave, .barbie, .ghostOrchid, strength: 0.20)
 
+    private static let fern = tonal("Frost Fern", .frostlime, .mintChip, .forest, strength: 0.14)
+    private static let marsh = tonal("Salt Marsh", .arctic, .mintChip, .forest, strength: 0.42)
     private static let pine = tonal("Pine Flannel", .forestNight, .mintChip, .mintChip, strength: 0.32)
 
     // Keep the catalog unchanged. The Bright group still shows the original Lemonade.
