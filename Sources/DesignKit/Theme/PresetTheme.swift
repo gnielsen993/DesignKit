@@ -5,6 +5,7 @@ public struct PresetAnchors: Sendable {
     public let surface: Color
     public let accent: Color
     public let textPrimary: Color
+    public let textSecondary: Color?
     public let customChartColors: [Color]?
 
     /// Per-preset 8-color palette for Minesweeper adjacency numbers 1–8
@@ -22,6 +23,7 @@ public struct PresetAnchors: Sendable {
         surface: Color,
         accent: Color,
         textPrimary: Color,
+        textSecondary: Color? = nil,
         customChartColors: [Color]? = nil,
         gameNumberPalette: [Color]? = nil,
         gameNumberPaletteWongSafe: [Color]? = nil
@@ -30,6 +32,7 @@ public struct PresetAnchors: Sendable {
         self.surface = surface
         self.accent = accent
         self.textPrimary = textPrimary
+        self.textSecondary = textSecondary
         self.customChartColors = customChartColors
         self.gameNumberPalette = gameNumberPalette
         self.gameNumberPaletteWongSafe = gameNumberPaletteWongSafe
@@ -136,7 +139,7 @@ public enum PresetCatalog {
     public static var all: [PresetTheme] { core + nonClassicEntries }
 
     public static func theme(for preset: ThemePreset) -> PresetTheme {
-        all.first(where: { $0.id == preset.rawValue }) ?? .forestEntry
+        additional[preset] ?? all.first(where: { $0.id == preset.rawValue }) ?? .forestEntry
     }
 
     public static func isCore(_ preset: ThemePreset) -> Bool {

@@ -20,17 +20,26 @@ public struct DKThemeGallery<Sample: View, Unlock: View, Controls: View>: View {
     private let unlock: (String) -> Unlock
     private let controls: () -> Controls
     private let fullScreenTitle: String?
+    private let families: [ThemeGalleryFamily]
+    private let previous: ThemePreset?
+    private let artwork: (Theme) -> AnyView?
     private let didApply: () -> Void
 
     /// Supply a title when presented as a full-screen cover. The gallery then owns
     /// its navigation bar so the compact preview can cover all underlying controls.
-    public init(manager: ThemeManager, fullScreenTitle: String? = nil, canApply: @escaping (ThemePreset) -> Bool,
+    public init(manager: ThemeManager, fullScreenTitle: String? = nil,
+                families: [ThemeGalleryFamily]? = nil, previous: ThemePreset? = nil,
+                artwork: @escaping (Theme) -> AnyView? = { _ in nil },
+                canApply: @escaping (ThemePreset) -> Bool,
                 canCustomize: Bool, didApply: @escaping () -> Void,
                 @ViewBuilder preview: @escaping (Theme) -> Sample,
                 @ViewBuilder unlock: @escaping (String) -> Unlock,
                 @ViewBuilder controls: @escaping () -> Controls) {
         self.manager = manager
         self.fullScreenTitle = fullScreenTitle
+        self.families = families ?? ThemeGalleryFamily.standard
+        self.previous = previous
+        self.artwork = artwork
         self.canApply = canApply
         self.canCustomize = canCustomize
         self.didApply = didApply
@@ -54,7 +63,10 @@ public struct DKThemeGallery<Sample: View, Unlock: View, Controls: View>: View {
     }
     private var s: SpacingTokens { host.spacing }
     private var copies: [DKThemeChoice] {
-        let customs = manager.customThemes.map(DKThemeChoice.init)
+        var customs = manager.customThemes.map(DKThemeChoice.init)
+        if let previous, !families.contains(where: { $0.presets.contains(previous) }) {
+            customs.insert(DKThemeChoice(base: previous, name: previous.displayName + " (original)"), at: 0)
+        }
         return saved.id == "unsaved" ? [saved] + customs : customs
     }
 
@@ -125,8 +137,8 @@ public struct DKThemeGallery<Sample: View, Unlock: View, Controls: View>: View {
                 HStack(spacing: s.s) {
                     Menu {
                         if !copies.isEmpty { Button("Saved") { scroll.scrollTo("Saved", anchor: .top) } }
-                        ForEach(PresetCatalog.all.groupedByCategory(), id: \.0) { category, _ in
-                            Button(category.displayName) { scroll.scrollTo(category.displayName, anchor: .top) }
+                        ForEach(families) { family in
+                            Button(family.id) { scroll.scrollTo(family.id, anchor: .top) }
                         }
                     } label: {
                         Label("Categories", systemImage: "line.3.horizontal.decrease")
@@ -144,10 +156,8 @@ public struct DKThemeGallery<Sample: View, Unlock: View, Controls: View>: View {
                 ScrollView {
                     VStack(alignment: .leading, spacing: s.xl) {
                         if !copies.isEmpty { group("Saved", copies).id("Saved") }
-                        ForEach(PresetCatalog.all.groupedByCategory(), id: \.0) { category, entries in
-                            group(category.displayName, entries.compactMap { entry in
-                                ThemePreset(rawValue: entry.id).map { DKThemeChoice(base: $0) }
-                            }).id(category.displayName)
+                        ForEach(families) { family in
+                            group(family.id, family.presets.map { DKThemeChoice(base: $0) }).id(family.id)
                         }
                     }
                     .padding(.horizontal, s.xs)
@@ -229,6 +239,7 @@ public struct DKThemeGallery<Sample: View, Unlock: View, Controls: View>: View {
             VStack(spacing: s.s) {
                 ThemeMiniature(theme: theme)
                     .frame(height: 99)
+                    .background { artwork(theme)?.environment(\.colorScheme, appearance) }
                     .background(theme.colors.background)
                     .clipShape(shape)
                     .overlay(shape.strokeBorder(host.colors.textPrimary.opacity(0.12)))

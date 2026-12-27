@@ -43,7 +43,7 @@ enum ColorDerivation {
         let border = isDark
             ? Color.white.opacity(0.12)
             : blend(anchors.textPrimary, with: anchors.background, ratio: 0.85)
-        let textSecondary = blend(anchors.textPrimary, with: anchors.background, ratio: isDark ? 0.28 : 0.32)
+        let textSecondary = anchors.textSecondary ?? blend(anchors.textPrimary, with: anchors.background, ratio: isDark ? 0.28 : 0.32)
         let textTertiary = blend(anchors.textPrimary, with: anchors.background, ratio: isDark ? 0.50 : 0.55)
         let accentSecondary = anchors.accent.opacity(isDark ? 0.78 : 0.82)
         let highlight = anchors.accent.opacity(isDark ? 0.20 : 0.14)

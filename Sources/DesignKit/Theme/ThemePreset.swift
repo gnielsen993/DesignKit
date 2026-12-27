@@ -1,7 +1,7 @@
 import Foundation
 import SwiftUI
 
-public enum ThemePreset: String, CaseIterable, Codable, Identifiable {
+public enum ThemePreset: String, CaseIterable, Codable, Identifiable, Sendable {
     // Toned-down classic — quiet greys + muted moss accent.
     case classicMuted
     // Originals
@@ -44,6 +44,36 @@ public enum ThemePreset: String, CaseIterable, Codable, Identifiable {
     case lemonade
     case mintChip
     case poolside
+
+    // Opt-in gallery colors. The default catalog stays stable for existing hosts.
+    case graphite
+    case nordInk
+    case serikaGold
+    case meadowLight
+    case coolSage
+    case mintChipBright
+    case frostFern
+    case saltMarshBlue
+    case lemonDrop
+    case lilacRain
+    case honeycomb
+    case gruvboxInk
+    case sakuraMist
+    case barbieBright
+    case coralReef
+    case apricotSilk
+    case damsonInk
+    case neonDusk
+    case steelHarbor
+    case irisHour
+    case poolsideBright
+    case coralLagoon
+    case dune
+    case redCurrant
+    case evergreen
+    case giltRibbon
+    case starOrchard
+    case koiPond
 
     public var id: String { rawValue }
 

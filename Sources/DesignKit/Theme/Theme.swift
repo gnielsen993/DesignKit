@@ -1,6 +1,7 @@
 import SwiftUI
 
 public struct Theme {
+    public let preset: ThemePreset?
     public let colors: ThemeColors
     public let typography: TypographyTokens
     public let spacing: SpacingTokens
@@ -20,6 +21,7 @@ public struct Theme {
     public let finish: SurfaceFinish
 
     public init(
+        preset: ThemePreset? = nil,
         colors: ThemeColors,
         typography: TypographyTokens = TypographyTokens(),
         spacing: SpacingTokens = SpacingTokens(),
@@ -29,6 +31,7 @@ public struct Theme {
         cataloguePalette: [Color] = CataloguePalette.bright,
         finish: SurfaceFinish = .standard
     ) {
+        self.preset = preset
         self.finish = finish
         self.colors = colors
         self.typography = typography

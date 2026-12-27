@@ -53,6 +53,7 @@ public enum ThemeResolver {
         let resolvedCharts = overrides?.charts?.applying(to: baseCharts) ?? baseCharts
 
         return Theme(
+            preset: preset,
             colors: finishedColors,
             typography: overrides?.typography ?? TypographyTokens(),
             spacing: overrides?.spacing ?? SpacingTokens(),
