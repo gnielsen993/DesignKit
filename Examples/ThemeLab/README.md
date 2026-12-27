@@ -16,6 +16,8 @@ Tap a tile to open the sample. Swipe across the scene or tap a swatch to compare
 
 ## Findings
 
+Gabe chose Miniatures and approved the density shown in the comparison on December 26, 2026. Preserve the grouped layout and three columns at the tested iPhone width. Keep adaptive sizing. Palettes remains a lab comparison only.
+
 Numbers and controls repeated across every tile made the old grid hard to scan. Snapchat inspired the simpler anonymous miniature and the jump in detail on opening a theme. The second option uses overlapping shapes for ink, surface and accent. The MD Calculator study inspired changing palettes against fixed content. Retain the category order from DesignKit. Miniatures show contrast between roles better. Palettes emphasize the accent.
 
 On iPhone 18 Pro, checked jumping to Sweet and Moody, selecting Sakura, swiping to Rose Gold, returning to Forest, toggling dark, dismissing back to Sweet, and swiping from Dracula to Gruvbox before applying in the game sample. This is simulator testing, with no user preference study.
