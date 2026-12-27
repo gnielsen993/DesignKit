@@ -18,12 +18,12 @@ The slider scales each anchor's distance from gray in linear RGB while keeping i
 
 ## Blush review
 
-Choose Blush review in the ellipsis or launch with `blush` to start with Rose Gold in light mode. [Six candidates](Blush.png) sit above [two alternatives](BlushAlternatives.png) and the [original palettes](BlushPairs.png). Names identify the studies. The shipping catalog stays intact.
+Choose Blush review in the ellipsis or launch with `blush` to start with Rose Gold in light mode. [Seven candidates](Blush.png) sit above Rose Dawn Ink and the [original palettes](BlushPairs.png). [Compare the pale backgrounds](BlushAlternatives.png). Names identify the studies. The shipping catalog stays intact.
 
 - Rose Gold keeps its exact colors. Sakura Mist takes a cooler pink and a plum night background. The gap from Rose Gold rises from 3.6 to 5.8 by day and from 2.6 to 7.3 at night.
 - Coral Reef separates the red accent from Rose Gold and raises light chart contrast from 2.51:1 to 3.34:1. Apricot Silk keeps Apricot Haze’s peach background and moves its night accents from Barbie pink to apricot.
-- Barbie, Alpine Rose (Alpenglow) and Rose Dawn Ink keep their main colors with stronger light secondary text. Compare Alpine Rose with Rose Dawn Ink for the muted pink choice. Bubblegum has a pale ground with a bright pink accent that sits between Sakura Mist and Barbie in character.
-- All six and both alternatives cleared 3:1 for the chart and check and 4.5:1 for primary and secondary text on the sample ground and card in both appearances. None of the 15 pairs among the six triggered the spectrum review thresholds. These are lab comparisons outside the baseline snapshot.
+- Barbie, Alpine Rose (Alpenglow) and Rose Dawn Ink keep their main colors with stronger light secondary text. Compare Alpine Rose with Rose Dawn Ink for the muted pink choice. Gabe favors keeping Bubblegum for its recognizable white-pink background. The first row goes from Bubblegum through Sakura Mist to Barbie.
+- All seven and Rose Dawn Ink cleared 3:1 for the chart and check and 4.5:1 for primary and secondary text on the sample ground and card in both appearances. None of the 21 pairs among the seven triggered the spectrum review thresholds. These are lab comparisons outside the baseline snapshot.
 
 ## Gold and violet
 

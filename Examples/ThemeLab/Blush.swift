@@ -51,10 +51,10 @@ extension LabChoice {
         ))
         return [
             Collection(title: "Blush", choices: [
-                LabChoice(base: .roseGold), petals, alpine,
-                bright(.barbie), reef, apricot
+                LabChoice(base: .bubblegum), petals, bright(.barbie),
+                LabChoice(base: .roseGold), reef, apricot, alpine
             ]),
-            Collection(title: "Alternatives", choices: [LabChoice(base: .bubblegum), twilight]),
+            Collection(title: "Alternative", choices: [twilight]),
             Collection(title: "Originals", choices: [
                 LabChoice(base: .sakura), alpenglow, LabChoice(base: .roseDawn),
                 LabChoice(base: .coral), apricotHaze
