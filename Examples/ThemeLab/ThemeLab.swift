@@ -26,13 +26,7 @@ struct Lab: View {
             if game { gamePreset = selection } else { stackPreset = selection }
         } preview: { theme in
             if game {
-                GeometryReader { space in
-                    ScrollView {
-                        Puzzle(theme: theme)
-                            .padding(theme.spacing.l)
-                            .frame(minHeight: space.size.height)
-                    }.scrollBounceBehavior(.basedOnSize)
-                }
+                Puzzle(theme: theme).padding(theme.spacing.l)
             } else {
                 StackSample(theme: theme)
             }

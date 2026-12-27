@@ -11,7 +11,6 @@ struct ThemeBrowser<Sample: View, Options: View>: View {
     let apply: (ThemePreset) -> Void
     @ViewBuilder let preview: (Theme) -> Sample
     @ViewBuilder let options: () -> Options
-    @State private var framed = true
     @State private var detail: ThemePreset?
     @Environment(\.dynamicTypeSize) private var size
     @Environment(\.colorScheme) private var system
@@ -84,15 +83,13 @@ struct ThemeBrowser<Sample: View, Options: View>: View {
             .background(host.colors.background.ignoresSafeArea())
             .sheet(item: $detail) { item in
                 PreviewSheet(
-                    presets: families.flatMap { $0.1 }.compactMap { ThemePreset(rawValue: $0.id) },
-                    finish: finish, saved: saved, draft: item, dark: dark, framed: $framed, host: host,
+                    finish: finish, saved: saved, item: item, dark: dark,
                     apply: { selected in
                         apply(selected)
                         detail = nil
                         scroll.scrollTo(selected.id, anchor: .center)
                     }, preview: preview
                 )
-                .presentationDetents([.large])
                 .presentationDragIndicator(.visible)
             }
         }
