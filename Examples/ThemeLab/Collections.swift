@@ -116,7 +116,21 @@ extension LabChoice {
     }()
 
     private static let lilacRain = tonal("Lilac Rain", .lavender, .lavender, .lavender, strength: 0.22)
-    private static let honeycomb = tonal("Honeycomb", .cream, .lemonade, .walnut, strength: 0.55)
+    // Keep the pale yellow day palette. The tonal recipe uses the same night
+    // strength for all yellow studies, which made this identical to Gilt Ribbon.
+    private static let honeycomb: LabChoice = {
+        var choice = tonal("Honeycomb", .cream, .lemonade, .walnut, strength: 0.55)
+        let yellow = PresetCatalog.theme(for: .lemonade)
+        let amber = PresetCatalog.theme(for: .walnut).light.accent
+        choice.dark = ThemeColorOverrides(
+            background: blend(yellow.dark.background, amber, 0.30),
+            surface: blend(yellow.dark.surface, amber, 0.40),
+            textPrimary: yellow.dark.textPrimary,
+            textSecondary: blend(yellow.dark.textPrimary, amber, 0.16),
+            accentPrimary: yellow.light.background
+        )
+        return choice
+    }()
 
     // Leave Voltage and the light Lemonade palette intact. Compare the dark treatments.
     static let goldReview: [Collection] = {
@@ -138,10 +152,10 @@ extension LabChoice {
         ))
         return [
             Collection(title: "Gold and violet", choices: [
-                LabChoice(base: .voltage), drop, lilacRain, giltRibbon, gruvbox
+                LabChoice(base: .voltage), drop, lilacRain, honeycomb, giltRibbon, gruvbox
             ]),
             Collection(title: "Lemonade alternatives", choices: [zest, LabChoice(base: .lemonade), lemonade]),
-            Collection(title: "Neighbors", choices: [LabChoice(base: .lavender), honeycomb, LabChoice(base: .gruvbox)])
+            Collection(title: "Neighbors", choices: [LabChoice(base: .lavender), LabChoice(base: .gruvbox)])
         ]
     }()
 

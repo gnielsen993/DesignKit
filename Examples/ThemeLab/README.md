@@ -18,12 +18,12 @@ The slider scales each anchor's distance from gray in linear RGB while keeping i
 
 ## Gold and violet
 
-Open Gold and violet from the ellipsis or launch with `gold dark` to start on Voltage. [Five candidates](GoldViolet.png) include the holiday choice Gilt Ribbon. The earlier treatments remain available below the proposed group. These names identify comparisons only.
+Open Gold and violet from the ellipsis or launch with `gold dark` to start on Voltage. [Six candidates](GoldViolet.png) include the holiday choice Gilt Ribbon. The earlier treatments remain available below the proposed group. These names identify comparisons only.
 
-- [Compare Lemonade against Voltage](Lemonade.png). Voltage stays intact. All Lemonade studies use the same light palette. The original loses violet at night, and the earlier purple reversal echoes Voltage’s yellow night accent. Lemon Zest keeps the original dark ground. Lemon Drop uses a deeper ground, a gold card and stronger violet marks. Try Lemon Drop as the dark side of Lemonade.
+- [Compare Lemonade against Voltage](Lemonade.png). Voltage stays intact. All Lemonade studies use the same light palette. The original loses violet at night, and the earlier purple reversal echoes Voltage’s yellow night accent. Lemon Zest keeps the original dark ground. Lemon Drop uses a deeper ground, a gold card and stronger violet marks. Gabe prefers Lemon Drop for Lemonade.
 - Lilac Rain separates the light palette from Voltage more clearly than Lavender. Their light distance rises from 2.9 to 7.8. Check Lilac Rain against Bellflower before finalizing the violet group.
-- Gilt Ribbon covers Honeycomb’s identical dark palette. Gruvbox Ink retains the orange and strengthens light secondary text on the card from 3.76:1 to 5.21:1.
-- Both modes of all five candidates plus Lemon Zest cleared the sample chart and check target of 3:1 and text target of 4.5:1. This review is separate from the baseline spectrum snapshot.
+- Keep both [Honeycomb and Gilt Ribbon](Honeycomb.png). Gabe values Honeycomb’s solid yellow and loves the cream light palette of Gilt Ribbon. Only Honeycomb at night changed. The amber ground and yellow accent bring their dark distance from zero to 11.3. They still flag in light mode at 2.9. Gruvbox Ink retains the orange and strengthens light secondary text on the card from 3.76:1 to 5.21:1.
+- Both modes of all six candidates plus Lemon Zest cleared the sample chart and check target of 3:1 and text target of 4.5:1. This review is separate from the baseline spectrum snapshot.
 
 ## Quiet review
 
@@ -46,7 +46,7 @@ Open Green review from the ellipsis or launch with `greens` to start on Matcha i
 
 ## Spectrum study
 
-[Compare nine families in both appearances](Spectrum.pdf). The PDF shows the original study. The live Spectrum gallery now includes 34 Stack presets and 24 studies with [Dune in Clay and wine](ClayAndWine.png). The order is hand arranged by color and purpose. Use Categories to jump between families and Display to change appearance without reordering. The ellipsis switches between Gold and violet, Quiet review, Green review, Spectrum, Full catalog (earlier grouping) and Shortlist. The lab defaults to Spectrum. Launch with `all` or `shortlist` for the earlier comparisons.
+[Compare nine families in both appearances](Spectrum.pdf). The PDF shows the original study. The live Spectrum gallery now includes 34 Stack presets and 24 studies with [Dune in Clay and wine](ClayAndWine.png) and the revised dark Honeycomb. The order is hand arranged by color and purpose. Use Categories to jump between families and Display to change appearance without reordering. The ellipsis switches between Gold and violet, Quiet review, Green review, Spectrum, Full catalog (earlier grouping) and Shortlist. The lab defaults to Spectrum. Launch with `all` or `shortlist` for the earlier comparisons.
 
 Gabe found the shortlist too narrow. Preserve quiet, vivid and distinctive choices within a family. Keep existing favorites reachable. Review the candidates in context before deciding which to combine.
 
@@ -56,8 +56,8 @@ Gabe found the shortlist too narrow. Preserve quiet, vivid and distinctive choic
 
 These are working thresholds for this catalog. They flag 30 pairs for visual review. No theme is removed by the score.
 
-- Both appearances at or below 5 flags 18 pairs. A cutoff of 4 flags only six and misses Pine Flannel versus Salt Marsh. At 6 it flags 30, including distinct roles like Meadow Light and Mint Chip.
-- One appearance at or below 3 adds six pairs. Inspect that mode. Voltage resembles Lavender by day but has its own electric yellow at night.
+- Both appearances at or below 5 flags 17 pairs. A cutoff of 4 flags only five and misses Pine Flannel versus Salt Marsh. At 6 it flags 29, including distinct roles like Meadow Light and Mint Chip.
+- One appearance at or below 3 adds seven pairs. Inspect that mode. Voltage resembles Lavender by day but has its own electric yellow at night.
 - Both appearances at or below 2 after excluding OKLab lightness adds another six pairs. This tests whether brightness accounts for most of the separation. It also flags intentional neutrals, so check the reason for choosing each one.
 
 ### First decisions to explore
