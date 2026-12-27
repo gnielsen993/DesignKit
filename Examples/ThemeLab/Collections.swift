@@ -44,6 +44,49 @@ extension LabChoice {
         return LabChoice(base: .sage, name: "Cool Sage", light: light)
     }
 
+    static let quietReview: [Collection] = {
+        let paper = PresetCatalog.theme(for: .paper)
+        let charcoal = PresetCatalog.theme(for: .charcoal)
+        let serika = PresetCatalog.theme(for: .serika)
+        let nord = PresetCatalog.theme(for: .nord)
+        let sand = PresetCatalog.theme(for: .sand)
+        let berry = PresetCatalog.theme(for: .maroon)
+
+        // An explicit soft graphite ground keeps the ruled finish from collapsing it to black.
+        let graphite = LabChoice(base: .charcoal, name: "Graphite", light: ThemeColorOverrides(
+            background: blend(charcoal.light.background, nord.light.accent, 0.13),
+            surface: charcoal.light.background
+        ), dark: ThemeColorOverrides(
+            background: blend(charcoal.dark.background, nord.dark.background, 0.58),
+            surface: blend(charcoal.dark.surface, nord.dark.surface, 0.64),
+            textPrimary: charcoal.dark.accent,
+            accentPrimary: blend(charcoal.dark.accent, nord.dark.accent, 0.24)
+        ))
+        let gold = LabChoice(base: .serika, name: "Serika Gold", light: ThemeColorOverrides(
+            textSecondary: blend(serika.light.textPrimary, serika.light.background, 0.24),
+            accentPrimary: blend(serika.light.accent, paper.light.textPrimary, 0.40)
+        ), dark: ThemeColorOverrides(
+            textSecondary: blend(serika.dark.textPrimary, serika.dark.background, 0.22)
+        ))
+        let slate = LabChoice(base: .nord, name: "Nord Ink", light: ThemeColorOverrides(
+            textSecondary: blend(nord.light.textPrimary, nord.light.background, 0.23)
+        ))
+        let dune = LabChoice(base: .sand, name: "Dune", light: ThemeColorOverrides(
+            background: blend(sand.light.background, sand.light.accent, 0.16),
+            textSecondary: blend(sand.light.textPrimary, sand.light.background, 0.21),
+            accentPrimary: blend(sand.light.accent, berry.light.accent, 0.32)
+        ), dark: ThemeColorOverrides(
+            background: blend(sand.dark.background, sand.light.accent, 0.16),
+            surface: blend(sand.dark.surface, sand.light.accent, 0.22),
+            accentPrimary: blend(sand.dark.accent, berry.dark.accent, 0.34)
+        ))
+        return [
+            Collection(title: "Quiet", choices: [LabChoice(base: .paper), graphite, slate,
+                                                 LabChoice(base: .cream), gold, dune]),
+            Collection(title: "Originals", choices: [.charcoal, .nord, .serika, .sand].map { LabChoice(base: $0) })
+        ]
+    }()
+
     // Keep the original Salt Marsh alongside the marine blue treatment for comparison.
     static let greenReview: [Collection] = {
         var coast = marsh

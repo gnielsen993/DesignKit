@@ -16,6 +16,15 @@ Customize sits beside Apply when space permits. Use Color intensity below the th
 
 The slider scales each anchor's distance from gray in linear RGB while keeping its luminance. Each color stops when a channel reaches the edge of the available range. The editor saves the resulting colors as the new copy’s starting point. The opposite appearance stays intact. Copies are in memory only. See Tests/IntensityChecks.swift for checks on a simulator build with the lab sources, excluding ThemeLab.swift and Tests/main.swift.
 
+## Quiet review
+
+Open Quiet review in the ellipsis or launch with `quiet` to start with Paper in light mode. [Six candidates](Quiet.png) sit above the four original palettes being reconsidered. [Compare treatments](QuietComparisons.png) against the same Progress scene. Names distinguish the studies in the lab.
+
+- Paper and Cream stay intact. Graphite gives Charcoal a softer gray ground. Its dark distance from Paper rises from 2.9 to 17.0. Both still flag when lightness is excluded. Here brightness is the reason to choose one over the other.
+- Serika Gold keeps the yellow night accent. Darker gold raises the light chart from 1.46:1 to 3.42:1. Adjusted secondary ink covers both modes. Nord Ink changes only the light secondary label, improving its card contrast from 4.08:1 to 5.26:1.
+- Dune tests a clay accent and a warmer ground for Sand. The distances from Cream rise from 3.8 and 3.0 to 6.7 and 7.3. Compare Dune with Canyon Clay in the warm family before accepting both.
+- Checked 12 ruled sample appearances for the six candidates. The chart on the ground and check on the card cleared 3:1. Primary and secondary text on each surface cleared 4.5:1. The earlier audit still describes the originals.
+
 ## Green review
 
 Open Green review from the ellipsis or launch with `greens` to start on Matcha in light mode. [See the proposed six everyday choices and Evergreen](Greens.png). Gabe approved the six everyday greens and one seasonal split. The lighter Sage treatment remains a trial. Other galleries and saved choices remain accessible. No calendar behavior is implied.
@@ -28,7 +37,7 @@ Open Green review from the ellipsis or launch with `greens` to start on Matcha i
 
 ## Spectrum study
 
-[Compare nine families in both appearances](Spectrum.pdf). This is a review gallery of 34 Stack presets and 23 studies, including Evergreen and the alternate Lemonade. The order is hand arranged by color and purpose. Use Categories to jump between families and Display to change appearance without reordering. The ellipsis switches between Green review, Spectrum, Full catalog (earlier grouping) and Shortlist. The lab defaults to Spectrum. Launch with `all` or `shortlist` for the earlier comparisons.
+[Compare nine families in both appearances](Spectrum.pdf). This is a review gallery of 34 Stack presets and 23 studies, including Evergreen and the alternate Lemonade. The order is hand arranged by color and purpose. Use Categories to jump between families and Display to change appearance without reordering. The ellipsis switches between Quiet review, Green review, Spectrum, Full catalog (earlier grouping) and Shortlist. The lab defaults to Spectrum. Launch with `all` or `shortlist` for the earlier comparisons.
 
 Gabe found the shortlist too narrow. Preserve quiet, vivid and distinctive choices within a family. Keep existing favorites reachable. Review the candidates in context before deciding which to combine.
 
