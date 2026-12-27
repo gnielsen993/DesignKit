@@ -12,8 +12,9 @@ From the DesignKit root with a booted iPhone simulator, run the following with i
 
 ## Green review
 
-Open Green review from the ellipsis or launch with `greens` to start on Sage. [See the proposed six everyday choices and Evergreen](Greens.png). This is one family under review. Other galleries and saved choices remain accessible. No calendar behavior is implied.
+Open Green review from the ellipsis or launch with `greens` to start on Matcha in light mode. [See the proposed six everyday choices and Evergreen](Greens.png). Gabe approved the six everyday greens and one seasonal split. The lighter Sage treatment remains a trial. Other galleries and saved choices remain accessible. No calendar behavior is implied.
 
+- [Compare the light color swaps](MintCheck.png). Cool Sage uses Frostlime’s pale background and card with a softened green accent. Its dark appearance and both appearances of Matcha stay unchanged. The original Sage is in Spectrum. The warmer Matcha and cooler Sage are still close in the score, so compare the actual tiles. No extra tuner was added.
 - [Compare the alternatives](GreenAlternatives.png). Meadow Light and Matcha are 13.4 points apart by day and 12.1 at night. Keep both. Sage and Forest Night score 2.5 and 2.4. Try Sage for quiet green. Retain Frost Fern for cool turquoise even though it flags against Sage. Compare Frostlime to the remaining pale choices before deciding whether its brighter accent is enough.
 - Plain Pine Flannel and Frost Fern score 1.4 apart in each mode with lightness excluded. Try Evergreen for the holiday role. The everyday collection keeps Mint Chip for vivid mint.
 - [Compare Salt Marsh with the marine blue trial](SaltMarsh.png). The original and Frost Fern share their dark accent. The blue trial moves the pair from 8.2 to 13.1 in light and 3.2 to 7.3 in dark. The name distinguishes variants during review. The original remains under Alternatives.

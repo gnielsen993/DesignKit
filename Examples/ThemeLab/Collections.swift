@@ -35,6 +35,15 @@ extension LabChoice {
         return choice
     }
 
+    // Borrow Frostlime’s light ground while keeping Sage’s muted character at night.
+    private static var coolSage: LabChoice {
+        let frost = PresetCatalog.theme(for: .frostlime).light
+        let sage = PresetCatalog.theme(for: .sage).light
+        let light = ThemeColorOverrides(background: frost.background, surface: frost.surface,
+                                        accentPrimary: blend(sage.accent, frost.accent, 0.45))
+        return LabChoice(base: .sage, name: "Cool Sage", light: light)
+    }
+
     // Keep the original Salt Marsh alongside the marine blue treatment for comparison.
     static let greenReview: [Collection] = {
         var coast = marsh
@@ -50,7 +59,7 @@ extension LabChoice {
         meadow.light.textSecondary = blend(lemon.textPrimary, lemon.background, 0.17)
         return [
             Collection(title: "Everyday greens", choices: [
-                meadow, LabChoice(base: .matcha), LabChoice(base: .sage),
+                meadow, LabChoice(base: .matcha), coolSage,
                 bright(.mintChip), fern, coast
             ]),
             Collection(title: "Holiday", choices: [evergreen]),

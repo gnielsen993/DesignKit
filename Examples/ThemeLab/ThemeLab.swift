@@ -24,12 +24,12 @@ struct Lab: View {
 
     @State private var gallery = initialGallery
     @State private var game = args.contains("game")
-    @State private var stackPreset = LabChoice(base: initialGallery == .greens ? .sage : .forest)
+    @State private var stackPreset = LabChoice(base: initialGallery == .greens ? .matcha : .forest)
     @State private var gamePreset = LabChoice(base: .classicMuted)
     @State private var stackCustom: [LabChoice] = []
     @State private var gameCustom: [LabChoice] = []
     @State private var palette = args.contains("palette")
-    @State private var stackMode: ColorScheme? = args.contains("dark") ? .dark : nil
+    @State private var stackMode: ColorScheme? = args.contains("dark") ? .dark : (initialGallery == .greens ? .light : nil)
     @State private var gameMode: ColorScheme? = args.contains("dark") ? .dark : nil
 
     private var sections: [LabChoice.Collection] {
