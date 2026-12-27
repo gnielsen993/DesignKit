@@ -10,6 +10,18 @@ From the DesignKit root with a booted iPhone simulator, run the following with i
 ~/.codex/background-build/run bash Examples/ThemeLab/run.sh "$UDID"
 ```
 
+## Shortlist study
+
+[Compare all 16 Stack choices in light and dark](Shortlist.png). Open the ellipsis and toggle Full catalog to revisit the 56-entry comparison, or launch with `all`. A selected theme outside the current gallery stays under Saved. GameDrawer has its additional Classic slot. This experiment does not remove any shipped preset or change saved identifiers.
+
+- Soft keeps one cool blue, one blush and one olive. Snowmelt takes the blue slot over Nord and Arctic for this trial.
+- Bright keeps Lemonade, Poolside and Barbie. Poolside and Barbie use darker secondary ink by day.
+- Dusk keeps Iris Hour, Orchid Smoke and Star Orchard. Orchid Smoke carries more color by day than Ghost Orchid while keeping the plum ground at night.
+- Holiday pairs Evergreen with Gilt Ribbon. Cranberry marks distinguish Evergreen from the earlier monochrome greens. Honeycomb shared Gilt Ribbon’s dark colors.
+- Classic stays together at the end. Its five choices vary the accent on a shared neutral ground.
+
+On the Stack Progress sample all 32 appearances cleared the base checks described in the [earlier audit](PaletteAudit.md). The audit tables describe the full comparison at the time, before the shortlist refinements. Verify composited controls and host content separately.
+
 ## Try the combined picker
 
 Use Categories to jump between the preset families. Tap the saved name to find its tile. Under the ellipsis, switch between Miniatures and Palettes or choose Stack and GameDrawer. The lab also accepts optional launch arguments `game`, `dark` and `palette`.
@@ -32,7 +44,7 @@ Verified slow releases, a short fast flick, taps, dismissal, applying and reopen
 
 The holiday tiles now default to solid colors following the Stack trial. Collections.pdf records the earlier patterned experiment. Winter draws on foliage, ice and mountain light. Holiday explores three original textile patterns. The recording suggested the warmth of holiday pajamas. Pine Flannel layers pine and red thread with gold pinstripes. Holly Stitch draws diamond shapes from individual knit stitches. Gilt Ribbon uses bands of gold. Choose Plaid, Knit or Ribbon in the custom editor to try them on another palette.
 
-Start with Palette pairs. The Lemonade tile there tests a purple night background. Bright retains the catalog version for comparison. See the [palette audit](PaletteAudit.md) and [light and dark samples](ThemeAudit.pdf). The Current and Refined rows in Collections.pdf are historical.
+In Full catalog, start with Palette pairs. The Lemonade tile there tests a purple night background. Bright retains the catalog version for comparison. See the [palette audit](PaletteAudit.md) and [light and dark samples](ThemeAudit.pdf). The Current and Refined rows in Collections.pdf are historical.
 
 These are static lab groups. No calendar scheduling, catalog changes or automatic theme changes. On iPhone 18 Pro, checked the three textile scenes in both appearances, the tonal comparison, category jumps and selecting Plaid on Honeycomb. Production would need contrast and accessibility checks on real screens.
 

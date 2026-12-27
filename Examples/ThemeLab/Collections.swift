@@ -7,6 +7,34 @@ extension LabChoice {
         let choices: [LabChoice]
     }
 
+    static func shortlist(includeClassic: Bool) -> [Collection] {
+        let classics: [ThemePreset] = (includeClassic ? [.classicMuted] : []) + [.forest, .navy, .maroon, .walnut, .stone]
+        return [
+            Collection(title: "Soft", choices: [snowmelt, LabChoice(base: .sakura), LabChoice(base: .matcha)]),
+            Collection(title: "Bright", choices: [lemonade, bright(.poolside), bright(.barbie)]),
+            Collection(title: "Dusk", choices: [irisHour, orchidSmoke, starOrchard]),
+            Collection(title: "Holiday", choices: [evergreen, giltRibbon]),
+            Collection(title: "Classic", choices: classics.map { LabChoice(base: $0) })
+        ]
+    }
+
+    private static func bright(_ preset: ThemePreset) -> LabChoice {
+        let day = PresetCatalog.theme(for: preset).light
+        let secondary = blend(day.textPrimary, day.background, 0.14)
+        return LabChoice(base: preset, light: ThemeColorOverrides(textSecondary: secondary))
+    }
+
+    // Use the narrow cranberry marks from Stack's evergreen study for the chart and check.
+    private static var evergreen: LabChoice {
+        var choice = pine
+        choice.name = "Evergreen"
+        let berry = PresetCatalog.theme(for: .maroon)
+        choice.light.accentPrimary = berry.light.accent
+        choice.dark.accentPrimary = blend(berry.dark.accent, berry.light.accent, 0.34)
+        choice.light.textPrimary = PresetCatalog.theme(for: .midnight).dark.background
+        return choice
+    }
+
     static let collections = [
         Collection(title: "Palette pairs", choices: [
             snowmelt, lemonade, irisHour, starOrchard,
@@ -19,9 +47,9 @@ extension LabChoice {
             tonal("Alpenglow", .roseDawn, .barbie, .maroon, strength: 0.20)
         ]),
         Collection(title: "Holiday", choices: [
-            tonal("Pine Flannel", .forestNight, .mintChip, .mintChip, strength: 0.32),
+            pine,
             tonal("Holly Stitch", .oxblood, .maroon, .maroon, strength: 0.32),
-            tonal("Gilt Ribbon", .cream, .lemonade, .walnut, strength: 0.18)
+            giltRibbon
         ]),
         Collection(title: "Color studies", choices: [
             tonal("Salt Marsh", .arctic, .mintChip, .forest, strength: 0.42),
@@ -29,10 +57,16 @@ extension LabChoice {
             tonal("Bellflower", .lavender, .vaporwave, .lavender, strength: 0.34),
             tonal("Canyon Clay", .sand, .coral, .walnut, strength: 0.34),
             tonal("Harbor Rain", .midnight, .poolside, .poolside, strength: 0.40),
-            tonal("Orchid Smoke", .vaporwave, .barbie, .ghostOrchid, strength: 0.20)
+            orchidSmoke
         ]),
         Collection(title: "First collection", choices: studies)
     ]
+
+    private static let giltRibbon = tonal("Gilt Ribbon", .cream, .lemonade, .walnut, strength: 0.18)
+
+    private static let orchidSmoke = tonal("Orchid Smoke", .vaporwave, .barbie, .ghostOrchid, strength: 0.20)
+
+    private static let pine = tonal("Pine Flannel", .forestNight, .mintChip, .mintChip, strength: 0.32)
 
     // Keep the catalog unchanged. The Bright group still shows the original Lemonade.
     private static var lemonade: LabChoice {

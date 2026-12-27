@@ -3,7 +3,7 @@ import DesignKit
 
 /// Only the enlarged sample needs a host. Browsing never touches ThemeManager.
 struct ThemeBrowser<Sample: View, Options: View>: View {
-    let catalog: [PresetTheme]
+    let sections: [LabChoice.Collection]
     let finish: SurfaceFinish
     let saved: LabChoice
     @Binding var custom: [LabChoice]
@@ -23,7 +23,14 @@ struct ThemeBrowser<Sample: View, Options: View>: View {
         saved.customID == nil ? saved.resolve(appearance, finish) : LabChoice(base: saved.base).resolve(appearance, finish)
     }
     private var s: SpacingTokens { host.spacing }
-    private var families: [(PresetCategory, [PresetTheme])] { catalog.groupedByCategory() }
+    // Keep the active choice reachable when switching between the two galleries.
+    private var savedChoices: [LabChoice] {
+        if custom.contains(where: { $0.id == saved.id }) ||
+            sections.contains(where: { $0.choices.contains(where: { $0.id == saved.id }) }) {
+            return custom
+        }
+        return [saved] + custom
+    }
 
     var body: some View {
         ScrollViewReader { scroll in
@@ -58,12 +65,9 @@ struct ThemeBrowser<Sample: View, Options: View>: View {
                 }
                 HStack {
                     Menu {
-                        if !custom.isEmpty { Button("Saved") { scroll.scrollTo("Saved", anchor: .top) } }
-                        ForEach(LabChoice.collections, id: \.title) { section in
+                        if !savedChoices.isEmpty { Button("Saved") { scroll.scrollTo("Saved", anchor: .top) } }
+                        ForEach(sections, id: \.title) { section in
                             Button(section.title) { scroll.scrollTo(section.title, anchor: .top) }
-                        }
-                        ForEach(families, id: \.0) { family, _ in
-                            Button(family.displayName) { scroll.scrollTo(family, anchor: .top) }
                         }
                     } label: {
                         HStack(spacing: s.s) {
@@ -80,14 +84,9 @@ struct ThemeBrowser<Sample: View, Options: View>: View {
                 DKRule(theme: host)
                 ScrollView {
                     VStack(alignment: .leading, spacing: s.xl) {
-                        if !custom.isEmpty { group("Saved", custom).id("Saved") }
-                        ForEach(LabChoice.collections, id: \.title) { section in
+                        if !savedChoices.isEmpty { group("Saved", savedChoices).id("Saved") }
+                        ForEach(sections, id: \.title) { section in
                             group(section.title, section.choices).id(section.title)
-                        }
-                        ForEach(families, id: \.0) { category, entries in
-                            group(category.displayName, entries.compactMap { entry in
-                                ThemePreset(rawValue: entry.id).map { LabChoice(base: $0) }
-                            }).id(category)
                         }
                     }.padding(.horizontal, s.xs).padding(.bottom, s.xl)
                 }.scrollIndicators(.hidden)
