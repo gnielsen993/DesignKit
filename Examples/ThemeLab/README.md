@@ -18,6 +18,10 @@ Display offers Match System, Light and Dark for each sample. Open a tile to star
 
 Apply saves the chosen theme in memory until relaunch. Switching sides and applying also selects that appearance. Returning to the starting side before applying preserves the existing preference, including Match System. Use Display to resume following the system after an explicit change.
 
+## Handle comparison
+
+[Compare current and destination icons](Handle.pdf). Launch with `destination` to reverse the default icons. The 72pt edge picker suggested anchoring the control to the edge and expanding it on touch. The sample tracks the finger directly. On release or tap, the grip and sheet colors ease over 0.40 seconds with Reduce Motion off.
+
 ## Appearance picker
 
 Gabe proposed one scene with a light and dark divider. Snapchat informed the compact framing. MD Calculator informed the immediate feedback. Claude’s reversible incognito transition inspired replacing the symbol inside the moving handle. The grip expands during a drag. The symbol changes at halfway, and the title updates on release.
