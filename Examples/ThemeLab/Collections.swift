@@ -14,9 +14,9 @@ extension LabChoice {
             tonal("Alpenglow", .roseDawn, .barbie, .maroon, strength: 0.20)
         ]),
         Collection(title: "Holiday", choices: [
-            tonal("Pine Flannel", .forestNight, .mintChip, .mintChip, strength: 0.32, pattern: .plaid),
-            tonal("Holly Stitch", .oxblood, .maroon, .maroon, strength: 0.32, pattern: .knit),
-            tonal("Gilt Ribbon", .cream, .lemonade, .walnut, strength: 0.18, pattern: .ribbon)
+            tonal("Pine Flannel", .forestNight, .mintChip, .mintChip, strength: 0.32),
+            tonal("Holly Stitch", .oxblood, .maroon, .maroon, strength: 0.32),
+            tonal("Gilt Ribbon", .cream, .lemonade, .walnut, strength: 0.18)
         ]),
         Collection(title: "Color studies", choices: [
             tonal("Salt Marsh", .arctic, .mintChip, .forest, strength: 0.42),

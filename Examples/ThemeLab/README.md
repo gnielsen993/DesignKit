@@ -14,11 +14,15 @@ From the DesignKit root with a booted iPhone simulator, run the following with i
 
 Use Categories to jump between the preset families. Tap the saved name to find its tile. Under the ellipsis, switch between Miniatures and Palettes or choose Stack and GameDrawer. The lab also accepts optional launch arguments `game`, `dark` and `palette`.
 
-Choose light or dark in the gallery. Tap a tile for one still scene. Close or drag down to discard, or tap Apply theme to update only this lab until relaunch. The two app samples have independent selections.
+Choose light or dark for gallery thumbnails and the color editor. Tap a tile, then drag across the sample to reveal more light on the left or dark on the right. The divider starts in the middle each time and moves only the mask. VoiceOver offers quarter steps. Applying the theme keeps the host display setting. Close or drag down to discard, or tap Apply theme to update only this lab until relaunch. The two app samples have independent selections.
+
+## Appearance comparison
+
+Gabe proposed comparing one theme across appearances on one fixed scene. The Snapchat sheet informed the framing. The MD Calculator study informed real-time feedback during a drag. Verified on iPhone 18 Pro with Stack and GameDrawer. Checked full light, full dark, dragging back from the exposed grip, closing, applying and reopening. VoiceOver needs a device check.
 
 ## Winter and holiday studies
 
-Winter draws on foliage, ice and mountain light. Holiday explores three original textile patterns. The recording suggested the warmth of holiday pajamas. Pine Flannel layers pine and red thread with gold pinstripes. Holly Stitch draws diamond shapes from individual knit stitches. Gilt Ribbon uses bands of gold. Choose Plaid, Knit or Ribbon in the custom editor to try them on another palette.
+The holiday tiles now default to solid colors following the Stack trial. Collections.pdf records the earlier patterned experiment. Winter draws on foliage, ice and mountain light. Holiday explores three original textile patterns. The recording suggested the warmth of holiday pajamas. Pine Flannel layers pine and red thread with gold pinstripes. Holly Stitch draws diamond shapes from individual knit stitches. Gilt Ribbon uses bands of gold. Choose Plaid, Knit or Ribbon in the custom editor to try them on another palette.
 
 Color studies tint the ground, card, text and accent together. Compare Current and Refined by column. Arctic pairs with Snowmelt, Lemonade with Honeycomb and Lavender with Lilac Rain. The Current row repeats three catalog entries for comparison only. First collection retains the six earlier palettes with working names Apricot Haze, Iris Hour, Meadow Light, Glacial Run, Star Orchard and Pearl Veil.
 

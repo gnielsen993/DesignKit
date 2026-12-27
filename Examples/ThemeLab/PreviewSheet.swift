@@ -33,23 +33,7 @@ struct PreviewSheet<Sample: View>: View {
                             .frame(width: 44, height: 44)
                     }.accessibilityLabel("Close preview")
                 }
-            GeometryReader { space in
-                let scale = min(space.size.width / 360, space.size.height / 480, 0.76)
-                let shape = RoundedRectangle(cornerRadius: theme.radii.sheet, style: .continuous)
-                preview(theme)
-                    .foregroundStyle(theme.colors.textPrimary)
-                    .dynamicTypeSize(.large)
-                    .environment(\.colorScheme, mode)
-                    .frame(width: 360, height: 480)
-                    .background { LabGround(theme: theme, pattern: item.pattern).environment(\.colorScheme, mode) }
-                    .clipShape(shape)
-                    .overlay(shape.strokeBorder(c.textPrimary.opacity(0.12)))
-                    .shadow(color: c.accentPrimary.opacity(0.22), radius: s.xl, y: s.s)
-                    .scaleEffect(scale)
-                    .frame(width: space.size.width, height: space.size.height)
-                    .allowsHitTesting(false)
-                    .accessibilityHidden(true)
-            }
+            AppearanceComparison(item: item, finish: finish, preview: preview)
             Button { editing = true } label: {
                 Text("Customize").font(.subheadline.weight(.semibold))
                     .padding(.horizontal, s.l).padding(.vertical, s.s)
