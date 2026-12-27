@@ -45,6 +45,7 @@ public struct ThemeBackupConfiguration {
 
 public struct ThemeOverridesPayload: Codable {
     public var colors: ThemeColorOverridesPayload?
+    public var darkColors: ThemeColorOverridesPayload?
     public var spacing: SpacingOverridesPayload?
     public var radii: RadiusOverridesPayload?
     public var motion: MotionOverridesPayload?
@@ -52,12 +53,14 @@ public struct ThemeOverridesPayload: Codable {
 
     public init(
         colors: ThemeColorOverridesPayload? = nil,
+        darkColors: ThemeColorOverridesPayload? = nil,
         spacing: SpacingOverridesPayload? = nil,
         radii: RadiusOverridesPayload? = nil,
         motion: MotionOverridesPayload? = nil,
         charts: ChartOverridesPayload? = nil
     ) {
         self.colors = colors
+        self.darkColors = darkColors
         self.spacing = spacing
         self.radii = radii
         self.motion = motion
@@ -284,8 +287,7 @@ public enum ThemeBackupCodec {
     static func payload(from overrides: ThemeOverrides?) throws -> ThemeOverridesPayload? {
         guard let overrides else { return nil }
 
-        let colorsPayload: ThemeColorOverridesPayload? = try {
-            guard let colors = overrides.colors else { return nil }
+        func encodeColors(_ colors: ThemeColorOverrides) throws -> ThemeColorOverridesPayload {
             return ThemeColorOverridesPayload(
                 background: try hex(from: colors.background),
                 surface: try hex(from: colors.surface),
@@ -304,7 +306,9 @@ public enum ThemeBackupCodec {
                 fillSelected: try hex(from: colors.fillSelected),
                 fillDisabled: try hex(from: colors.fillDisabled)
             )
-        }()
+        }
+        let colorsPayload = try overrides.colors.map(encodeColors)
+        let darkPayload = try overrides.darkColors.map(encodeColors)
 
         let spacingPayload = overrides.spacing.map {
             SpacingOverridesPayload(
@@ -348,7 +352,7 @@ public enum ThemeBackupCodec {
             )
         }()
 
-        if colorsPayload == nil &&
+        if colorsPayload == nil && darkPayload == nil &&
             spacingPayload == nil &&
             radiiPayload == nil &&
             motionPayload == nil &&
@@ -358,6 +362,7 @@ public enum ThemeBackupCodec {
 
         return ThemeOverridesPayload(
             colors: colorsPayload,
+            darkColors: darkPayload,
             spacing: spacingPayload,
             radii: radiiPayload,
             motion: motionPayload,
@@ -368,7 +373,7 @@ public enum ThemeBackupCodec {
     static func overrides(from payload: ThemeOverridesPayload?) throws -> ThemeOverrides? {
         guard let payload else { return nil }
 
-        let colors = try payload.colors.map { colorsPayload in
+        func decodeColors(_ colorsPayload: ThemeColorOverridesPayload) throws -> ThemeColorOverrides {
             ThemeColorOverrides(
                 background: try color(from: colorsPayload.background),
                 surface: try color(from: colorsPayload.surface),
@@ -430,7 +435,7 @@ public enum ThemeBackupCodec {
             )
         }
 
-        if colors == nil &&
+        if payload.colors == nil && payload.darkColors == nil &&
             spacing == nil &&
             radii == nil &&
             motion == nil &&
@@ -439,7 +444,8 @@ public enum ThemeBackupCodec {
         }
 
         return ThemeOverrides(
-            colors: colors,
+            colors: try payload.colors.map(decodeColors),
+            darkColors: try payload.darkColors.map(decodeColors),
             spacing: spacing,
             radii: radii,
             motion: motion,

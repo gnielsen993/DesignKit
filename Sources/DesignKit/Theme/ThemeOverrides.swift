@@ -126,6 +126,8 @@ public struct ChartOverrides {
 
 public struct ThemeOverrides {
     public var colors: ThemeColorOverrides?
+    /// When absent, the original colors apply to both appearances.
+    public var darkColors: ThemeColorOverrides?
     public var typography: TypographyTokens?
     public var spacing: SpacingTokens?
     public var radii: RadiusTokens?
@@ -134,6 +136,7 @@ public struct ThemeOverrides {
 
     public init(
         colors: ThemeColorOverrides? = nil,
+        darkColors: ThemeColorOverrides? = nil,
         typography: TypographyTokens? = nil,
         spacing: SpacingTokens? = nil,
         radii: RadiusTokens? = nil,
@@ -141,6 +144,7 @@ public struct ThemeOverrides {
         charts: ChartOverrides? = nil
     ) {
         self.colors = colors
+        self.darkColors = darkColors
         self.typography = typography
         self.spacing = spacing
         self.radii = radii

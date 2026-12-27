@@ -7,6 +7,7 @@ public enum ThemeResolver {
         overrides: ThemeOverrides? = nil,
         finish: SurfaceFinish = .standard
     ) -> Theme {
+        let palette = scheme == .dark ? overrides?.darkColors ?? overrides?.colors : overrides?.colors
         let baseColors = Palette.colors(for: preset, scheme: scheme)
 
         // If any of the 4 anchor colors are overridden, re-derive all dependent
@@ -15,7 +16,7 @@ public enum ThemeResolver {
         // apply any explicit per-token overrides on top, which lets callers pin
         // individual derived values if needed.
         let resolvedColors: ThemeColors
-        if let co = overrides?.colors,
+        if let co = palette,
            co.accentPrimary != nil || co.background != nil || co.surface != nil || co.textPrimary != nil {
             let newAnchors = PresetAnchors(
                 background:  co.background    ?? baseColors.background,
@@ -26,7 +27,7 @@ public enum ThemeResolver {
             let rederived = ColorDerivation.colors(from: newAnchors, scheme: scheme)
             resolvedColors = co.applying(to: rederived)
         } else {
-            resolvedColors = overrides?.colors?.applying(to: baseColors) ?? baseColors
+            resolvedColors = palette?.applying(to: baseColors) ?? baseColors
         }
 
         // Chart palette follows the resolved accent. When the user has overridden
@@ -34,10 +35,10 @@ public enum ThemeResolver {
         // instead of keeping the base preset's hardcoded customChartColors — those
         // were tuned for the preset's original accent and visually conflict once
         // the accent is replaced.
-        let finishedColors = finish.apply(to: resolvedColors, scheme: scheme, userOverrides: overrides?.colors)
+        let finishedColors = finish.apply(to: resolvedColors, scheme: scheme, userOverrides: palette)
 
         let baseCharts: ChartTokens
-        if overrides?.colors?.accentPrimary != nil {
+        if palette?.accentPrimary != nil {
             let derivedAnchors = PresetAnchors(
                 background: resolvedColors.background,
                 surface: resolvedColors.surface,

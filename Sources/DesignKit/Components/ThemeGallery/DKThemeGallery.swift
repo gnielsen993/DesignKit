@@ -1,0 +1,206 @@
+#if os(iOS)
+import SwiftUI
+
+/// The host supplies an inert scene, access policy, and the upgrade route.
+/// Opening a sample only creates local state. Apply is the sole commit point.
+public struct DKThemeGallery<Sample: View, Unlock: View, Controls: View>: View {
+    @ObservedObject private var manager: ThemeManager
+    @Environment(\.colorScheme) private var scheme
+    @Environment(\.dynamicTypeSize) private var size
+    @State private var detail: DKThemeChoice?
+    @State private var editor: DKThemeChoice?
+    @State private var rename: CustomTheme?
+    @State private var title = ""
+    @State private var deletion: CustomTheme?
+    private let canApply: (ThemePreset) -> Bool
+    private let canCustomize: Bool
+    private let preview: (Theme) -> Sample
+    private let unlock: (String) -> Unlock
+    private let controls: () -> Controls
+    private let didApply: () -> Void
+
+    public init(manager: ThemeManager, canApply: @escaping (ThemePreset) -> Bool,
+                canCustomize: Bool, didApply: @escaping () -> Void,
+                @ViewBuilder preview: @escaping (Theme) -> Sample,
+                @ViewBuilder unlock: @escaping (String) -> Unlock,
+                @ViewBuilder controls: @escaping () -> Controls) {
+        self.manager = manager
+        self.canApply = canApply
+        self.canCustomize = canCustomize
+        self.didApply = didApply
+        self.preview = preview
+        self.unlock = unlock
+        self.controls = controls
+    }
+
+    private var appearance: ColorScheme { manager.resolvedScheme(using: scheme) }
+    private var saved: DKThemeChoice {
+        if let custom = manager.customThemes.first(where: { $0.id == manager.activeCustomThemeID }) {
+            return DKThemeChoice(custom)
+        }
+        if manager.hasCustomOverrides {
+            return DKThemeChoice(base: manager.preset, overrides: manager.overrides, name: "Custom theme")
+        }
+        return DKThemeChoice(base: manager.preset)
+    }
+    private var host: Theme {
+        Theme.resolve(preset: manager.preset, scheme: appearance, overrides: nil, finish: manager.surfaceFinish)
+    }
+    private var s: SpacingTokens { host.spacing }
+    private var copies: [DKThemeChoice] {
+        let customs = manager.customThemes.map(DKThemeChoice.init)
+        return saved.id == "unsaved" ? [saved] + customs : customs
+    }
+
+    private func allowed(_ item: DKThemeChoice) -> Bool {
+        item.overrides == nil ? canApply(item.base) : canCustomize
+    }
+
+    public var body: some View {
+        ScrollViewReader { scroll in
+            VStack(spacing: s.s) {
+                controls()
+                HStack(spacing: s.s) {
+                    Menu {
+                        if !copies.isEmpty { Button("Saved") { scroll.scrollTo("Saved", anchor: .top) } }
+                        ForEach(PresetCatalog.all.groupedByCategory(), id: \.0) { category, _ in
+                            Button(category.displayName) { scroll.scrollTo(category.displayName, anchor: .top) }
+                        }
+                    } label: {
+                        Label("Categories", systemImage: "line.3.horizontal.decrease")
+                            .frame(minHeight: 44)
+                    }
+                    Spacer(minLength: 0)
+                    Button { scroll.scrollTo(saved.id, anchor: .center) } label: {
+                        Label(saved.displayName, systemImage: "checkmark.circle.fill")
+                            .lineLimit(1).frame(minHeight: 44)
+                    }
+                    .accessibilityLabel("Find current theme, " + saved.displayName)
+                }
+                .font(.subheadline.weight(.medium))
+                DKRule(theme: host)
+                ScrollView {
+                    VStack(alignment: .leading, spacing: s.xl) {
+                        if !copies.isEmpty { group("Saved", copies).id("Saved") }
+                        ForEach(PresetCatalog.all.groupedByCategory(), id: \.0) { category, entries in
+                            group(category.displayName, entries.compactMap { entry in
+                                ThemePreset(rawValue: entry.id).map { DKThemeChoice(base: $0) }
+                            }).id(category.displayName)
+                        }
+                    }
+                    .padding(.horizontal, s.xs)
+                    .padding(.bottom, s.xl)
+                }
+                .scrollIndicators(.hidden)
+            }
+            .padding(.horizontal, s.l)
+            .foregroundStyle(host.colors.textPrimary)
+            .tint(host.colors.textPrimary)
+            .background(host.colors.background.ignoresSafeArea())
+            .sheet(item: $detail) { item in
+                ThemeSampleSheet(finish: manager.surfaceFinish, saved: saved, item: item,
+                    initial: appearance, followsSystem: manager.mode == .system,
+                    unlocked: allowed(item), canCustomize: canCustomize, unlock: unlock,
+                    apply: { choice, mode in
+                        apply(choice, mode)
+                        detail = nil
+                    }, preview: preview)
+                    .presentationDragIndicator(.visible)
+            }
+            .sheet(item: $editor) { source in
+                ThemeCopyEditor(source: source, mode: appearance, finish: manager.surfaceFinish,
+                    save: { choice in
+                        apply(choice, appearance)
+                        editor = nil
+                    }, preview: preview)
+            }
+            .toolbar {
+                ToolbarItem(placement: .topBarTrailing) {
+                    if canCustomize {
+                        Button("Custom") { editor = saved }
+                            .accessibilityHint("Create a copy of the current theme")
+                    } else {
+                        unlock("Custom").fixedSize()
+                    }
+                }
+            }
+            .alert("Rename theme", isPresented: showing($rename), presenting: rename) { item in
+                TextField("Theme name", text: $title)
+                Button("Save") { manager.renameCustomTheme(id: item.id, to: String(title.prefix(32))) }
+                Button("Cancel", role: .cancel) {}
+            }
+            .alert("Delete saved theme?", isPresented: showing($deletion), presenting: deletion) { item in
+                Button("Delete", role: .destructive) { manager.deleteCustomTheme(id: item.id) }
+                Button("Cancel", role: .cancel) {}
+            } message: { item in Text("Removes “" + item.name + "” from Saved. Your current colors stay in place.") }
+        }
+    }
+
+    private func showing(_ value: Binding<CustomTheme?>) -> Binding<Bool> {
+        Binding(get: { value.wrappedValue != nil }, set: { if !$0 { value.wrappedValue = nil } })
+    }
+
+    private func apply(_ choice: DKThemeChoice, _ mode: ColorScheme) {
+        guard allowed(choice) else { return }
+        let target = manager.mode.applying(mode, current: appearance)
+        if target != manager.mode { manager.mode = target }
+        if let id = choice.customID, let overrides = choice.overrides {
+            if let existing = manager.customThemes.first(where: { $0.id == id }) {
+                manager.applyCustomTheme(existing)
+            } else {
+                let copy = CustomTheme(id: id, name: choice.displayName,
+                                       basePresetID: choice.base.rawValue, overrides: overrides)
+                manager.customThemes.append(copy)
+                manager.applyCustomTheme(copy)
+            }
+        } else if choice.overrides == nil {
+            manager.preset = choice.base
+            manager.resetOverrides()
+        }
+        didApply()
+    }
+
+    private func group(_ title: String, _ choices: [DKThemeChoice]) -> some View {
+        VStack(alignment: .leading, spacing: s.m) {
+            Text(title).font(.title3.weight(.semibold)).accessibilityAddTraits(.isHeader)
+            LazyVGrid(columns: [GridItem(.adaptive(minimum: size.isAccessibilitySize ? 150 : 102),
+                                         spacing: s.m, alignment: .top)], spacing: s.l) {
+                ForEach(choices) { choice in tile(choice).id(choice.id) }
+            }
+        }.padding(.top, s.m)
+    }
+
+    private func tile(_ item: DKThemeChoice) -> some View {
+        let theme = item.resolve(appearance, manager.surfaceFinish)
+        let shape = RoundedRectangle(cornerRadius: host.radii.card)
+        return Button { detail = item } label: {
+            VStack(spacing: s.s) {
+                ThemeMiniature(theme: theme)
+                    .frame(height: 99)
+                    .background(theme.colors.background)
+                    .clipShape(shape)
+                    .overlay(shape.strokeBorder(host.colors.textPrimary.opacity(0.12)))
+                    .overlay {
+                        if saved.id == item.id {
+                            shape.inset(by: -3).stroke(host.colors.accentPrimary, lineWidth: 2)
+                        }
+                    }
+                HStack(spacing: s.xs) {
+                    if !allowed(item) { Image(systemName: "lock.fill").font(.caption2) }
+                    Text(item.displayName).lineLimit(2).minimumScaleFactor(0.85)
+                }.font(.subheadline.weight(.medium))
+            }
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(item.displayName + " theme" + (allowed(item) ? "" : ", locked"))
+        .accessibilityHint("Preview light and dark appearances")
+        .accessibilityAddTraits(saved.id == item.id ? .isSelected : [])
+        .contextMenu {
+            if let copy = manager.customThemes.first(where: { $0.id == item.customID }) {
+                Button("Rename") { title = copy.name; rename = copy }
+                Button("Delete", role: .destructive) { deletion = copy }
+            }
+        }
+    }
+}
+#endif

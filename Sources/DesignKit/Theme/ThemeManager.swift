@@ -48,7 +48,19 @@ public final class ThemeManager: ObservableObject {
         self.overrides = storage.loadOverrides()
         self.customThemes = storage.loadCustomThemes()
         self.surfaceFinish = storage.loadSurfaceFinish()
-        self.activeCustomThemeID = nil
+        // Older stores persisted the active palette but no identity. Compare
+        // serialized anchors because restored colors are quantized by the codec.
+        if let overrides, !customThemes.isEmpty {
+            let base = preset
+            func encoded(_ value: ThemeOverrides) -> Data? {
+                try? ThemeBackupCodec.encodeJSON(.init(mode: .system, preset: base, overrides: value))
+            }
+            if let snapshot = encoded(overrides) {
+                activeCustomThemeID = customThemes.last {
+                    $0.basePresetID == base.rawValue && encoded($0.overrides) == snapshot
+                }?.id
+            }
+        }
     }
 
     public func resolvedScheme(using systemScheme: ColorScheme) -> ColorScheme {
@@ -74,6 +86,7 @@ public final class ThemeManager: ObservableObject {
 
     /// True if any color anchor has been overridden.
     public var hasCustomOverrides: Bool {
+        if overrides?.darkColors != nil { return true }
         guard let colors = overrides?.colors else { return false }
         return colors.accentPrimary != nil
             || colors.background != nil
