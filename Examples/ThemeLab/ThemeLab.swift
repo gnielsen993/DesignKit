@@ -10,6 +10,7 @@ import DesignKit
 struct Lab: View {
     static let args = ProcessInfo.processInfo.arguments
     enum Gallery: String, CaseIterable {
+        case water = "Water review"
         case blues = "Blues review"
         case orchids = "Orchids review"
         case blush = "Blush review"
@@ -22,6 +23,7 @@ struct Lab: View {
     }
 
     private static var initialGallery: Gallery {
+        if args.contains("water") { return .water }
         if args.contains("blues") { return .blues }
         if args.contains("orchids") { return .orchids }
         if args.contains("blush") { return .blush }
@@ -34,6 +36,7 @@ struct Lab: View {
 
     private static var initialPreset: ThemePreset {
         switch initialGallery {
+        case .water: .poolside
         case .blues: .arctic
         case .orchids: .ghostOrchid
         case .blush: .roseGold
@@ -46,15 +49,16 @@ struct Lab: View {
 
     @State private var gallery = initialGallery
     @State private var game = args.contains("game")
-    @State private var stackPreset = LabChoice(base: initialPreset)
+    @State private var stackPreset = initialGallery == .water ? LabChoice.bright(.poolside) : LabChoice(base: initialPreset)
     @State private var gamePreset = LabChoice(base: .classicMuted)
     @State private var stackCustom: [LabChoice] = []
     @State private var gameCustom: [LabChoice] = []
     @State private var palette = args.contains("palette")
-    @State private var stackMode: ColorScheme? = args.contains("dark") ? .dark : ([.greens, .quiet, .blush, .orchids, .blues].contains(initialGallery) ? .light : nil)
+    @State private var stackMode: ColorScheme? = args.contains("dark") ? .dark : ([.greens, .quiet, .blush, .orchids, .blues, .water].contains(initialGallery) ? .light : nil)
     @State private var gameMode: ColorScheme? = args.contains("dark") ? .dark : nil
 
     private var sections: [LabChoice.Collection] {
+        if gallery == .water { return LabChoice.waterReview }
         if gallery == .blues { return LabChoice.blueReview }
         if gallery == .orchids { return LabChoice.orchidReview }
         if gallery == .blush { return LabChoice.blushReview }

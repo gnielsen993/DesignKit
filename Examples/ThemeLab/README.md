@@ -16,6 +16,15 @@ Customize sits beside Apply when space permits. Use Color intensity below the th
 
 The slider scales each anchor's distance from gray in linear RGB while keeping its luminance. Each color stops when a channel reaches the edge of the available range. The editor saves the resulting colors as the new copy’s starting point. The opposite appearance stays intact. Copies are in memory only. See Tests/IntensityChecks.swift for checks on a simulator build with the lab sources, excluding ThemeLab.swift and Tests/main.swift.
 
+## Water review
+
+Choose Water review in the ellipsis or launch with `water` to start on Poolside in light mode. [Compare the three solids with nearby palettes and the patterned alternatives](Water.png).
+
+- Poolside keeps its bright cyan and gains stronger secondary text in light mode. Glacial Run also gets stronger secondary text. Its colors remain close to Poolside (3.4 light, 2.8 dark) and Mint Chip (5.0 light, 4.3 dark).
+- Coral Lagoon replaces the contour lines with a solid turquoise ground and pairs it with coral chart and check marks. The distance from Poolside rises to 11.5 light and 9.8 dark.
+- Golden Tide uses the same colors as Star Orchard without the stars or gradient. Compare the two as treatments of one palette.
+- All eight samples cleared 3:1 for chart and check and 4.5:1 for primary and secondary labels on the base ground and card in both modes. These checks exclude decorative overlays. None of the three solids triggered the similarity thresholds with each other or the three neighbors.
+
 ## Blues review
 
 Choose Blues review in the ellipsis or launch with `blues` to start on Arctic in light mode. [Compare the six candidates, three neighbors and two alternatives](Blues.png).
@@ -73,7 +82,7 @@ Open Green review from the ellipsis or launch with `greens` to start on Matcha i
 
 ## Spectrum study
 
-[Compare nine families in both appearances](Spectrum.pdf). The PDF shows the original study. The live Spectrum gallery now includes 34 Stack presets and 24 studies with [Dune in Clay and wine](ClayAndWine.png) and the revised dark Honeycomb. The order is hand arranged by color and purpose. Use Categories to jump between families and Display to change appearance without reordering. The ellipsis switches between Blues review, Orchids review, Blush review, Gold and violet, Quiet review, Green review, Spectrum, Full catalog (earlier grouping) and Shortlist. The lab defaults to Spectrum. Launch with `all` or `shortlist` for the earlier comparisons.
+[Compare nine families in both appearances](Spectrum.pdf). The PDF shows the original study. The live Spectrum gallery now includes 34 Stack presets and 24 studies with [Dune in Clay and wine](ClayAndWine.png) and the revised dark Honeycomb. The order is hand arranged by color and purpose. Use Categories to jump between families and Display to change appearance without reordering. The ellipsis switches between Water review, Blues review, Orchids review, Blush review, Gold and violet, Quiet review, Green review, Spectrum, Full catalog (earlier grouping) and Shortlist. The lab defaults to Spectrum. Launch with `all` or `shortlist` for the earlier comparisons.
 
 Gabe found the shortlist too narrow. Preserve quiet, vivid and distinctive choices within a family. Keep existing favorites reachable. Review the candidates in context before deciding which to combine.
 

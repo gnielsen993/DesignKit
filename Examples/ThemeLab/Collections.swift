@@ -89,21 +89,13 @@ extension LabChoice {
 
     // Keep the original Salt Marsh alongside the marine blue treatment for comparison.
     static let greenReview: [Collection] = {
-        var coast = marsh
-        coast.name = "Salt Marsh Blue"
-        let navy = PresetCatalog.theme(for: .navy)
-        let midnight = PresetCatalog.theme(for: .midnight)
-        coast.light.textPrimary = midnight.dark.background
-        coast.light.accentPrimary = midnight.light.accent
-        coast.dark.accentPrimary = blend(navy.dark.accent, PresetCatalog.theme(for: .arctic).dark.accent, 0.30)
-
         var meadow = meadowLight
         let lemon = PresetCatalog.theme(for: .lemonade).light
         meadow.light.textSecondary = blend(lemon.textPrimary, lemon.background, 0.17)
         return [
             Collection(title: "Everyday greens", choices: [
                 meadow, LabChoice(base: .matcha), coolSage,
-                bright(.mintChip), fern, coast
+                bright(.mintChip), fern, saltMarshBlue
             ]),
             Collection(title: "Holiday", choices: [evergreen]),
             Collection(title: "Alternatives", choices: [
@@ -327,6 +319,42 @@ extension LabChoice {
             ]),
             Collection(title: "Neighbors", choices: [nordInk, lilacRain, starOrchard]),
             Collection(title: "Alternatives", choices: [ice, harborRain])
+        ]
+    }()
+}
+
+extension LabChoice {
+    private static var saltMarshBlue: LabChoice {
+        var coast = marsh
+        coast.name = "Salt Marsh Blue"
+        let navy = PresetCatalog.theme(for: .navy)
+        let midnight = PresetCatalog.theme(for: .midnight)
+        coast.light.textPrimary = midnight.dark.background
+        coast.light.accentPrimary = midnight.light.accent
+        coast.dark.accentPrimary = blend(navy.dark.accent, PresetCatalog.theme(for: .arctic).dark.accent, 0.30)
+        return coast
+    }
+
+    static let waterReview: [Collection] = {
+        let coral = PresetCatalog.theme(for: .coral)
+        let pool = PresetCatalog.theme(for: .poolside)
+        let mint = PresetCatalog.theme(for: .mintChip)
+        var lagoon = study("Coral Lagoon", .mintChip, .poolside, .coral)
+        lagoon.light.textSecondary = blend(mint.light.textPrimary, pool.light.background, 0.15)
+        lagoon.light.accentPrimary = blend(coral.light.accent, PresetCatalog.theme(for: .oxblood).light.accent, 0.52)
+        lagoon.dark.background = blend(pool.dark.background, mint.dark.background, 0.75)
+        lagoon.dark.surface = blend(pool.dark.surface, mint.dark.surface, 0.60)
+        lagoon.dark.accentPrimary = blend(coral.dark.accent, coral.dark.textPrimary, 0.18)
+
+        var tide = starOrchard
+        tide.pattern = .solid
+        tide.name = "Golden Tide"
+        var glacier = study("Glacial Run", .mintChip, .poolside, .poolside, .contour)
+        glacier.light.textSecondary = lagoon.light.textSecondary
+        return [
+            Collection(title: "Water", choices: [bright(.poolside), lagoon, tide]),
+            Collection(title: "Neighbors", choices: [bright(.mintChip), saltMarshBlue, snowmelt]),
+            Collection(title: "Alternatives", choices: [glacier, starOrchard])
         ]
     }()
 }
