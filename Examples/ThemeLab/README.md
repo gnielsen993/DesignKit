@@ -10,6 +10,12 @@ From the DesignKit root with a booted iPhone simulator, run the following with i
 ~/.codex/background-build/run bash Examples/ThemeLab/run.sh "$UDID"
 ```
 
+## Customize
+
+Customize sits beside Apply when space permits. Use Color intensity below the theme name to soften or strengthen the current appearance. Tap the percentage to return to Original. A manually chosen color takes priority until its row is reset. A neutral palette with no hue skips the tuner.
+
+The slider scales each anchor's distance from gray in linear RGB while keeping its luminance. Each color stops when a channel reaches the edge of the available range. The editor saves the resulting colors as the new copy’s starting point. The opposite appearance stays intact. Copies are in memory only. See Tests/IntensityChecks.swift for checks on a simulator build with the lab sources, excluding ThemeLab.swift and Tests/main.swift.
+
 ## Green review
 
 Open Green review from the ellipsis or launch with `greens` to start on Matcha in light mode. [See the proposed six everyday choices and Evergreen](Greens.png). Gabe approved the six everyday greens and one seasonal split. The lighter Sage treatment remains a trial. Other galleries and saved choices remain accessible. No calendar behavior is implied.

@@ -47,25 +47,21 @@ struct PreviewSheet<Sample: View>: View {
                 }
             AppearanceComparison(item: item, finish: finish,
                                  mode: Binding(get: { mode }, set: { selection = $0 }), preview: preview)
-            Button { editing = true } label: {
-                Text("Customize").font(.subheadline.weight(.semibold))
-                    .padding(.horizontal, s.l).padding(.vertical, s.s)
-                    .background(c.surfaceFocus, in: Capsule()).frame(minHeight: 44)
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: s.m) {
+                    customizeButton.fixedSize(horizontal: true, vertical: false)
+                    applyButton
+                }
+                VStack(spacing: s.s) {
+                    customizeButton
+                    applyButton
+                }
             }
             .sheet(isPresented: $editing) {
                 CustomEditor(source: item, mode: mode, finish: finish, save: { choice in
                     editing = false
                     apply(choice, mode)
                 }, preview: preview)
-            }
-            Button {
-                if unchanged { dismiss() } else { apply(item, mode) }
-            } label: {
-                Text(unchanged ? "Done" : "Apply theme")
-                    .font(.headline)
-                    .padding(s.l).frame(maxWidth: .infinity)
-                    .foregroundStyle(c.background)
-                    .background(c.textPrimary, in: Capsule())
             }
         }
         .padding(.horizontal, s.l)
@@ -81,5 +77,27 @@ struct PreviewSheet<Sample: View>: View {
                 .animation(reduceMotion ? nil : .easeInOut(duration: theme.motion.slow), value: mode)
         }
         .presentationDetents([size.isAccessibilitySize ? .large : .fraction(0.69)])
+    }
+
+    private var customizeButton: some View {
+        Button { editing = true } label: {
+            Text("Customize").font(.headline)
+                .padding(s.l)
+                .foregroundStyle(c.textPrimary)
+                .background(c.surfaceFocus, in: Capsule())
+                .overlay(Capsule().strokeBorder(c.textPrimary.opacity(0.14)))
+        }
+    }
+
+    private var applyButton: some View {
+        Button {
+            if unchanged { dismiss() } else { apply(item, mode) }
+        } label: {
+            Text(unchanged ? "Done" : "Apply theme")
+                .font(.headline)
+                .padding(s.l).frame(maxWidth: .infinity)
+                .foregroundStyle(c.background)
+                .background(c.textPrimary, in: Capsule())
+        }
     }
 }
