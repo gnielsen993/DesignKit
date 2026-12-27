@@ -16,6 +16,15 @@ Customize sits beside Apply when space permits. Use Color intensity below the th
 
 The slider scales each anchor's distance from gray in linear RGB while keeping its luminance. Each color stops when a channel reaches the edge of the available range. The editor saves the resulting colors as the new copy’s starting point. The opposite appearance stays intact. Copies are in memory only. See Tests/IntensityChecks.swift for checks on a simulator build with the lab sources, excluding ThemeLab.swift and Tests/main.swift.
 
+## Orchids review
+
+Choose Orchids review in the ellipsis or launch with `orchids` to start on Ghost Orchid in light mode. [Compare both appearances](Orchids.png). This is a proposal for the lab.
+
+- Ghost Orchid pairs a pale ground with bright magenta. Orchid Smoke adds dusty mauve and a deeper plum card at night. Damson Ink carries a wine tone with stronger secondary text by day.
+- Neon Dusk explores a cooler violet ground with pink marks in both appearances. Original Vaporwave remains below for comparison. Its light distance from Ghost Orchid is only 3.1.
+- Lilac Rain already appears in Gold and violet. Bellflower falls within the review threshold at 2.97 light and 4.57 dark. Bellflower gets stronger light secondary text here. Pearl Veil appears as a solid to let the burgundy accent stand on its own.
+- All eight samples cleared 3:1 for chart and check and 4.5:1 for primary and secondary text against the ground and card in both modes. No pair among the four candidates and Lilac Rain triggered the similarity thresholds.
+
 ## Blush review
 
 Choose Blush review in the ellipsis or launch with `blush` to start with Rose Gold in light mode. [Seven candidates](Blush.png) sit above Rose Dawn Ink and the [original palettes](BlushPairs.png). [Compare the pale backgrounds](BlushAlternatives.png). Names identify the studies. The shipping catalog stays intact.
@@ -55,7 +64,7 @@ Open Green review from the ellipsis or launch with `greens` to start on Matcha i
 
 ## Spectrum study
 
-[Compare nine families in both appearances](Spectrum.pdf). The PDF shows the original study. The live Spectrum gallery now includes 34 Stack presets and 24 studies with [Dune in Clay and wine](ClayAndWine.png) and the revised dark Honeycomb. The order is hand arranged by color and purpose. Use Categories to jump between families and Display to change appearance without reordering. The ellipsis switches between Blush review, Gold and violet, Quiet review, Green review, Spectrum, Full catalog (earlier grouping) and Shortlist. The lab defaults to Spectrum. Launch with `all` or `shortlist` for the earlier comparisons.
+[Compare nine families in both appearances](Spectrum.pdf). The PDF shows the original study. The live Spectrum gallery now includes 34 Stack presets and 24 studies with [Dune in Clay and wine](ClayAndWine.png) and the revised dark Honeycomb. The order is hand arranged by color and purpose. Use Categories to jump between families and Display to change appearance without reordering. The ellipsis switches between Orchids review, Blush review, Gold and violet, Quiet review, Green review, Spectrum, Full catalog (earlier grouping) and Shortlist. The lab defaults to Spectrum. Launch with `all` or `shortlist` for the earlier comparisons.
 
 Gabe found the shortlist too narrow. Preserve quiet, vivid and distinctive choices within a family. Keep existing favorites reachable. Review the candidates in context before deciding which to combine.
 

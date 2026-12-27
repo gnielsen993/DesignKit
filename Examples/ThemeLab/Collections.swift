@@ -176,8 +176,8 @@ extension LabChoice {
         ]),
         Collection(title: "Color studies", choices: [
             marsh,
-            tonal("Damson Ink", .ghostOrchid, .barbie, .barbie, strength: 0.44),
-            tonal("Bellflower", .lavender, .vaporwave, .lavender, strength: 0.34),
+            damson,
+            bellflower,
             tonal("Canyon Clay", .sand, .coral, .walnut, strength: 0.34),
             tonal("Harbor Rain", .midnight, .poolside, .poolside, strength: 0.40),
             orchidSmoke
@@ -187,6 +187,8 @@ extension LabChoice {
 
     private static let giltRibbon = tonal("Gilt Ribbon", .cream, .lemonade, .walnut, strength: 0.18)
 
+    private static let damson = tonal("Damson Ink", .ghostOrchid, .barbie, .barbie, strength: 0.44)
+    private static let bellflower = tonal("Bellflower", .lavender, .vaporwave, .lavender, strength: 0.34)
     private static let orchidSmoke = tonal("Orchid Smoke", .vaporwave, .barbie, .ghostOrchid, strength: 0.20)
 
     static let alpenglow = tonal("Alpenglow", .roseDawn, .barbie, .maroon, strength: 0.20)
@@ -262,4 +264,34 @@ extension LabChoice {
         }
         return LabChoice(base: base, name: name, pattern: pattern, light: colors(.light), dark: colors(.dark))
     }
+}
+
+extension LabChoice {
+    static let orchidReview: [Collection] = {
+        let violet = PresetCatalog.theme(for: .vaporwave)
+        let lavender = PresetCatalog.theme(for: .lavender)
+        let pink = PresetCatalog.theme(for: .bubblegum)
+        let plum = PresetCatalog.theme(for: .ghostOrchid)
+
+        // Keep Vaporwave’s night pink on a cooler ground in both appearances.
+        let neon = LabChoice(base: .vaporwave, name: "Neon Dusk", light: ThemeColorOverrides(
+            background: blend(violet.light.background, lavender.light.accent, 0.36),
+            surface: blend(violet.light.surface, lavender.light.accent, 0.14),
+            textSecondary: blend(violet.light.textPrimary, violet.light.background, 0.18),
+            accentPrimary: blend(pink.light.accent, pink.light.textPrimary, 0.44)
+        ), dark: ThemeColorOverrides(
+            background: blend(violet.dark.background, lavender.light.accent, 0.24),
+            surface: blend(violet.dark.surface, lavender.light.accent, 0.32)
+        ))
+        var wine = damson
+        wine.light.textSecondary = blend(plum.light.textPrimary, pink.light.accent, 0.15)
+        var bell = bellflower
+        bell.light.textSecondary = blend(lavender.light.textPrimary, violet.light.background, 0.19)
+        let pearl = study("Pearl Veil", .lavender, .sakura, .barbie)
+        return [
+            Collection(title: "Orchids", choices: [LabChoice(base: .ghostOrchid), orchidSmoke, wine, neon]),
+            Collection(title: "Already in Gold and violet", choices: [lilacRain]),
+            Collection(title: "Alternatives", choices: [bell, pearl, LabChoice(base: .vaporwave)])
+        ]
+    }()
 }
