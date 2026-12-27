@@ -103,39 +103,71 @@ struct AppearanceComparison<Sample: View>: View {
     }
 }
 
-private struct AppearanceGrip: View {
-    let share: CGFloat
+private struct AppearanceGrip: View, Animatable {
+    var share: CGFloat
     let pressed: Bool
     let motion: MotionTokens
     let gap: CGFloat
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    private static let destination = ProcessInfo.processInfo.arguments.contains("destination")
+
+    var animatableData: CGFloat {
+        get { share }
+        set { share = newValue }
+    }
 
     var body: some View {
         let paper = Theme.resolve(preset: .forest, scheme: .light).colors
-        let light = share >= 0.5
-        let moon = ProcessInfo.processInfo.arguments.contains("destination") ? light : !light
-        HStack(spacing: gap) {
-            if light { arrow("chevron.left") }
-            Image(systemName: moon ? "moon.fill" : "sun.max.fill")
-                .font(.title3.weight(.semibold))
-                .frame(width: 23)
-                .contentTransition(reduceMotion ? .identity : .symbolEffect(.replace))
-            if !light { arrow("chevron.right") }
+        Canvas { context, size in
+            // Carry the preview wipe through the grip so the symbol always has contrast.
+            face(context, size, fill: paper.textPrimary, ink: paper.background)
+            context.clip(to: Path(CGRect(x: 0, y: 0, width: size.width * share, height: size.height)))
+            face(context, size, fill: paper.background, ink: paper.textPrimary)
         }
-        .foregroundStyle(light ? paper.background : paper.textPrimary)
         .frame(width: 56, height: 40)
-        .background(light ? paper.textPrimary : paper.background, in: Capsule())
-        .overlay(Capsule().strokeBorder(paper.background.opacity(0.45)))
+        .clipShape(Capsule())
+        .overlay(Capsule().strokeBorder(paper.background.opacity(0.5)))
+        .overlay(Capsule().inset(by: 1).strokeBorder(paper.textPrimary.opacity(0.18)))
         .shadow(color: paper.textPrimary.opacity(0.25), radius: gap, y: 2)
-        .animation(reduceMotion ? nil : .easeInOut(duration: motion.normal), value: light)
         .scaleEffect(pressed && !reduceMotion ? 1.08 : 1)
         .animation(reduceMotion ? nil : .smooth(duration: motion.fast), value: pressed)
     }
 
-    private func arrow(_ symbol: String) -> some View {
-        Image(systemName: symbol)
-            .font(.caption.weight(.bold))
-            .opacity(pressed ? 0.45 : 0.8)
-            .transition(.opacity)
+    private func face(_ original: GraphicsContext, _ size: CGSize, fill: Color, ink: Color) {
+        var context = original
+        context.fill(Path(CGRect(origin: .zero, size: size)), with: .color(fill))
+        let side = 1 - 2 * share
+        let phase = Self.destination ? 1 - share : share
+        context.translateBy(x: size.width / 2, y: size.height / 2)
+
+        // Retract the chevron before it crosses the disc, then extend it on the other side.
+        let extent = min(1, abs(side) * 1.7)
+        var arrow = context
+        arrow.translateBy(x: 15 * side, y: 0)
+        arrow.scaleBy(x: side < 0 ? -extent : extent, y: extent)
+        var path = Path()
+        path.move(to: CGPoint(x: -2, y: -4))
+        path.addLine(to: CGPoint(x: 2, y: 0))
+        path.addLine(to: CGPoint(x: -2, y: 4))
+        arrow.stroke(path, with: .color(ink.opacity(0.8 * extent)),
+                     style: StrokeStyle(lineWidth: 2.4, lineCap: .round, lineJoin: .round))
+
+        // Slide the shadow off a single disc as its rays grow.
+        context.translateBy(x: -7 * side, y: 0)
+        let radius = 9 - 3.6 * phase
+        let disc = CGRect(x: -radius, y: -radius, width: radius * 2, height: radius * 2)
+        context.fill(Path(ellipseIn: disc), with: .color(ink))
+        let offset = 4 + 7 * phase
+        context.fill(Path(ellipseIn: disc.offsetBy(dx: offset, dy: -offset)), with: .color(fill))
+        let rays = max(0, (phase - 0.35) / 0.65)
+        if rays > 0 {
+            var ray = Path()
+            ray.move(to: CGPoint(x: radius + 2.6, y: 0))
+            ray.addLine(to: CGPoint(x: radius + 2.6 + 2 * rays, y: 0))
+            for _ in 0..<8 {
+                context.stroke(ray, with: .color(ink), style: StrokeStyle(lineWidth: 2 * rays, lineCap: .round))
+                context.rotate(by: .degrees(45))
+            }
+        }
     }
 }

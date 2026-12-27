@@ -20,11 +20,11 @@ Apply saves the chosen theme in memory until relaunch. Switching sides and apply
 
 ## Handle comparison
 
-[Compare current and destination icons](Handle.pdf). Launch with `destination` to reverse the default icons. The 72pt edge picker suggested anchoring the control to the edge and expanding it on touch. The sample tracks the finger directly. On release or tap, the grip and sheet colors ease over 0.40 seconds with Reduce Motion off.
+[Earlier study of current and destination icons](Handle.pdf). Launch with `destination` to reverse the default icons. The 72pt edge picker suggested anchoring the control to the edge and expanding it on touch. The sample tracks the finger directly. On release or tap, the grip and sheet colors ease over 0.40 seconds with Reduce Motion off.
 
 ## Appearance picker
 
-Gabe proposed one scene with a light and dark divider. Snapchat informed the compact framing. MD Calculator informed the immediate feedback. Claude’s reversible incognito transition inspired replacing the symbol inside the moving handle. The grip expands during a drag. The symbol changes at halfway, and the title updates on release.
+Gabe proposed one scene with a light and dark divider. Snapchat informed the compact framing. MD Calculator informed the immediate feedback. Claude’s reversible incognito transition inspired replacing the symbol inside the moving handle. The grip expands during a drag. The dark handle carries a crescent and the light handle carries a sun. The same drag fraction drives the handle fill, the shadow crossing the disc, the rays and the chevron changing sides. Reversing the drag retraces the motion. The title updates on release.
 
 Verified slow releases, a short fast flick, taps, dismissal, applying and reopening, and returning to Match System on the iPhone 18 Pro simulator. Physical haptics and VoiceOver need device checks. Run the nine endpoint checks from this directory with `~/.codex/background-build/run swiftc SnapRule.swift Tests/main.swift -o /private/tmp/theme-snap-check && /private/tmp/theme-snap-check`.
 
