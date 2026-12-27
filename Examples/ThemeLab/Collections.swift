@@ -115,11 +115,40 @@ extension LabChoice {
         ]
     }()
 
+    private static let lilacRain = tonal("Lilac Rain", .lavender, .lavender, .lavender, strength: 0.22)
+    private static let honeycomb = tonal("Honeycomb", .cream, .lemonade, .walnut, strength: 0.55)
+
+    // Leave Voltage and the light Lemonade palette intact. Compare the dark treatments.
+    static let goldReview: [Collection] = {
+        let lemon = PresetCatalog.theme(for: .lemonade)
+        let lilac = PresetCatalog.theme(for: .lavender).dark
+        let ink = PresetCatalog.theme(for: .cream).dark
+        let orange = PresetCatalog.theme(for: .gruvbox).light
+        let zest = LabChoice(base: .lemonade, name: "Lemon Zest", dark: ThemeColorOverrides(
+            textPrimary: lemon.light.background, accentPrimary: lilac.accent
+        ))
+        let drop = LabChoice(base: .lemonade, name: "Lemon Drop", dark: ThemeColorOverrides(
+            background: blend(ink.background, lemon.dark.background, 0.30),
+            surface: blend(lemon.dark.background, lemon.light.background, 0.10),
+            textPrimary: blend(lemon.light.background, lemon.dark.textPrimary, 0.45),
+            accentPrimary: blend(lilac.accent, lemon.light.accent, 0.18)
+        ))
+        let gruvbox = LabChoice(base: .gruvbox, name: "Gruvbox Ink", light: ThemeColorOverrides(
+            textSecondary: blend(orange.textPrimary, orange.background, 0.20)
+        ))
+        return [
+            Collection(title: "Gold and violet", choices: [
+                LabChoice(base: .voltage), drop, lilacRain, giltRibbon, gruvbox
+            ]),
+            Collection(title: "Lemonade alternatives", choices: [zest, LabChoice(base: .lemonade), lemonade]),
+            Collection(title: "Neighbors", choices: [LabChoice(base: .lavender), honeycomb, LabChoice(base: .gruvbox)])
+        ]
+    }()
+
     static let collections = [
         Collection(title: "Palette pairs", choices: [
             snowmelt, lemonade, irisHour, starOrchard,
-            tonal("Lilac Rain", .lavender, .lavender, .lavender, strength: 0.22),
-            tonal("Honeycomb", .cream, .lemonade, .walnut, strength: 0.55)
+            lilacRain, honeycomb
         ]),
         Collection(title: "Winter", choices: [
             fern,

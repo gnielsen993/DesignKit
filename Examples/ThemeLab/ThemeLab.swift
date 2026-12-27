@@ -10,6 +10,7 @@ import DesignKit
 struct Lab: View {
     static let args = ProcessInfo.processInfo.arguments
     enum Gallery: String, CaseIterable {
+        case gold = "Gold and violet"
         case quiet = "Quiet review"
         case greens = "Green review"
         case spectrum = "Spectrum"
@@ -18,6 +19,7 @@ struct Lab: View {
     }
 
     private static var initialGallery: Gallery {
+        if args.contains("gold") { return .gold }
         if args.contains("quiet") { return .quiet }
         if args.contains("greens") { return .greens }
         if args.contains("all") { return .full }
@@ -26,6 +28,7 @@ struct Lab: View {
 
     private static var initialPreset: ThemePreset {
         switch initialGallery {
+        case .gold: .voltage
         case .quiet: .paper
         case .greens: .matcha
         default: .forest
@@ -43,6 +46,7 @@ struct Lab: View {
     @State private var gameMode: ColorScheme? = args.contains("dark") ? .dark : nil
 
     private var sections: [LabChoice.Collection] {
+        if gallery == .gold { return LabChoice.goldReview }
         if gallery == .quiet { return LabChoice.quietReview }
         if gallery == .greens { return LabChoice.greenReview }
         if gallery == .shortlist { return LabChoice.shortlist(includeClassic: game) }
