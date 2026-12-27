@@ -1,24 +1,27 @@
 # Theme Lab
 
-Open [the comparison](Comparison.pdf) for iPhone 18 Pro simulator renders of the two approaches. This standalone experiment sits outside the library target. It uses the real preset resolver with sample SwiftUI content. No app data, saved defaults, widgets, analytics, purchases or custom colors are involved.
+[Compare both galleries and the expanded scenes](Comparison.pdf). The [first experiment](https://github.com/gnielsen993/DesignKit/tree/2dedd3e/Examples/ThemeLab) compared separate gallery and live modes.
 
-From the DesignKit root, with a booted iPhone simulator, run the following with its UDID.
+From the DesignKit root with a booted iPhone simulator, run the following with its UDID.
 
 ```sh
 ~/.codex/background-build/run bash Examples/ThemeLab/run.sh "$UDID"
 ```
 
-The two rectangles switch from gallery to live. The grid switches back. Use the sun or moon for preview appearance and the ellipsis for Stack or GameDrawer. Swipe the live scene or tap a swatch. Apply only lasts until relaunch. Optional launch arguments include `game live dark dracula` or `detail sakura`.
+## Try the combined picker
 
-## What we learned
+Use Categories to jump between the preset families. Tap the saved name to find its tile. Under the ellipsis, switch between Miniatures and Palettes or choose Stack and GameDrawer. The lab also accepts optional launch arguments `game`, `dark` and `palette`.
 
-Snapchat’s tile grid and enlarged sheet suggested A. MD Calculator’s stationary sample suggested B. On this phone A shows 12 named options. B shows six full swatches. Starting on Forest, open and close Sakura, Poolside and Lemonade in A, six taps. In B, tap the three swatches then return to Forest, four taps. This is a scripted comparison with adjacent presets. Reaching Dracula from Forest already needs a scroll in B. The game grid shows the shape of the board well but needs the enlarged preview to judge number colors.
+Tap a tile to open the sample. Swipe across the scene or tap a swatch to compare. The sun or moon in the sheet changes only the sample. Return to the saved preset using its name. Close to discard changes or Apply to update the lab until relaunch. The two app samples have independent selections.
 
-Try a gallery that opens directly into the live comparison next. Preserve the gallery scroll offset and offer an immediate return to the current theme. This combination has not been tested.
+## Findings
+
+Numbers and controls repeated across every tile made the old grid hard to scan. Snapchat inspired the simpler anonymous miniature and the jump in detail on opening a theme. The second option uses overlapping shapes for ink, surface and accent. The MD Calculator study inspired changing palettes against fixed content. Retain the category order from DesignKit. Miniatures show contrast between roles better. Palettes emphasize the accent.
+
+On iPhone 18 Pro, checked jumping to Sweet and Moody, selecting Sakura, swiping to Rose Gold, returning to Forest, toggling dark, dismissing back to Sweet, and swiping from Dracula to Gruvbox before applying in the game sample. This is simulator testing, with no user preference study.
 
 ## Handoff
 
-- DesignKit can own the catalog layout, draft ID, temporary scheme, saved marker, preview presentation and Apply callback. Keep the existing picker available until both apps adopt the replacement.
-- Give each app the resolved theme, appearance and compact or full format. Supply a lightweight sample without fetching data or mutating the global manager. Exercise previews should use Stack's real training roles. GameDrawer should supply its configured Classic slot and a board with a wider range of digits.
-- Each host owns allowed presets, custom overrides and persistence. Stack also handles Pro, cancellation, restore, returning to the same draft and saved feedback. Returning from purchase still requires Apply.
-- Verify real app integrations, Dynamic Type, VoiceOver, custom themes and reduced motion before shipping. The menu and layout switch are comparison controls only.
+DesignKit can own both tile designs, the grouped catalog, draft selection, preview appearance and Apply callback. Only the expanded view needs app content. A host supplies a read-only scene for a resolved theme. Stack should reuse the workout header, exercise rail and set card. GameDrawer should supply its configured Classic preset and game pieces. The samples here approximate the actual interfaces using static data. The standalone simulator target is outside the package library.
+
+Real persistence, custom colors, saved themes, premium access, purchases, widgets and analytics stay with the hosts. Stack must preserve the draft across the Pro route and require explicit Apply. Check Dynamic Type, VoiceOver, real host integration and contrast before shipping.

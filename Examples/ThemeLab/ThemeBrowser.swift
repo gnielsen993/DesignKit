@@ -1,219 +1,169 @@
 import SwiftUI
 import DesignKit
 
-/// The experiment owns no defaults, purchase logic or app content.
+/// Only the enlarged sample needs a host. Browsing never touches ThemeManager.
 struct ThemeBrowser<Sample: View, Options: View>: View {
-    @Binding var gallery: Bool
-    let presets: [ThemePreset]
+    let catalog: [PresetTheme]
     let finish: SurfaceFinish
     let saved: ThemePreset
-    @Binding var draft: ThemePreset
+    @Binding var palette: Bool
     @Binding var dark: Bool
-    @Binding var detail: ThemePreset?
     let apply: (ThemePreset) -> Void
-    @ViewBuilder let preview: (Theme, Bool) -> Sample
+    @ViewBuilder let preview: (Theme) -> Sample
     @ViewBuilder let options: () -> Options
+    @State private var detail: ThemePreset?
     @Environment(\.dynamicTypeSize) private var size
     @Environment(\.colorScheme) private var system
 
-    private var mode: ColorScheme { dark ? .dark : .light }
-    private var host: Theme { Theme.resolve(preset: saved, scheme: system) }
+    private var host: Theme { Theme.resolve(preset: saved, scheme: system, overrides: nil, finish: finish) }
     private var s: SpacingTokens { host.spacing }
+    private var families: [(PresetCategory, [PresetTheme])] { catalog.groupedByCategory() }
+
     var body: some View {
-        VStack(spacing: s.m) {
-            HStack {
-                Text("Themes").font(.largeTitle.bold())
-                Spacer()
-                Button { dark.toggle() } label: {
-                    Image(systemName: dark ? "moon.fill" : "sun.max.fill")
-                        .frame(width: 44, height: 44).background(host.colors.surfaceControl, in: Circle())
-                }
-                .accessibilityLabel(dark ? "Preview light" : "Preview dark")
-                Button { gallery.toggle() } label: {
-                    Image(systemName: gallery ? "rectangle.on.rectangle" : "square.grid.2x2")
-                        .frame(width: 44, height: 44).background(host.colors.surfaceControl, in: Circle())
-                }
-                .accessibilityLabel(gallery ? "Live preview" : "Gallery")
-                Menu(content: options) {
-                    Image(systemName: "ellipsis").frame(width: 44, height: 44)
-                        .background(host.colors.surfaceControl, in: Circle())
-                }.accessibilityLabel("Change sample app")
-            }
-            .padding(.horizontal, s.l)
-            if gallery { grid } else { live }
-        }
-        .padding(.top, s.s)
-        .foregroundStyle(host.colors.textPrimary)
-        .tint(host.colors.accentPrimary)
-        .background(host.colors.background.ignoresSafeArea())
-        .sheet(item: $detail) { item in
-            let colors = Theme.resolve(preset: item, scheme: mode, overrides: nil, finish: finish).colors
-            VStack(spacing: s.l) {
+        ScrollViewReader { scroll in
+            VStack(spacing: s.xs) {
                 HStack {
-                    Button { detail = nil } label: {
-                        Image(systemName: "xmark").frame(width: 44, height: 44)
-                    }.accessibilityLabel("Close preview")
-                    Spacer()
-                    Text(item.displayName).font(.title2.bold())
+                    Text("Themes").font(.custom("Iowan Old Style", size: 34, relativeTo: .largeTitle))
                     Spacer()
                     Button { dark.toggle() } label: {
-                        Image(systemName: dark ? "moon.fill" : "sun.max.fill")
-                            .frame(width: 44, height: 44)
-                    }.accessibilityLabel(dark ? "Show light sheet" : "Show dark sheet")
-                }
-                ScrollView { scene(item) }
-                    .scrollBounceBehavior(.basedOnSize)
-                if item != saved { Text("Current theme: \(saved.displayName)").font(.subheadline).foregroundStyle(colors.textSecondary) }
-                action(item, colors: colors)
-            }
-            .padding(s.l)
-            .foregroundStyle(colors.textPrimary)
-            .tint(colors.textPrimary)
-            .presentationBackground(colors.background)
-            .presentationDetents([.fraction(0.76), .large])
-            .presentationDragIndicator(.visible)
-            .environment(\.colorScheme, mode)
-        }
-    }
-
-    private var grid: some View {
-        ScrollViewReader { scroll in
-            VStack(spacing: s.s) {
-                HStack {
-                    Text("All themes").font(.headline)
-                    Spacer()
-                    Button {
-                        draft = saved
-                        scroll.scrollTo(saved, anchor: .center)
-                    } label: {
-                        Label(saved.displayName, systemImage: "checkmark.circle.fill")
-                            .font(.subheadline.weight(.medium)).frame(minHeight: 44)
-                    }.accessibilityLabel("Find current theme, \(saved.displayName)")
-                }.padding(.horizontal, s.l)
-                ScrollView {
-                    LazyVGrid(columns: [GridItem(.adaptive(minimum: size.isAccessibilitySize ? 158 : 104),
-                                                   spacing: s.m)], spacing: s.l) {
-                        ForEach(presets) { item in
-                            let theme = Theme.resolve(preset: item, scheme: mode, overrides: nil, finish: finish)
-                            Button {
-                                detail = item
-                            } label: {
-                                VStack(spacing: s.s) {
-                                    preview(theme, true)
-                                        .environment(\.colorScheme, mode)
-                                        .dynamicTypeSize(.medium)
-                                        .frame(maxWidth: .infinity)
-                                        .frame(height: 132)
-                                        .background(theme.colors.background)
-                                        .clipShape(tile)
-                                        .overlay(tile.strokeBorder(host.colors.border))
-                                        .overlay { if item == saved { ring } }
-                                    Text(item.displayName).font(.subheadline.weight(.medium))
-                                        .lineLimit(2).minimumScaleFactor(0.85)
-                                }
-                            }
-                            .buttonStyle(.plain)
-                            .accessibilityLabel(item.displayName)
-                            .accessibilityAddTraits(item == saved ? .isSelected : [])
-                            .id(item)
+                        Image(systemName: dark ? "moon.fill" : "sun.max.fill").frame(width: 44, height: 44)
+                    }.accessibilityLabel(dark ? "Preview light" : "Preview dark")
+                    Menu {
+                        Picker("Tiles", selection: $palette) {
+                            Text("Miniatures").tag(false)
+                            Text("Palettes").tag(true)
                         }
-                    }.padding(s.l)
+                        options()
+                    } label: {
+                        Image(systemName: "ellipsis").frame(width: 44, height: 44)
+                    }.accessibilityLabel("Lab options")
                 }
-            }
-        }
-    }
-
-    private var tile: RoundedRectangle { RoundedRectangle(cornerRadius: host.radii.card) }
-    private var ring: some View {
-        tile.inset(by: -3).stroke(host.colors.accentPrimary, lineWidth: 2)
-    }
-
-    private func scene(_ item: ThemePreset) -> some View {
-        let sample = Theme.resolve(preset: item, scheme: mode, overrides: nil, finish: finish)
-        let colors = sample.colors
-        return preview(sample, false)
-            .environment(\.colorScheme, mode)
-            .allowsHitTesting(false)
-            .padding(s.l)
-            .frame(maxWidth: .infinity)
-            .background(colors.background, in: tile)
-            .overlay(tile.strokeBorder(colors.textPrimary.opacity(0.12)))
-    }
-
-    private var live: some View {
-        VStack(spacing: s.m) {
-            GeometryReader { space in
+                HStack {
+                    Menu {
+                        ForEach(families, id: \.0) { family, _ in
+                            Button(family.displayName) { scroll.scrollTo(family, anchor: .top) }
+                        }
+                    } label: {
+                        HStack(spacing: s.s) {
+                            Text("Categories")
+                            Image(systemName: "chevron.up.chevron.down").font(.caption)
+                        }.frame(minHeight: 44)
+                    }
+                    Spacer()
+                    Button { scroll.scrollTo(saved.id, anchor: .center) } label: {
+                        Label(saved.displayName, systemImage: "checkmark.circle.fill")
+                            .foregroundStyle(host.colors.accentPrimary).frame(minHeight: 44)
+                    }.accessibilityLabel("Find current theme, \(saved.displayName)")
+                }.font(.subheadline.weight(.medium))
+                DKRule(theme: host)
                 ScrollView {
-                    scene(draft).padding(.horizontal, s.l)
-                        .frame(minHeight: space.size.height)
-                        .contentShape(Rectangle())
-                        .simultaneousGesture(DragGesture(minimumDistance: 25).onEnded { value in
-                            let offset = value.translation
-                            guard abs(offset.width) > max(45, abs(offset.height)),
-                                  let index = presets.firstIndex(of: draft) else { return }
-                            let target = index + (offset.width < 0 ? 1 : -1)
-                            if presets.indices.contains(target) { draft = presets[target] }
-                        })
-                }.scrollBounceBehavior(.basedOnSize)
-            }
-            ViewThatFits(in: .horizontal) {
-                HStack { selection; Spacer(); revert }
-                VStack { selection; revert }
-            }.padding(.horizontal, s.l)
-            ScrollViewReader { scroll in
-                ScrollView(.horizontal) {
-                    HStack(spacing: s.m) {
-                        ForEach(presets) { item in
-                            let c = Theme.resolve(preset: item, scheme: mode, overrides: nil, finish: finish).colors
-                            Button { draft = item } label: {
-                                VStack(spacing: s.s) {
-                                    ZStack {
-                                        c.background
-                                        Circle().fill(c.surface).frame(width: 40)
-                                        Circle().fill(c.accentPrimary).frame(width: 27)
-                                        if draft == item {
-                                            Image(systemName: "checkmark").font(.headline).foregroundStyle(c.background)
+                    VStack(alignment: .leading, spacing: s.xl) {
+                        ForEach(families, id: \.0) { category, entries in
+                            VStack(alignment: .leading, spacing: s.m) {
+                                Text(category.displayName)
+                                    .font(.title3.weight(.semibold))
+                                    .accessibilityAddTraits(.isHeader)
+                                LazyVGrid(columns: [GridItem(.adaptive(minimum: size.isAccessibilitySize ? 150 : 102),
+                                                           spacing: s.m)], spacing: s.l) {
+                                    ForEach(entries) { entry in
+                                        if let preset = ThemePreset(rawValue: entry.id) {
+                                            tile(preset).id(entry.id)
                                         }
                                     }
-                                    .frame(width: 52, height: 58)
-                                    .clipShape(tile)
-                                    .overlay(tile.strokeBorder(host.colors.border))
-                                    .overlay { if draft == item { ring } }
                                 }
-                            }
-                            .buttonStyle(.plain)
-                            .id(item)
-                            .accessibilityLabel(item.displayName)
-                            .accessibilityAddTraits(draft == item ? .isSelected : [])
+                            }.padding(.top, s.m).id(category)
                         }
-                    }.padding(.horizontal, s.l).padding(.vertical, s.s)
-                }
-                .scrollIndicators(.hidden)
-                .onChange(of: draft, initial: true) { _, id in scroll.scrollTo(id, anchor: .center) }
+                    }.padding(.horizontal, s.xs).padding(.bottom, s.xl)
+                }.scrollIndicators(.hidden)
             }
-            action(draft, colors: host.colors).padding(.horizontal, s.l)
-        }.padding(.bottom, s.s)
-    }
-
-    private var selection: some View {
-        VStack(alignment: .leading, spacing: s.xs) {
-            Text(draft.displayName).font(.title2.bold())
-            Text("Swipe preview to compare").font(.caption).foregroundStyle(host.colors.textSecondary)
+            .padding(.horizontal, s.l)
+            .padding(.top, s.s)
+            .foregroundStyle(host.colors.textPrimary)
+            .tint(host.colors.textPrimary)
+            .background(host.colors.background.ignoresSafeArea())
+            .sheet(item: $detail) { item in
+                PreviewSheet(
+                    presets: families.flatMap { $0.1 }.compactMap { ThemePreset(rawValue: $0.id) },
+                    finish: finish, saved: saved, draft: item, dark: dark,
+                    apply: { selected in
+                        apply(selected)
+                        detail = nil
+                        scroll.scrollTo(selected.id, anchor: .center)
+                    }, preview: preview
+                )
+                .presentationDetents([.fraction(0.90), .large])
+                .presentationDragIndicator(.visible)
+            }
         }
     }
-    private var revert: some View {
-        Button { draft = saved } label: {
-            Label(saved == draft ? "Current" : saved.displayName, systemImage: saved == draft ? "checkmark.circle.fill" : "arrow.uturn.backward")
-                .font(.subheadline.weight(.medium)).frame(minHeight: 44)
-        }.disabled(saved == draft).accessibilityLabel("Return to \(saved.displayName)")
+
+    private func tile(_ preset: ThemePreset) -> some View {
+        let mode: ColorScheme = dark ? .dark : .light
+        let theme = Theme.resolve(preset: preset, scheme: mode, overrides: nil, finish: finish)
+        let shape = RoundedRectangle(cornerRadius: host.radii.card)
+        return Button { detail = preset } label: {
+            VStack(spacing: s.s) {
+                TileArt(theme: theme, palette: palette)
+                    .environment(\.colorScheme, mode)
+                    .frame(height: 99)
+                    .background(theme.colors.background)
+                    .clipShape(shape)
+                    .overlay(shape.strokeBorder(host.colors.textPrimary.opacity(0.10)))
+                    .overlay {
+                        if saved == preset {
+                            shape.inset(by: -3).stroke(host.colors.accentPrimary, lineWidth: 2)
+                        }
+                    }
+                Text(preset.displayName).font(.subheadline.weight(.medium))
+                    .lineLimit(2).minimumScaleFactor(0.85)
+            }
+        }.buttonStyle(.plain)
+        .accessibilityLabel(preset.displayName)
+        .accessibilityAddTraits(saved == preset ? .isSelected : [])
     }
-    private func action(_ item: ThemePreset, colors: ThemeColors) -> some View {
-        Button { apply(item) } label: {
-            Text(saved == item ? "Current theme" : "Apply \(item.displayName)")
-                .font(.headline)
-                .padding(s.l).frame(maxWidth: .infinity)
-                .foregroundStyle(colors.background)
-                .background(colors.textPrimary, in: Capsule())
-        }.disabled(saved == item)
+}
+
+/// Compare a compact, anonymous layout with a plain swatch of the same roles.
+private struct TileArt: View {
+    let theme: Theme
+    let palette: Bool
+    private var c: ThemeColors { theme.colors }
+    private var s: SpacingTokens { theme.spacing }
+
+    var body: some View {
+        if palette {
+            GeometryReader { box in
+                ZStack {
+                    Circle().fill(c.surfaceFocus)
+                        .overlay(Circle().strokeBorder(c.textPrimary.opacity(0.08)))
+                        .frame(width: box.size.width * 0.88)
+                        .position(x: box.size.width * 0.30, y: box.size.height * 0.90)
+                    Circle().fill(c.accentPrimary)
+                        .frame(width: box.size.width * 0.65)
+                        .position(x: box.size.width * 0.72, y: box.size.height * 0.64)
+                    Circle().fill(c.textPrimary)
+                        .frame(width: box.size.width * 0.16)
+                        .position(x: box.size.width * 0.28, y: box.size.height * 0.27)
+                }
+            }
+        } else {
+            VStack(alignment: .leading, spacing: s.s) {
+                Capsule().fill(c.textPrimary.opacity(0.77)).frame(width: 38, height: 5)
+                VStack(spacing: s.s) {
+                    HStack(spacing: s.xs) {
+                        Circle().fill(c.accentPrimary).frame(width: 12, height: 12)
+                        Capsule().fill(c.textPrimary.opacity(0.32)).frame(height: 4)
+                    }
+                    Capsule().fill(c.textPrimary.opacity(0.15)).frame(height: 4)
+                }
+                .padding(s.s)
+                .background(c.surfaceFocus, in: RoundedRectangle(cornerRadius: s.s))
+                HStack {
+                    Capsule().fill(c.textPrimary.opacity(0.23)).frame(width: 26, height: 4)
+                    Spacer()
+                    Capsule().fill(c.accentPrimary).frame(width: 32, height: 10)
+                }
+            }.padding(s.m)
+        }
     }
 }
