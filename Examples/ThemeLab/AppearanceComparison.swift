@@ -18,30 +18,15 @@ struct AppearanceComparison<Sample: View>: View {
     var body: some View {
         let day = item.resolve(.light, finish)
         let night = item.resolve(.dark, finish)
-        let paper = Theme.resolve(preset: .forest, scheme: .light).colors
-        let s = day.spacing
         GeometryReader { space in
             let scale = max(0, min((space.size.width - 2 * reach) / 360, space.size.height / 480, 0.76))
             let width = 360 * scale
             let height = 480 * scale
-            let x = width * (drag ?? start)
-            let shape = RoundedRectangle(cornerRadius: day.radii.sheet * scale, style: .continuous)
-            ZStack(alignment: .leading) {
-                scene(night, .dark, scale)
-                scene(day, .light, scale)
-                    .mask(alignment: .leading) { Rectangle().frame(width: x) }
-            }
-            .clipShape(shape)
-            .overlay(shape.strokeBorder(paper.textPrimary.opacity(0.14)))
-            .shadow(color: paper.textPrimary.opacity(0.14), radius: s.l, y: s.xs)
-            .overlay {
-                Rectangle().fill(paper.background).frame(width: 2)
-                    .shadow(color: paper.textPrimary.opacity(0.35), radius: 1)
-                    .opacity(drag == nil ? 0 : 1)
-                    .position(x: x, y: height / 2)
-                AppearanceGrip(share: drag ?? start, pressed: drag != nil, motion: day.motion, gap: s.xs)
-                    .position(x: x, y: height / 2)
-            }
+            ComparisonReveal(
+                share: drag ?? start, pressed: drag != nil,
+                width: width, height: height, scale: scale, theme: day,
+                dark: scene(night, .dark, scale), light: scene(day, .light, scale)
+            )
             .animation(reduceMotion ? nil : .easeInOut(duration: day.motion.slow), value: mode)
             .animation(drag == nil && !reduceMotion ? .easeInOut(duration: day.motion.slow) : nil,
                        value: drag == nil)
@@ -103,18 +88,53 @@ struct AppearanceComparison<Sample: View>: View {
     }
 }
 
-private struct AppearanceGrip: View, Animatable {
+/// Interpolate once. Independent mask and position animations can inherit
+/// different release velocities, letting the grip outrun the reveal.
+private struct ComparisonReveal<Dark: View, Light: View>: View, Animatable {
     var share: CGFloat
     let pressed: Bool
-    let motion: MotionTokens
-    let gap: CGFloat
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    private static let destination = ProcessInfo.processInfo.arguments.contains("destination")
+    let width: CGFloat
+    let height: CGFloat
+    let scale: CGFloat
+    let theme: Theme
+    let dark: Dark
+    let light: Light
 
     var animatableData: CGFloat {
         get { share }
         set { share = newValue }
     }
+
+    var body: some View {
+        let paper = Theme.resolve(preset: .forest, scheme: .light).colors
+        let shape = RoundedRectangle(cornerRadius: theme.radii.sheet * scale, style: .continuous)
+        let x = width * share
+        ZStack(alignment: .leading) {
+            dark
+            light.mask(alignment: .leading) { Rectangle().frame(width: x) }
+            Rectangle().fill(paper.background).frame(width: 2, height: height)
+                .shadow(color: paper.textPrimary.opacity(0.35), radius: 1)
+                .opacity(min(1, max(0, min(x, width - x))))
+                .position(x: x, y: height / 2)
+        }
+        .frame(width: width, height: height)
+        .clipShape(shape)
+        .overlay(shape.strokeBorder(paper.textPrimary.opacity(0.14)))
+        .shadow(color: paper.textPrimary.opacity(0.14), radius: theme.spacing.l, y: theme.spacing.xs)
+        .overlay {
+            AppearanceGrip(share: share, pressed: pressed, motion: theme.motion, gap: theme.spacing.xs)
+                .position(x: x, y: height / 2)
+        }
+    }
+}
+
+private struct AppearanceGrip: View {
+    let share: CGFloat
+    let pressed: Bool
+    let motion: MotionTokens
+    let gap: CGFloat
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    private static let destination = ProcessInfo.processInfo.arguments.contains("destination")
 
     var body: some View {
         let paper = Theme.resolve(preset: .forest, scheme: .light).colors
