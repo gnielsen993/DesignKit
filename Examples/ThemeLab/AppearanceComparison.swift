@@ -13,7 +13,7 @@ struct AppearanceComparison<Sample: View>: View {
 
     private var start: CGFloat { mode == .light ? 1 : 0 }
     private var opposite: ColorScheme { mode == .light ? .dark : .light }
-    private let reach: CGFloat = 24
+    private let reach: CGFloat = 30
 
     var body: some View {
         let day = item.resolve(.light, finish)
@@ -39,11 +39,11 @@ struct AppearanceComparison<Sample: View>: View {
                     .shadow(color: paper.textPrimary.opacity(0.35), radius: 1)
                     .opacity(drag == nil ? 0 : 1)
                     .position(x: x, y: height / 2)
-                AppearanceGrip(share: drag ?? start, pressed: drag != nil, motion: day.motion)
+                AppearanceGrip(share: drag ?? start, pressed: drag != nil, motion: day.motion, gap: s.xs)
                     .position(x: x, y: height / 2)
             }
-            .animation(reduceMotion ? nil : .smooth(duration: day.motion.normal), value: mode)
-            .animation(drag == nil && !reduceMotion ? .smooth(duration: day.motion.normal) : nil,
+            .animation(reduceMotion ? nil : .easeInOut(duration: day.motion.slow), value: mode)
+            .animation(drag == nil && !reduceMotion ? .easeInOut(duration: day.motion.slow) : nil,
                        value: drag == nil)
             .padding(.horizontal, reach)
             .contentShape(Rectangle())
@@ -107,23 +107,35 @@ private struct AppearanceGrip: View {
     let share: CGFloat
     let pressed: Bool
     let motion: MotionTokens
+    let gap: CGFloat
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
         let paper = Theme.resolve(preset: .forest, scheme: .light).colors
-        let moon = share >= 0.5
-        ZStack {
-            Circle().fill(moon ? paper.textPrimary : paper.background)
+        let light = share >= 0.5
+        let moon = ProcessInfo.processInfo.arguments.contains("destination") ? light : !light
+        HStack(spacing: gap) {
+            if light { arrow("chevron.left") }
             Image(systemName: moon ? "moon.fill" : "sun.max.fill")
                 .font(.title3.weight(.semibold))
-                .foregroundStyle(moon ? paper.background : paper.textPrimary)
+                .frame(width: 23)
                 .contentTransition(reduceMotion ? .identity : .symbolEffect(.replace))
+            if !light { arrow("chevron.right") }
         }
-        .frame(width: 40, height: 40)
-        .overlay(Circle().strokeBorder(paper.background.opacity(0.45)))
-        .shadow(color: paper.textPrimary.opacity(0.25), radius: 4, y: 2)
-        .animation(reduceMotion ? nil : .easeInOut(duration: motion.fast), value: moon)
-        .scaleEffect(pressed && !reduceMotion ? 1.12 : 1)
+        .foregroundStyle(light ? paper.background : paper.textPrimary)
+        .frame(width: 56, height: 40)
+        .background(light ? paper.textPrimary : paper.background, in: Capsule())
+        .overlay(Capsule().strokeBorder(paper.background.opacity(0.45)))
+        .shadow(color: paper.textPrimary.opacity(0.25), radius: gap, y: 2)
+        .animation(reduceMotion ? nil : .easeInOut(duration: motion.normal), value: light)
+        .scaleEffect(pressed && !reduceMotion ? 1.08 : 1)
         .animation(reduceMotion ? nil : .smooth(duration: motion.fast), value: pressed)
+    }
+
+    private func arrow(_ symbol: String) -> some View {
+        Image(systemName: symbol)
+            .font(.caption.weight(.bold))
+            .opacity(pressed ? 0.45 : 0.8)
+            .transition(.opacity)
     }
 }

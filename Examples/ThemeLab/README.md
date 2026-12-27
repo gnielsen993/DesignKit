@@ -14,7 +14,7 @@ From the DesignKit root with a booted iPhone simulator, run the following with i
 
 Use Categories to jump between the preset families. Tap the saved name to find its tile. Under the ellipsis, switch between Miniatures and Palettes or choose Stack and GameDrawer. The lab also accepts optional launch arguments `game`, `dark` and `palette`.
 
-Display offers Match System, Light and Dark for each sample. Open a tile to start at the current appearance. The title states what Apply will use. Tap the handle to switch to the depicted sun or moon, or drag horizontally to compare. Release near either side to select it. Fast horizontal flicks select by direction. A midpoint tie keeps the starting side. Closing discards the draft.
+Display offers Match System, Light and Dark for each sample. Open a tile to start at the current appearance. The title states what Apply will use. Tap the handle to switch or drag toward the chevron to compare. The moon marks dark and the sun marks light. Release near either side to select it. Fast horizontal flicks select by direction. A midpoint tie keeps the starting side. Closing discards the draft.
 
 Apply saves the chosen theme in memory until relaunch. Switching sides and applying also selects that appearance. Returning to the starting side before applying preserves the existing preference, including Match System. Use Display to resume following the system after an explicit change.
 

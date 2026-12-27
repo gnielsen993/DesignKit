@@ -12,6 +12,7 @@ struct PreviewSheet<Sample: View>: View {
     let apply: (LabChoice, ColorScheme) -> Void
     @ViewBuilder let preview: (Theme) -> Sample
     @Environment(\.dynamicTypeSize) private var size
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.dismiss) private var dismiss
 
     private var mode: ColorScheme { selection ?? initial }
@@ -72,10 +73,12 @@ struct PreviewSheet<Sample: View>: View {
         .padding(.bottom, s.s)
         .foregroundStyle(c.textPrimary)
         .tint(c.textPrimary)
+        .animation(reduceMotion ? nil : .easeInOut(duration: theme.motion.slow), value: mode)
         .presentationBackground {
             LinearGradient(colors: [c.accentPrimary.opacity(0.24), c.accentPrimary.opacity(0.06)],
                            startPoint: .top, endPoint: .bottom)
                 .background(c.background)
+                .animation(reduceMotion ? nil : .easeInOut(duration: theme.motion.slow), value: mode)
         }
         .presentationDetents([size.isAccessibilitySize ? .large : .fraction(0.69)])
     }
