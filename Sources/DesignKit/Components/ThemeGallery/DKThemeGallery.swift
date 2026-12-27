@@ -7,6 +7,8 @@ public struct DKThemeGallery<Sample: View, Unlock: View, Controls: View>: View {
     @ObservedObject private var manager: ThemeManager
     @Environment(\.colorScheme) private var scheme
     @Environment(\.dynamicTypeSize) private var size
+    @Environment(\.dismiss) private var dismiss
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var detail: DKThemeChoice?
     @State private var editor: DKThemeChoice?
     @State private var rename: CustomTheme?
@@ -17,14 +19,18 @@ public struct DKThemeGallery<Sample: View, Unlock: View, Controls: View>: View {
     private let preview: (Theme) -> Sample
     private let unlock: (String) -> Unlock
     private let controls: () -> Controls
+    private let fullScreenTitle: String?
     private let didApply: () -> Void
 
-    public init(manager: ThemeManager, canApply: @escaping (ThemePreset) -> Bool,
+    /// Supply a title when presented as a full-screen cover. The gallery then owns
+    /// its navigation bar so the compact preview can cover all underlying controls.
+    public init(manager: ThemeManager, fullScreenTitle: String? = nil, canApply: @escaping (ThemePreset) -> Bool,
                 canCustomize: Bool, didApply: @escaping () -> Void,
                 @ViewBuilder preview: @escaping (Theme) -> Sample,
                 @ViewBuilder unlock: @escaping (String) -> Unlock,
                 @ViewBuilder controls: @escaping () -> Controls) {
         self.manager = manager
+        self.fullScreenTitle = fullScreenTitle
         self.canApply = canApply
         self.canCustomize = canCustomize
         self.didApply = didApply
@@ -57,6 +63,62 @@ public struct DKThemeGallery<Sample: View, Unlock: View, Controls: View>: View {
     }
 
     public var body: some View {
+        if let fullScreenTitle {
+            NavigationStack {
+                gallery
+                    .navigationTitle(fullScreenTitle)
+                    .navigationBarTitleDisplayMode(.inline)
+                    .toolbar {
+                        ToolbarItem(placement: .topBarLeading) {
+                            Button { dismiss() } label: {
+                                Image(systemName: "chevron.backward")
+                            }.accessibilityLabel("Back")
+                        }
+                    }
+            }
+            .allowsHitTesting(detail == nil)
+            .accessibilityHidden(detail != nil)
+            .overlay {
+                if let detail {
+                    PresetCatalog.theme(for: .forest).dark.background.opacity(0.2)
+                        .ignoresSafeArea()
+                        .onTapGesture(perform: close)
+                        .accessibilityHidden(true)
+                        .transition(.opacity)
+                    sample(detail)
+                        .id(detail.id)
+                        .transition(reduceMotion ? .opacity : .move(edge: .bottom))
+                }
+            }
+        } else {
+            gallery.sheet(item: $detail) { item in
+                sample(item).presentationDragIndicator(.visible)
+            }
+        }
+    }
+
+    private func sample(_ item: DKThemeChoice) -> some View {
+        ThemeSampleSheet(finish: manager.surfaceFinish, saved: saved, item: item,
+            initial: appearance, followsSystem: manager.mode == .system,
+            unlocked: allowed(item), canCustomize: canCustomize, unlock: unlock,
+            attached: fullScreenTitle != nil, close: close,
+            apply: { choice, mode in
+                apply(choice, mode)
+                close()
+            }, preview: preview)
+    }
+
+    private func close() { present(nil) }
+
+    private func present(_ item: DKThemeChoice?) {
+        if fullScreenTitle != nil && !reduceMotion {
+            withAnimation(host.motion.ease) { detail = item }
+        } else {
+            detail = item
+        }
+    }
+
+    private var gallery: some View {
         ScrollViewReader { scroll in
             VStack(spacing: s.s) {
                 controls()
@@ -97,16 +159,6 @@ public struct DKThemeGallery<Sample: View, Unlock: View, Controls: View>: View {
             .foregroundStyle(host.colors.textPrimary)
             .tint(host.colors.textPrimary)
             .background(host.colors.background.ignoresSafeArea())
-            .sheet(item: $detail) { item in
-                ThemeSampleSheet(finish: manager.surfaceFinish, saved: saved, item: item,
-                    initial: appearance, followsSystem: manager.mode == .system,
-                    unlocked: allowed(item), canCustomize: canCustomize, unlock: unlock,
-                    apply: { choice, mode in
-                        apply(choice, mode)
-                        detail = nil
-                    }, preview: preview)
-                    .presentationDragIndicator(.visible)
-            }
             .sheet(item: $editor) { source in
                 ThemeCopyEditor(source: source, mode: appearance, finish: manager.surfaceFinish,
                     save: { choice in
@@ -173,7 +225,7 @@ public struct DKThemeGallery<Sample: View, Unlock: View, Controls: View>: View {
     private func tile(_ item: DKThemeChoice) -> some View {
         let theme = item.resolve(appearance, manager.surfaceFinish)
         let shape = RoundedRectangle(cornerRadius: host.radii.card)
-        return Button { detail = item } label: {
+        return Button { present(item) } label: {
             VStack(spacing: s.s) {
                 ThemeMiniature(theme: theme)
                     .frame(height: 99)

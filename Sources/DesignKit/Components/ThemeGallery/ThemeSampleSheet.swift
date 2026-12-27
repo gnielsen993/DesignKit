@@ -11,13 +11,14 @@ struct ThemeSampleSheet<Sample: View, Unlock: View>: View {
     let unlocked: Bool
     let canCustomize: Bool
     let unlock: (String) -> Unlock
+    let attached: Bool
+    let close: () -> Void
     @State private var selection: ColorScheme?
     @State private var editing = false
     let apply: (DKThemeChoice, ColorScheme) -> Void
     @ViewBuilder let preview: (Theme) -> Sample
     @Environment(\.dynamicTypeSize) private var size
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    @Environment(\.dismiss) private var dismiss
 
     private var mode: ColorScheme { selection ?? initial }
     private var unchanged: Bool { saved.id == item.id && mode == initial }
@@ -32,6 +33,18 @@ struct ThemeSampleSheet<Sample: View, Unlock: View>: View {
     private var s: SpacingTokens { theme.spacing }
 
     var body: some View {
+        if attached {
+            AttachedThemePreview(theme: theme, colors: c, close: close) {
+                panel
+            }
+        } else {
+            panel
+                .presentationBackground { ThemePreviewGround(theme: theme, colors: c) }
+                .presentationDetents([size.isAccessibilitySize ? .large : .fraction(0.69)])
+        }
+    }
+
+    private var panel: some View {
         VStack(spacing: s.l) {
             VStack(spacing: s.xs) {
                 Text(item.displayName)
@@ -44,13 +57,14 @@ struct ThemeSampleSheet<Sample: View, Unlock: View>: View {
                 .padding(.horizontal, s.xxl)
                 .frame(maxWidth: .infinity, minHeight: 44)
                 .overlay(alignment: .leading) {
-                    Button { dismiss() } label: {
+                    Button { close() } label: {
                         Image(systemName: "xmark").font(.subheadline.bold())
                             .frame(width: 44, height: 44)
                     }.accessibilityLabel("Close preview")
                 }
             AppearanceComparison(item: item, finish: finish,
                                  mode: Binding(get: { mode }, set: { selection = $0 }), preview: preview)
+                .frame(minHeight: attached ? 180 : nil)
             ViewThatFits(in: .horizontal) {
                 HStack(spacing: s.m) {
                     customizeButton.fixedSize(horizontal: true, vertical: false)
@@ -74,13 +88,6 @@ struct ThemeSampleSheet<Sample: View, Unlock: View>: View {
         .foregroundStyle(c.textPrimary)
         .tint(c.textPrimary)
         .animation(reduceMotion ? nil : .easeInOut(duration: theme.motion.slow), value: mode)
-        .presentationBackground {
-            LinearGradient(colors: [c.accentPrimary.opacity(0.24), c.accentPrimary.opacity(0.06)],
-                           startPoint: .top, endPoint: .bottom)
-                .background(c.background)
-                .animation(reduceMotion ? nil : .easeInOut(duration: theme.motion.slow), value: mode)
-        }
-        .presentationDetents([size.isAccessibilitySize ? .large : .fraction(0.69)])
     }
 
     @ViewBuilder private var customizeButton: some View {
@@ -107,7 +114,7 @@ struct ThemeSampleSheet<Sample: View, Unlock: View>: View {
 
     private var commitButton: some View {
         Button {
-            if unchanged { dismiss() } else { apply(item, mode) }
+            if unchanged { close() } else { apply(item, mode) }
         } label: {
             Text(unchanged ? "Done" : "Apply theme")
                 .font(.headline)
