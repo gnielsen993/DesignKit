@@ -18,7 +18,7 @@ extension LabChoice {
         ]
     }
 
-    private static func bright(_ preset: ThemePreset) -> LabChoice {
+    static func bright(_ preset: ThemePreset) -> LabChoice {
         let day = PresetCatalog.theme(for: preset).light
         let secondary = blend(day.textPrimary, day.background, 0.14)
         return LabChoice(base: preset, light: ThemeColorOverrides(textSecondary: secondary))
@@ -167,7 +167,7 @@ extension LabChoice {
         Collection(title: "Winter", choices: [
             fern,
             tonal("Ice Lantern", .nord, .poolside, .navy, strength: 0.21),
-            tonal("Alpenglow", .roseDawn, .barbie, .maroon, strength: 0.20)
+            alpenglow
         ]),
         Collection(title: "Holiday", choices: [
             pine,
@@ -189,6 +189,7 @@ extension LabChoice {
 
     private static let orchidSmoke = tonal("Orchid Smoke", .vaporwave, .barbie, .ghostOrchid, strength: 0.20)
 
+    static let alpenglow = tonal("Alpenglow", .roseDawn, .barbie, .maroon, strength: 0.20)
     private static let fern = tonal("Frost Fern", .frostlime, .mintChip, .forest, strength: 0.14)
     private static let marsh = tonal("Salt Marsh", .arctic, .mintChip, .forest, strength: 0.42)
     private static let pine = tonal("Pine Flannel", .forestNight, .mintChip, .mintChip, strength: 0.32)

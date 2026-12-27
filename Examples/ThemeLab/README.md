@@ -16,6 +16,15 @@ Customize sits beside Apply when space permits. Use Color intensity below the th
 
 The slider scales each anchor's distance from gray in linear RGB while keeping its luminance. Each color stops when a channel reaches the edge of the available range. The editor saves the resulting colors as the new copy’s starting point. The opposite appearance stays intact. Copies are in memory only. See Tests/IntensityChecks.swift for checks on a simulator build with the lab sources, excluding ThemeLab.swift and Tests/main.swift.
 
+## Blush review
+
+Choose Blush review in the ellipsis or launch with `blush` to start with Rose Gold in light mode. [Six candidates](Blush.png) sit above [two alternatives](BlushAlternatives.png) and the [original palettes](BlushPairs.png). Names identify the studies. The shipping catalog stays intact.
+
+- Rose Gold keeps its exact colors. Sakura Mist takes a cooler pink and a plum night background. The gap from Rose Gold rises from 3.6 to 5.8 by day and from 2.6 to 7.3 at night.
+- Coral Reef separates the red accent from Rose Gold and raises light chart contrast from 2.51:1 to 3.34:1. Apricot Silk keeps Apricot Haze’s peach background and moves its night accents from Barbie pink to apricot.
+- Barbie, Alpine Rose (Alpenglow) and Rose Dawn Ink keep their main colors with stronger light secondary text. Compare Alpine Rose with Rose Dawn Ink for the muted pink choice. Bubblegum has a pale ground with a bright pink accent that sits between Sakura Mist and Barbie in character.
+- All six and both alternatives cleared 3:1 for the chart and check and 4.5:1 for primary and secondary text on the sample ground and card in both appearances. None of the 15 pairs among the six triggered the spectrum review thresholds. These are lab comparisons outside the baseline snapshot.
+
 ## Gold and violet
 
 Open Gold and violet from the ellipsis or launch with `gold dark` to start on Voltage. [Six candidates](GoldViolet.png) include the holiday choice Gilt Ribbon. The earlier treatments remain available below the proposed group. These names identify comparisons only.
@@ -46,7 +55,7 @@ Open Green review from the ellipsis or launch with `greens` to start on Matcha i
 
 ## Spectrum study
 
-[Compare nine families in both appearances](Spectrum.pdf). The PDF shows the original study. The live Spectrum gallery now includes 34 Stack presets and 24 studies with [Dune in Clay and wine](ClayAndWine.png) and the revised dark Honeycomb. The order is hand arranged by color and purpose. Use Categories to jump between families and Display to change appearance without reordering. The ellipsis switches between Gold and violet, Quiet review, Green review, Spectrum, Full catalog (earlier grouping) and Shortlist. The lab defaults to Spectrum. Launch with `all` or `shortlist` for the earlier comparisons.
+[Compare nine families in both appearances](Spectrum.pdf). The PDF shows the original study. The live Spectrum gallery now includes 34 Stack presets and 24 studies with [Dune in Clay and wine](ClayAndWine.png) and the revised dark Honeycomb. The order is hand arranged by color and purpose. Use Categories to jump between families and Display to change appearance without reordering. The ellipsis switches between Blush review, Gold and violet, Quiet review, Green review, Spectrum, Full catalog (earlier grouping) and Shortlist. The lab defaults to Spectrum. Launch with `all` or `shortlist` for the earlier comparisons.
 
 Gabe found the shortlist too narrow. Preserve quiet, vivid and distinctive choices within a family. Keep existing favorites reachable. Review the candidates in context before deciding which to combine.
 
