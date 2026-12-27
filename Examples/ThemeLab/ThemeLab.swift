@@ -10,6 +10,7 @@ import DesignKit
 struct Lab: View {
     static let args = ProcessInfo.processInfo.arguments
     enum Gallery: String, CaseIterable {
+        case blues = "Blues review"
         case orchids = "Orchids review"
         case blush = "Blush review"
         case gold = "Gold and violet"
@@ -21,6 +22,7 @@ struct Lab: View {
     }
 
     private static var initialGallery: Gallery {
+        if args.contains("blues") { return .blues }
         if args.contains("orchids") { return .orchids }
         if args.contains("blush") { return .blush }
         if args.contains("gold") { return .gold }
@@ -32,6 +34,7 @@ struct Lab: View {
 
     private static var initialPreset: ThemePreset {
         switch initialGallery {
+        case .blues: .arctic
         case .orchids: .ghostOrchid
         case .blush: .roseGold
         case .gold: .voltage
@@ -48,10 +51,11 @@ struct Lab: View {
     @State private var stackCustom: [LabChoice] = []
     @State private var gameCustom: [LabChoice] = []
     @State private var palette = args.contains("palette")
-    @State private var stackMode: ColorScheme? = args.contains("dark") ? .dark : ([.greens, .quiet, .blush, .orchids].contains(initialGallery) ? .light : nil)
+    @State private var stackMode: ColorScheme? = args.contains("dark") ? .dark : ([.greens, .quiet, .blush, .orchids, .blues].contains(initialGallery) ? .light : nil)
     @State private var gameMode: ColorScheme? = args.contains("dark") ? .dark : nil
 
     private var sections: [LabChoice.Collection] {
+        if gallery == .blues { return LabChoice.blueReview }
         if gallery == .orchids { return LabChoice.orchidReview }
         if gallery == .blush { return LabChoice.blushReview }
         if gallery == .gold { return LabChoice.goldReview }

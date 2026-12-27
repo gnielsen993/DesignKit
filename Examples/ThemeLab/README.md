@@ -16,6 +16,15 @@ Customize sits beside Apply when space permits. Use Color intensity below the th
 
 The slider scales each anchor's distance from gray in linear RGB while keeping its luminance. Each color stops when a channel reaches the edge of the available range. The editor saves the resulting colors as the new copy’s starting point. The opposite appearance stays intact. Copies are in memory only. See Tests/IntensityChecks.swift for checks on a simulator build with the lab sources, excluding ThemeLab.swift and Tests/main.swift.
 
+## Blues review
+
+Choose Blues review in the ellipsis or launch with `blues` to start on Arctic in light mode. [Compare the six candidates, three neighbors and two alternatives](Blues.png).
+
+- Arctic starts nearly white. Snowmelt carries the blue into the background. Steel Harbor keeps Harbor Rain’s stormy day color, strengthens the secondary text and pairs steel blue with silver at night. The original Harbor Rain and Snowmelt share a cyan accent and score only 1.4 apart in dark mode.
+- Midnight keeps a near-black ground at night. Iris Hour carries violet marks on blue in both appearances. Star Orchard uses teal and gold at night. Dracula pairs a gray ground with violet.
+- Nord Ink comes from Quiet. Its distance from Snowmelt is 8.7 light and 9.5 dark. Ice Lantern keeps its original color with stronger secondary text for comparison. The original Harbor Rain remains visible as a reference and its light secondary text only reaches 3.72:1.
+- All six candidates, the three neighbors and revised Ice Lantern cleared 3:1 for the chart and check and 4.5:1 for both text levels on the sample ground and card in both modes. Steel Harbor raises the night distance from Snowmelt to 9.0. Among the six, only Arctic and Snowmelt flag when lightness is excluded. Their light distance is 10.3 and dark distance is 3.4.
+
 ## Orchids review
 
 Choose Orchids review in the ellipsis or launch with `orchids` to start on Ghost Orchid in light mode. [Compare both appearances](Orchids.png). This is a proposal for the lab.
@@ -64,7 +73,7 @@ Open Green review from the ellipsis or launch with `greens` to start on Matcha i
 
 ## Spectrum study
 
-[Compare nine families in both appearances](Spectrum.pdf). The PDF shows the original study. The live Spectrum gallery now includes 34 Stack presets and 24 studies with [Dune in Clay and wine](ClayAndWine.png) and the revised dark Honeycomb. The order is hand arranged by color and purpose. Use Categories to jump between families and Display to change appearance without reordering. The ellipsis switches between Orchids review, Blush review, Gold and violet, Quiet review, Green review, Spectrum, Full catalog (earlier grouping) and Shortlist. The lab defaults to Spectrum. Launch with `all` or `shortlist` for the earlier comparisons.
+[Compare nine families in both appearances](Spectrum.pdf). The PDF shows the original study. The live Spectrum gallery now includes 34 Stack presets and 24 studies with [Dune in Clay and wine](ClayAndWine.png) and the revised dark Honeycomb. The order is hand arranged by color and purpose. Use Categories to jump between families and Display to change appearance without reordering. The ellipsis switches between Blues review, Orchids review, Blush review, Gold and violet, Quiet review, Green review, Spectrum, Full catalog (earlier grouping) and Shortlist. The lab defaults to Spectrum. Launch with `all` or `shortlist` for the earlier comparisons.
 
 Gabe found the shortlist too narrow. Preserve quiet, vivid and distinctive choices within a family. Keep existing favorites reachable. Review the candidates in context before deciding which to combine.
 

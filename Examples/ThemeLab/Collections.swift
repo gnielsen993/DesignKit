@@ -80,11 +80,8 @@ extension LabChoice {
         ), dark: ThemeColorOverrides(
             textSecondary: blend(serika.dark.textPrimary, serika.dark.background, 0.22)
         ))
-        let slate = LabChoice(base: .nord, name: "Nord Ink", light: ThemeColorOverrides(
-            textSecondary: blend(nord.light.textPrimary, nord.light.background, 0.23)
-        ))
         return [
-            Collection(title: "Quiet", choices: [LabChoice(base: .paper), graphite, slate,
+            Collection(title: "Quiet", choices: [LabChoice(base: .paper), graphite, nordInk,
                                                  LabChoice(base: .cream), gold]),
             Collection(title: "Originals", choices: [.charcoal, .nord, .serika, .sand].map { LabChoice(base: $0) })
         ]
@@ -166,7 +163,7 @@ extension LabChoice {
         ]),
         Collection(title: "Winter", choices: [
             fern,
-            tonal("Ice Lantern", .nord, .poolside, .navy, strength: 0.21),
+            iceLantern,
             alpenglow
         ]),
         Collection(title: "Holiday", choices: [
@@ -179,7 +176,7 @@ extension LabChoice {
             damson,
             bellflower,
             tonal("Canyon Clay", .sand, .coral, .walnut, strength: 0.34),
-            tonal("Harbor Rain", .midnight, .poolside, .poolside, strength: 0.40),
+            harborRain,
             orchidSmoke
         ]),
         Collection(title: "First collection", choices: studies)
@@ -187,6 +184,8 @@ extension LabChoice {
 
     private static let giltRibbon = tonal("Gilt Ribbon", .cream, .lemonade, .walnut, strength: 0.18)
 
+    private static let iceLantern = tonal("Ice Lantern", .nord, .poolside, .navy, strength: 0.21)
+    private static let harborRain = tonal("Harbor Rain", .midnight, .poolside, .poolside, strength: 0.40)
     private static let damson = tonal("Damson Ink", .ghostOrchid, .barbie, .barbie, strength: 0.44)
     private static let bellflower = tonal("Bellflower", .lavender, .vaporwave, .lavender, strength: 0.34)
     private static let orchidSmoke = tonal("Orchid Smoke", .vaporwave, .barbie, .ghostOrchid, strength: 0.20)
@@ -292,6 +291,42 @@ extension LabChoice {
             Collection(title: "Orchids", choices: [LabChoice(base: .ghostOrchid), orchidSmoke, wine, neon]),
             Collection(title: "Already in Gold and violet", choices: [lilacRain]),
             Collection(title: "Alternatives", choices: [bell, pearl, LabChoice(base: .vaporwave)])
+        ]
+    }()
+}
+
+extension LabChoice {
+    private static var nordInk: LabChoice {
+        let nord = PresetCatalog.theme(for: .nord)
+        return LabChoice(base: .nord, name: "Nord Ink", light: ThemeColorOverrides(
+            textSecondary: blend(nord.light.textPrimary, nord.light.background, 0.23)
+        ))
+    }
+
+    static let blueReview: [Collection] = {
+        let nord = PresetCatalog.theme(for: .nord)
+        let midnight = PresetCatalog.theme(for: .midnight)
+        let pool = PresetCatalog.theme(for: .poolside)
+        // Preserve the stormy day blue and separate the night marks from Snowmelt’s cyan.
+        var harbor = harborRain
+        harbor.name = "Steel Harbor"
+        harbor.light.textSecondary = blend(midnight.light.textPrimary, pool.dark.background, 0.60)
+        harbor.dark = ThemeColorOverrides(
+            background: blend(midnight.dark.background, nord.light.accent, 0.32),
+            surface: blend(midnight.dark.surface, nord.light.accent, 0.43),
+            textSecondary: blend(midnight.dark.textPrimary, nord.dark.accent, 0.27),
+            accentPrimary: blend(nord.dark.textPrimary, pool.dark.accent, 0.20)
+        )
+        var ice = iceLantern
+        ice.light.textSecondary = blend(nord.light.textPrimary, nord.light.background, 0.12)
+        ice.dark.textSecondary = blend(nord.dark.textPrimary, nord.dark.background, 0.12)
+        return [
+            Collection(title: "Blues", choices: [
+                LabChoice(base: .arctic), snowmelt, harbor,
+                LabChoice(base: .midnight), irisHour, LabChoice(base: .dracula)
+            ]),
+            Collection(title: "Neighbors", choices: [nordInk, lilacRain, starOrchard]),
+            Collection(title: "Alternatives", choices: [ice, harborRain])
         ]
     }()
 }
