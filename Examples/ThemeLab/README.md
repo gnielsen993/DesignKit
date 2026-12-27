@@ -18,12 +18,12 @@ The slider scales each anchor's distance from gray in linear RGB while keeping i
 
 ## Quiet review
 
-Open Quiet review in the ellipsis or launch with `quiet` to start with Paper in light mode. [Six candidates](Quiet.png) sit above the four original palettes being reconsidered. [Compare treatments](QuietComparisons.png) against the same Progress scene. Names distinguish the studies in the lab.
+Open Quiet review in the ellipsis or launch with `quiet` to start with Paper in light mode. [Five Quiet choices](Quiet.png) sit above the four original palettes being reconsidered. [Compare treatments](QuietComparisons.png) against the same Progress scene. Names distinguish the studies in the lab.
 
 - Paper and Cream stay intact. Graphite gives Charcoal a softer gray ground. Its dark distance from Paper rises from 2.9 to 17.0. Both still flag when lightness is excluded. Here brightness is the reason to choose one over the other.
 - Serika Gold keeps the yellow night accent. Darker gold raises the light chart from 1.46:1 to 3.42:1. Adjusted secondary ink covers both modes. Nord Ink changes only the light secondary label, improving its card contrast from 4.08:1 to 5.26:1.
-- Dune tests a clay accent and a warmer ground for Sand. The distances from Cream rise from 3.8 and 3.0 to 6.7 and 7.3. Compare Dune with Canyon Clay in the warm family before accepting both.
-- Checked 12 ruled sample appearances for the six candidates. The chart on the ground and check on the card cleared 3:1. Primary and secondary text on each surface cleared 4.5:1. The earlier audit still describes the originals.
+- Dune tests a clay accent and a warmer ground for Sand. The distances from Cream rise from 3.8 and 3.0 to 6.7 and 7.3. Gabe likes its distinct edge. It now sits beside Canyon Clay in [Clay and wine](ClayAndWine.png) for comparison.
+- Checked 12 ruled sample appearances for the five choices and Dune. The chart on the ground and check on the card cleared 3:1. Primary and secondary text on each surface cleared 4.5:1. The earlier audit still describes the originals.
 
 ## Green review
 
@@ -37,17 +37,17 @@ Open Green review from the ellipsis or launch with `greens` to start on Matcha i
 
 ## Spectrum study
 
-[Compare nine families in both appearances](Spectrum.pdf). This is a review gallery of 34 Stack presets and 23 studies, including Evergreen and the alternate Lemonade. The order is hand arranged by color and purpose. Use Categories to jump between families and Display to change appearance without reordering. The ellipsis switches between Quiet review, Green review, Spectrum, Full catalog (earlier grouping) and Shortlist. The lab defaults to Spectrum. Launch with `all` or `shortlist` for the earlier comparisons.
+[Compare nine families in both appearances](Spectrum.pdf). The PDF shows the original study. The live Spectrum gallery now includes 34 Stack presets and 24 studies with [Dune in Clay and wine](ClayAndWine.png). The order is hand arranged by color and purpose. Use Categories to jump between families and Display to change appearance without reordering. The ellipsis switches between Quiet review, Green review, Spectrum, Full catalog (earlier grouping) and Shortlist. The lab defaults to Spectrum. Launch with `all` or `shortlist` for the earlier comparisons.
 
 Gabe found the shortlist too narrow. Preserve quiet, vivid and distinctive choices within a family. Keep existing favorites reachable. Review the candidates in context before deciding which to combine.
 
 ### Review thresholds
 
-[All 1,596 pairs](SpectrumPairs.csv) use the [resolved Stack color snapshot](SpectrumColors.csv). Run `python3 Tests/spectrum.py` here to recalculate from that snapshot. Refresh the snapshot from the ruled Progress sample after any palette change. Scores are 100 times OKLab distance, weighted 40% background, 20% card, 30% accent and 10% primary text. Lower scores mean more similar colors.
+[All 1,653 pairs](SpectrumPairs.csv) use the [resolved Stack color snapshot](SpectrumColors.csv). Run `python3 Tests/spectrum.py` here to recalculate from that snapshot. Refresh the snapshot from the ruled Progress sample after any palette change. Scores are 100 times OKLab distance, weighted 40% background, 20% card, 30% accent and 10% primary text. Lower scores mean more similar colors.
 
 These are working thresholds for this catalog. They flag 30 pairs for visual review. No theme is removed by the score.
 
-- Both appearances at or below 5 flags 18 pairs. A cutoff of 4 flags only six and misses Pine Flannel versus Salt Marsh. At 6 it flags 29, including distinct roles like Meadow Light and Mint Chip.
+- Both appearances at or below 5 flags 18 pairs. A cutoff of 4 flags only six and misses Pine Flannel versus Salt Marsh. At 6 it flags 30, including distinct roles like Meadow Light and Mint Chip.
 - One appearance at or below 3 adds six pairs. Inspect that mode. Voltage resembles Lavender by day but has its own electric yellow at night.
 - Both appearances at or below 2 after excluding OKLab lightness adds another six pairs. This tests whether brightness accounts for most of the separation. It also flags intentional neutrals, so check the reason for choosing each one.
 

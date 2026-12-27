@@ -4,7 +4,7 @@ extension LabChoice {
     // Compare neighbors without deciding which existing choices to retire.
     // Order by color role within each family, keeping both appearances in the same order.
     static func spectrum(includeClassic: Bool) -> [Collection] {
-        let trials = collections.flatMap(\.choices) + [evergreen]
+        let trials = collections.flatMap(\.choices) + [evergreen, dune]
         let studies = Dictionary(uniqueKeysWithValues: trials.map { ($0.id, $0) })
         let classics: [ThemePreset] = (includeClassic ? [.classicMuted] : []) + [.forest, .navy, .maroon, .walnut, .stone]
         let groups: [(String, [String])] = [
@@ -19,7 +19,7 @@ extension LabChoice {
                          "Damson Ink", "vaporwave", "Pearl Veil"]),
             ("Blues", ["arctic", "Snowmelt", "Ice Lantern", "Harbor Rain", "midnight", "Iris Hour", "dracula"]),
             ("Water", ["Glacial Run", "poolside", "Star Orchard"]),
-            ("Clay and wine", ["ember", "Canyon Clay", "Holly Stitch", "oxblood"]),
+            ("Clay and wine", ["ember", "Dune", "Canyon Clay", "Holly Stitch", "oxblood"]),
             ("Classic", classics.map(\.id))
         ]
         let allIDs = groups.flatMap(\.1)

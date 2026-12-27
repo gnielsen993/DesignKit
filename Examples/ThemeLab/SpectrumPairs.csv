@@ -47,6 +47,7 @@ Meadow Light,Glacial Run,10.344,7.127,10.020,6.997,-
 Meadow Light,Poolside,12.735,9.237,12.482,9.166,-
 Meadow Light,Star Orchard,13.280,10.962,12.922,10.629,-
 Meadow Light,Ember,17.110,18.710,13.790,11.171,-
+Meadow Light,Dune,13.707,13.142,12.844,11.488,-
 Meadow Light,Canyon Clay,13.192,12.595,12.380,11.582,-
 Meadow Light,Holly Stitch,17.948,18.202,16.454,15.273,-
 Meadow Light,Oxblood,14.717,22.626,13.361,12.892,-
@@ -102,6 +103,7 @@ Matcha,Glacial Run,15.799,14.591,10.242,7.988,-
 Matcha,Poolside,15.928,14.363,10.912,9.186,-
 Matcha,Star Orchard,10.783,13.002,6.994,6.101,-
 Matcha,Ember,7.450,7.512,7.022,6.382,-
+Matcha,Dune,11.083,12.852,7.178,7.594,-
 Matcha,Canyon Clay,13.497,13.250,6.904,7.000,-
 Matcha,Holly Stitch,18.852,12.681,10.427,11.258,-
 Matcha,Oxblood,10.572,11.958,6.802,8.531,-
@@ -156,6 +158,7 @@ Frostlime,Glacial Run,14.978,13.273,8.947,5.446,-
 Frostlime,Poolside,15.301,13.077,9.729,6.787,-
 Frostlime,Star Orchard,12.046,14.423,8.813,7.316,-
 Frostlime,Ember,10.732,10.580,10.437,9.573,-
+Frostlime,Dune,14.334,17.148,10.484,10.796,-
 Frostlime,Canyon Clay,15.922,17.587,10.210,10.461,-
 Frostlime,Holly Stitch,21.052,16.448,13.222,14.023,-
 Frostlime,Oxblood,12.512,14.796,9.500,11.123,-
@@ -209,6 +212,7 @@ Sage,Glacial Run,11.222,13.623,8.650,6.275,-
 Sage,Poolside,11.296,13.149,9.012,6.933,-
 Sage,Star Orchard,7.337,14.466,6.682,7.021,-
 Sage,Ember,9.380,9.031,7.491,6.868,-
+Sage,Dune,9.463,10.870,7.375,7.769,-
 Sage,Canyon Clay,10.172,12.882,7.215,7.926,-
 Sage,Holly Stitch,15.106,11.058,10.071,10.743,-
 Sage,Oxblood,7.914,10.891,6.400,7.839,-
@@ -261,6 +265,7 @@ Forest Night,Glacial Run,10.303,14.552,8.750,5.903,-
 Forest Night,Poolside,10.547,14.132,9.314,6.842,-
 Forest Night,Star Orchard,7.591,15.532,7.330,6.970,-
 Forest Night,Ember,10.806,9.854,8.316,8.307,-
+Forest Night,Dune,11.091,12.923,8.235,9.443,-
 Forest Night,Canyon Clay,10.866,14.628,8.027,9.197,-
 Forest Night,Holly Stitch,15.629,13.124,11.132,12.611,-
 Forest Night,Oxblood,7.947,11.611,7.463,9.715,-
@@ -312,6 +317,7 @@ Frost Fern,Glacial Run,7.846,11.375,6.954,3.606,-
 Frost Fern,Poolside,8.135,11.174,7.304,5.170,-
 Frost Fern,Star Orchard,7.534,14.668,7.366,8.339,-
 Frost Fern,Ember,13.291,12.818,9.957,10.819,-
+Frost Fern,Dune,11.130,14.039,9.651,11.543,-
 Frost Fern,Canyon Clay,10.933,15.668,9.613,11.766,-
 Frost Fern,Holly Stitch,14.925,15.081,12.273,14.610,-
 Frost Fern,Oxblood,9.779,14.791,8.605,11.738,-
@@ -362,6 +368,7 @@ Pine Flannel,Glacial Run,8.425,7.448,6.568,4.333,-
 Pine Flannel,Poolside,9.808,7.706,7.607,6.124,-
 Pine Flannel,Star Orchard,12.997,10.056,7.348,7.592,-
 Pine Flannel,Ember,20.107,15.064,10.155,10.564,-
+Pine Flannel,Dune,13.929,13.048,9.789,11.472,-
 Pine Flannel,Canyon Clay,11.249,13.515,9.798,11.419,-
 Pine Flannel,Holly Stitch,13.123,15.903,12.789,14.714,-
 Pine Flannel,Oxblood,15.414,18.671,9.078,11.840,-
@@ -411,6 +418,7 @@ Salt Marsh,Glacial Run,8.933,8.815,5.894,3.274,-
 Salt Marsh,Poolside,9.403,8.388,5.591,4.361,-
 Salt Marsh,Star Orchard,13.333,11.656,6.808,7.331,-
 Salt Marsh,Ember,20.488,15.393,11.111,11.337,-
+Salt Marsh,Dune,14.495,12.777,10.747,12.190,-
 Salt Marsh,Canyon Clay,12.156,13.939,10.741,12.328,-
 Salt Marsh,Holly Stitch,13.443,15.348,13.024,14.956,-
 Salt Marsh,Oxblood,16.656,17.193,9.445,12.064,-
@@ -459,6 +467,7 @@ Mint Chip,Glacial Run,4.985,4.251,4.731,4.054,Both
 Mint Chip,Poolside,8.399,7.058,8.001,6.710,-
 Mint Chip,Star Orchard,11.930,8.770,10.985,8.221,-
 Mint Chip,Ember,18.385,20.345,14.711,12.400,-
+Mint Chip,Dune,14.922,15.194,14.109,13.210,-
 Mint Chip,Canyon Clay,14.370,14.105,14.041,13.190,-
 Mint Chip,Holly Stitch,18.251,19.933,17.478,16.565,-
 Mint Chip,Oxblood,15.573,23.980,13.809,13.716,-
@@ -506,6 +515,7 @@ Evergreen,Glacial Run,15.589,15.847,12.249,10.583,-
 Evergreen,Poolside,16.620,16.105,12.508,12.375,-
 Evergreen,Star Orchard,13.282,15.368,7.397,9.720,-
 Evergreen,Ember,13.663,12.652,5.166,7.301,-
+Evergreen,Dune,8.526,7.481,5.160,6.188,-
 Evergreen,Canyon Clay,10.642,12.536,8.743,9.421,-
 Evergreen,Holly Stitch,9.797,8.753,7.316,6.473,-
 Evergreen,Oxblood,13.962,9.209,5.276,4.463,-
@@ -552,6 +562,7 @@ Paper,Glacial Run,16.581,22.538,8.696,7.183,-
 Paper,Poolside,16.318,21.693,8.577,7.326,-
 Paper,Star Orchard,13.980,22.168,6.012,8.381,-
 Paper,Ember,16.098,15.702,6.874,6.243,-
+Paper,Dune,19.098,24.251,6.621,6.562,-
 Paper,Canyon Clay,17.947,24.976,6.607,7.686,-
 Paper,Holly Stitch,19.274,21.050,8.402,8.748,-
 Paper,Oxblood,10.149,20.016,4.749,5.879,-
@@ -597,6 +608,7 @@ Charcoal,Glacial Run,11.134,20.936,8.487,7.192,-
 Charcoal,Poolside,10.785,20.054,8.247,7.254,-
 Charcoal,Star Orchard,8.211,21.494,6.136,8.449,-
 Charcoal,Ember,10.492,14.181,7.158,6.379,-
+Charcoal,Dune,13.053,22.201,6.852,6.661,-
 Charcoal,Canyon Clay,12.267,23.229,6.908,7.839,-
 Charcoal,Holly Stitch,14.687,19.124,8.402,8.751,-
 Charcoal,Oxblood,5.624,18.165,4.834,5.903,-
@@ -641,6 +653,7 @@ Serika,Glacial Run,21.079,11.690,13.312,10.564,-
 Serika,Poolside,20.423,11.772,13.052,10.608,-
 Serika,Star Orchard,14.617,7.434,6.330,3.896,-
 Serika,Ember,11.519,14.535,6.157,4.584,-
+Serika,Dune,12.751,9.320,7.273,7.206,-
 Serika,Canyon Clay,16.692,6.513,6.509,5.285,-
 Serika,Holly Stitch,21.196,14.443,9.566,10.136,-
 Serika,Oxblood,16.226,19.560,6.228,7.315,-
@@ -684,6 +697,7 @@ Cream,Glacial Run,14.261,14.319,11.762,9.938,-
 Cream,Poolside,14.764,14.077,12.549,10.651,-
 Cream,Star Orchard,7.315,12.583,5.225,7.266,-
 Cream,Ember,5.928,6.710,4.313,3.024,-
+Cream,Dune,6.747,7.338,3.631,4.089,-
 Cream,Canyon Clay,8.011,8.584,3.488,4.334,-
 Cream,Holly Stitch,13.472,7.945,7.600,7.707,-
 Cream,Oxblood,6.574,10.931,4.515,4.933,-
@@ -726,6 +740,7 @@ Sand,Glacial Run,15.412,16.629,12.689,11.527,-
 Sand,Poolside,15.811,16.345,13.291,12.128,-
 Sand,Star Orchard,8.987,14.963,6.326,8.707,-
 Sand,Ember,5.189,6.669,2.758,2.028,-
+Sand,Dune,3.834,5.013,1.838,2.190,-
 Sand,Canyon Clay,8.505,9.487,3.408,3.973,-
 Sand,Holly Stitch,12.991,6.067,5.866,5.837,-
 Sand,Oxblood,8.271,8.519,3.002,3.184,-
@@ -767,6 +782,7 @@ Nord,Glacial Run,14.116,7.030,6.829,5.437,-
 Nord,Poolside,13.109,6.267,6.213,4.480,-
 Nord,Star Orchard,10.998,10.128,7.750,8.861,-
 Nord,Ember,10.978,18.086,9.562,9.398,-
+Nord,Dune,11.917,11.157,9.138,9.807,-
 Nord,Canyon Clay,13.994,11.082,9.403,10.646,-
 Nord,Holly Stitch,17.513,14.711,10.129,11.270,-
 Nord,Oxblood,10.824,19.632,6.853,8.797,-
@@ -807,6 +823,7 @@ Lavender,Glacial Run,17.657,15.018,12.813,9.679,-
 Lavender,Poolside,16.444,13.562,11.877,8.292,-
 Lavender,Star Orchard,13.306,17.383,10.971,11.844,-
 Lavender,Ember,12.384,11.193,12.209,10.256,-
+Lavender,Dune,14.671,13.841,11.637,9.685,-
 Lavender,Canyon Clay,17.843,16.835,12.950,11.582,-
 Lavender,Holly Stitch,19.579,11.021,11.466,9.615,-
 Lavender,Oxblood,11.811,11.877,8.963,7.933,-
@@ -846,6 +863,7 @@ Voltage,Glacial Run,17.045,19.336,13.641,12.870,-
 Voltage,Poolside,16.043,17.769,12.676,11.052,-
 Voltage,Star Orchard,13.180,12.081,11.842,4.602,-
 Voltage,Ember,13.112,8.650,12.966,7.350,-
+Voltage,Dune,15.320,16.238,12.385,10.020,-
 Voltage,Canyon Clay,17.863,15.111,13.777,7.637,-
 Voltage,Holly Stitch,18.893,14.363,12.196,11.439,-
 Voltage,Oxblood,11.138,13.774,9.743,9.760,-
@@ -884,6 +902,7 @@ Lemonade trial,Glacial Run,17.192,18.011,16.083,17.648,-
 Lemonade trial,Poolside,19.201,16.074,18.286,15.843,-
 Lemonade trial,Star Orchard,19.443,9.923,19.218,9.751,-
 Lemonade trial,Ember,18.184,18.245,16.714,12.703,-
+Lemonade trial,Dune,15.209,17.857,14.682,15.005,-
 Lemonade trial,Canyon Clay,17.375,15.285,15.905,12.648,-
 Lemonade trial,Holly Stitch,19.376,18.627,16.676,15.824,-
 Lemonade trial,Oxblood,16.560,23.850,15.276,15.437,-
@@ -921,6 +940,7 @@ Lemonade,Glacial Run,17.192,13.352,16.083,13.227,-
 Lemonade,Poolside,19.201,15.049,18.286,14.927,-
 Lemonade,Star Orchard,19.443,7.371,19.218,7.360,-
 Lemonade,Ember,18.184,17.039,16.714,7.425,-
+Lemonade,Dune,15.209,11.878,14.682,8.272,-
 Lemonade,Canyon Clay,17.375,9.379,15.905,6.485,-
 Lemonade,Holly Stitch,19.376,16.858,16.676,12.157,-
 Lemonade,Oxblood,16.560,22.995,15.276,10.892,-
@@ -957,6 +977,7 @@ Honeycomb,Glacial Run,14.930,12.737,13.970,11.970,-
 Honeycomb,Poolside,16.614,13.521,15.703,13.131,-
 Honeycomb,Star Orchard,9.432,8.721,9.345,6.618,-
 Honeycomb,Ember,11.153,11.191,7.925,3.685,-
+Honeycomb,Dune,8.886,6.778,6.561,5.354,-
 Honeycomb,Canyon Clay,6.471,5.434,4.892,3.550,-
 Honeycomb,Holly Stitch,12.578,11.583,9.989,9.317,-
 Honeycomb,Oxblood,9.173,16.967,8.230,7.152,-
@@ -992,6 +1013,7 @@ Gilt Ribbon,Glacial Run,14.007,12.737,12.588,11.970,-
 Gilt Ribbon,Poolside,14.942,13.521,13.698,13.131,-
 Gilt Ribbon,Star Orchard,6.991,8.721,6.832,6.618,-
 Gilt Ribbon,Ember,8.370,11.191,5.170,3.685,-
+Gilt Ribbon,Dune,7.461,6.778,3.917,5.354,-
 Gilt Ribbon,Canyon Clay,5.784,5.434,2.909,3.550,-
 Gilt Ribbon,Holly Stitch,11.678,11.583,7.743,9.317,-
 Gilt Ribbon,Oxblood,6.307,16.967,5.479,7.152,-
@@ -1026,6 +1048,7 @@ Gruvbox,Glacial Run,19.183,14.971,14.506,12.637,-
 Gruvbox,Poolside,19.623,14.845,15.640,13.065,-
 Gruvbox,Star Orchard,13.273,11.741,8.925,8.151,-
 Gruvbox,Ember,5.704,9.334,3.770,2.142,-
+Gruvbox,Dune,8.577,5.016,3.875,4.705,-
 Gruvbox,Canyon Clay,12.286,6.534,5.020,4.625,-
 Gruvbox,Holly Stitch,17.237,8.856,7.883,7.529,-
 Gruvbox,Oxblood,12.364,13.421,6.139,4.752,-
@@ -1059,6 +1082,7 @@ Bubblegum,Glacial Run,21.060,20.359,15.682,14.027,-
 Bubblegum,Poolside,20.417,19.417,15.409,13.658,-
 Bubblegum,Star Orchard,13.663,20.029,9.831,13.403,-
 Bubblegum,Ember,6.887,8.010,6.234,7.143,-
+Bubblegum,Dune,11.172,10.764,6.207,5.770,-
 Bubblegum,Canyon Clay,16.388,15.710,9.114,8.646,-
 Bubblegum,Holly Stitch,18.310,6.142,6.338,4.453,-
 Bubblegum,Oxblood,10.621,6.535,4.231,3.384,-
@@ -1091,6 +1115,7 @@ Sakura,Glacial Run,19.679,16.638,14.144,11.754,-
 Sakura,Poolside,19.070,15.717,13.930,11.411,-
 Sakura,Star Orchard,12.069,15.685,7.834,10.678,-
 Sakura,Ember,5.227,7.083,4.520,5.137,-
+Sakura,Dune,9.739,10.141,4.342,4.156,-
 Sakura,Canyon Clay,14.975,12.861,7.281,6.649,-
 Sakura,Holly Stitch,17.505,7.061,4.713,4.728,-
 Sakura,Oxblood,9.633,9.561,2.123,2.765,-
@@ -1122,6 +1147,7 @@ Rose Gold,Glacial Run,17.306,16.168,11.890,10.627,-
 Rose Gold,Poolside,17.084,15.609,12.070,10.938,-
 Rose Gold,Star Orchard,10.778,15.362,6.519,9.655,-
 Rose Gold,Ember,4.412,5.743,3.702,3.441,-
+Rose Gold,Dune,8.157,9.350,3.455,3.144,-
 Rose Gold,Canyon Clay,12.806,11.995,5.144,5.172,-
 Rose Gold,Holly Stitch,16.436,7.428,5.287,5.572,-
 Rose Gold,Oxblood,8.397,8.725,1.636,2.913,-
@@ -1152,6 +1178,7 @@ Coral,Glacial Run,21.526,17.987,14.693,12.214,-
 Coral,Poolside,21.248,17.451,14.852,12.570,-
 Coral,Star Orchard,14.024,16.053,7.533,9.972,-
 Coral,Ember,4.919,4.456,1.700,2.629,Both
+Coral,Dune,10.865,8.848,2.404,1.675,-
 Coral,Canyon Clay,16.045,11.707,5.583,4.523,-
 Coral,Holly Stitch,19.556,6.737,4.952,4.604,-
 Coral,Oxblood,11.651,7.907,2.288,2.185,-
@@ -1181,6 +1208,7 @@ Apricot Haze,Glacial Run,18.290,15.358,17.769,14.837,-
 Apricot Haze,Poolside,18.663,15.140,17.874,14.786,-
 Apricot Haze,Star Orchard,14.246,15.714,11.892,14.989,-
 Apricot Haze,Ember,16.805,14.811,8.439,8.609,-
+Apricot Haze,Dune,10.553,7.654,6.541,6.033,-
 Apricot Haze,Canyon Clay,7.818,9.525,6.441,7.594,-
 Apricot Haze,Holly Stitch,4.474,8.577,4.081,4.286,-
 Apricot Haze,Oxblood,10.794,16.632,6.261,6.086,-
@@ -1209,6 +1237,7 @@ Barbie,Glacial Run,22.456,17.074,21.129,16.527,-
 Barbie,Poolside,21.955,16.191,20.199,15.792,-
 Barbie,Star Orchard,17.891,17.070,14.223,16.306,-
 Barbie,Ember,21.125,15.420,11.970,10.560,-
+Barbie,Dune,15.531,10.043,10.634,8.438,-
 Barbie,Canyon Clay,12.835,11.408,10.881,10.127,-
 Barbie,Holly Stitch,7.238,9.085,6.385,5.885,-
 Barbie,Oxblood,14.898,17.162,9.340,7.856,-
@@ -1236,6 +1265,7 @@ Rose Dawn,Glacial Run,18.166,18.308,11.939,12.672,-
 Rose Dawn,Poolside,17.377,17.012,11.597,11.559,-
 Rose Dawn,Star Orchard,11.638,17.142,6.260,10.572,-
 Rose Dawn,Ember,6.429,9.501,4.598,7.001,-
+Rose Dawn,Dune,9.906,8.309,4.075,5.993,-
 Rose Dawn,Canyon Clay,14.617,13.596,6.016,8.942,-
 Rose Dawn,Holly Stitch,17.994,5.544,5.499,4.948,-
 Rose Dawn,Oxblood,10.073,7.705,2.356,3.187,-
@@ -1262,6 +1292,7 @@ Alpenglow,Glacial Run,15.067,16.145,14.228,13.577,-
 Alpenglow,Poolside,14.469,14.785,13.656,12.522,-
 Alpenglow,Star Orchard,10.073,14.556,8.122,11.396,-
 Alpenglow,Ember,12.171,10.844,5.247,6.741,-
+Alpenglow,Dune,5.785,6.553,4.102,5.426,-
 Alpenglow,Canyon Clay,7.349,10.710,6.028,8.067,-
 Alpenglow,Holly Stitch,7.708,4.810,3.619,3.849,-
 Alpenglow,Oxblood,8.861,11.122,2.859,2.943,-
@@ -1287,6 +1318,7 @@ Lilac Rain,Glacial Run,14.226,12.440,13.104,10.840,-
 Lilac Rain,Poolside,12.563,10.409,11.456,8.968,-
 Lilac Rain,Star Orchard,11.551,14.541,10.660,12.853,-
 Lilac Rain,Ember,15.737,15.461,13.113,11.691,-
+Lilac Rain,Dune,12.600,12.151,12.376,11.033,-
 Lilac Rain,Canyon Clay,13.653,14.248,12.967,12.742,-
 Lilac Rain,Holly Stitch,13.473,11.501,10.563,10.386,-
 Lilac Rain,Oxblood,12.298,16.218,9.799,9.354,-
@@ -1311,6 +1343,7 @@ Bellflower,Glacial Run,16.636,14.949,15.572,13.616,-
 Bellflower,Poolside,15.032,13.148,13.856,11.960,-
 Bellflower,Star Orchard,14.503,16.230,13.130,14.755,-
 Bellflower,Ember,18.196,16.553,14.963,11.936,-
+Bellflower,Dune,14.185,11.554,13.924,10.759,-
 Bellflower,Canyon Clay,14.034,12.930,13.792,12.465,-
 Bellflower,Holly Stitch,12.317,10.635,10.592,9.000,-
 Bellflower,Oxblood,14.790,16.677,11.694,9.199,-
@@ -1334,6 +1367,7 @@ Ghost Orchid,Glacial Run,19.237,20.631,15.431,13.904,-
 Ghost Orchid,Poolside,18.417,19.244,14.761,12.643,-
 Ghost Orchid,Star Orchard,13.276,21.753,11.543,14.755,-
 Ghost Orchid,Ember,10.431,11.458,10.374,11.301,-
+Ghost Orchid,Dune,13.067,14.851,10.007,10.169,-
 Ghost Orchid,Canyon Clay,16.920,19.353,12.214,12.867,-
 Ghost Orchid,Holly Stitch,17.635,10.542,9.684,8.830,-
 Ghost Orchid,Oxblood,10.110,9.627,7.523,7.656,-
@@ -1356,6 +1390,7 @@ Orchid Smoke,Glacial Run,15.709,18.476,15.149,15.198,-
 Orchid Smoke,Poolside,14.965,16.561,14.158,13.379,-
 Orchid Smoke,Star Orchard,12.341,18.961,10.881,15.436,-
 Orchid Smoke,Ember,15.583,14.034,10.702,12.572,-
+Orchid Smoke,Dune,10.464,13.122,9.850,11.195,-
 Orchid Smoke,Canyon Clay,11.224,16.917,11.070,13.559,-
 Orchid Smoke,Holly Stitch,9.820,9.713,8.028,9.085,-
 Orchid Smoke,Oxblood,11.881,13.037,7.676,9.024,-
@@ -1377,6 +1412,7 @@ Damson Ink,Glacial Run,18.150,15.838,15.473,13.901,-
 Damson Ink,Poolside,18.032,14.472,14.699,12.830,-
 Damson Ink,Star Orchard,16.319,15.475,9.176,13.406,-
 Damson Ink,Ember,21.921,12.167,7.915,8.844,-
+Damson Ink,Dune,15.510,9.785,6.663,7.284,-
 Damson Ink,Canyon Clay,11.991,12.157,6.954,9.112,-
 Damson Ink,Holly Stitch,6.907,6.900,3.170,5.244,-
 Damson Ink,Oxblood,14.375,13.775,4.878,5.878,-
@@ -1397,6 +1433,7 @@ Vaporwave,Glacial Run,20.929,21.071,15.652,14.938,-
 Vaporwave,Poolside,19.795,19.179,14.669,12.808,-
 Vaporwave,Star Orchard,14.023,20.120,11.062,13.276,-
 Vaporwave,Ember,11.535,11.334,11.210,11.120,-
+Vaporwave,Dune,14.367,13.283,10.792,9.904,-
 Vaporwave,Canyon Clay,18.574,17.834,12.892,12.618,-
 Vaporwave,Holly Stitch,19.677,9.045,10.208,7.993,-
 Vaporwave,Oxblood,12.539,9.815,8.351,7.356,-
@@ -1416,6 +1453,7 @@ Pearl Veil,Glacial Run,15.522,16.735,13.461,11.573,-
 Pearl Veil,Poolside,14.394,15.416,12.647,10.516,-
 Pearl Veil,Star Orchard,7.759,16.395,6.380,11.038,-
 Pearl Veil,Ember,8.941,8.832,5.519,7.542,-
+Pearl Veil,Dune,10.824,11.811,5.007,6.558,-
 Pearl Veil,Canyon Clay,11.865,14.809,7.408,9.054,-
 Pearl Veil,Holly Stitch,11.334,8.505,4.920,6.207,-
 Pearl Veil,Oxblood,3.423,10.401,2.612,4.554,-
@@ -1434,6 +1472,7 @@ Arctic,Glacial Run,15.015,9.463,7.006,2.708,-
 Arctic,Poolside,14.041,8.293,6.369,2.272,-
 Arctic,Star Orchard,12.293,15.827,8.831,9.254,-
 Arctic,Ember,11.490,12.251,11.120,11.001,-
+Arctic,Dune,14.580,16.802,10.792,11.538,-
 Arctic,Canyon Clay,16.699,18.283,10.841,12.241,-
 Arctic,Holly Stitch,20.781,15.536,12.312,13.637,-
 Arctic,Oxblood,12.371,14.878,8.841,10.853,-
@@ -1451,6 +1490,7 @@ Snowmelt,Glacial Run,10.250,6.253,6.132,2.433,-
 Snowmelt,Poolside,10.126,4.939,5.408,1.515,-
 Snowmelt,Star Orchard,11.326,12.538,7.692,8.751,-
 Snowmelt,Ember,16.060,15.280,11.442,11.753,-
+Snowmelt,Dune,11.931,14.911,11.075,12.298,-
 Snowmelt,Canyon Clay,12.182,16.175,11.191,12.978,-
 Snowmelt,Holly Stitch,14.013,15.686,12.372,14.296,-
 Snowmelt,Oxblood,14.232,17.928,9.066,11.587,-
@@ -1467,6 +1507,7 @@ Ice Lantern,Glacial Run,9.690,7.910,8.350,5.647,-
 Ice Lantern,Poolside,9.030,7.512,7.391,4.355,-
 Ice Lantern,Star Orchard,12.706,12.890,9.206,10.550,-
 Ice Lantern,Ember,18.253,21.692,12.176,12.046,-
+Ice Lantern,Dune,12.739,14.230,11.638,12.096,-
 Ice Lantern,Canyon Clay,12.529,14.772,12.307,13.432,-
 Ice Lantern,Holly Stitch,13.422,17.600,12.274,13.244,-
 Ice Lantern,Oxblood,14.441,22.052,9.288,10.795,-
@@ -1482,6 +1523,7 @@ Harbor Rain,Glacial Run,10.300,6.983,5.943,3.250,-
 Harbor Rain,Poolside,10.134,5.533,4.488,1.562,-
 Harbor Rain,Star Orchard,15.509,12.851,6.335,8.868,-
 Harbor Rain,Ember,23.349,15.007,11.258,11.990,-
+Harbor Rain,Dune,17.122,15.157,10.870,12.573,-
 Harbor Rain,Canyon Clay,14.091,16.357,11.056,13.153,-
 Harbor Rain,Holly Stitch,12.874,15.432,11.768,14.197,-
 Harbor Rain,Oxblood,17.120,17.528,8.697,11.703,-
@@ -1496,6 +1538,7 @@ Midnight,Glacial Run,10.219,15.449,8.321,5.646,-
 Midnight,Poolside,9.556,14.292,7.537,4.575,-
 Midnight,Star Orchard,10.159,20.191,9.227,11.105,-
 Midnight,Ember,13.391,11.989,11.099,11.924,-
+Midnight,Dune,14.609,17.498,10.573,12.124,-
 Midnight,Canyon Clay,14.844,20.330,11.252,13.204,-
 Midnight,Holly Stitch,16.412,15.458,11.380,13.289,-
 Midnight,Oxblood,8.240,12.230,8.218,10.882,-
@@ -1509,6 +1552,7 @@ Iris Hour,Glacial Run,14.371,11.664,12.711,10.845,-
 Iris Hour,Poolside,13.117,8.902,10.616,8.232,-
 Iris Hour,Star Orchard,14.854,13.819,11.579,12.900,-
 Iris Hour,Ember,19.013,18.042,14.770,13.970,-
+Iris Hour,Dune,15.412,14.326,14.137,13.394,-
 Iris Hour,Canyon Clay,16.761,16.031,15.792,15.302,-
 Iris Hour,Holly Stitch,14.903,14.728,13.676,13.317,-
 Iris Hour,Oxblood,15.913,18.945,11.823,11.815,-
@@ -1521,6 +1565,7 @@ Dracula,Glacial Run,13.449,11.541,10.513,9.849,-
 Dracula,Poolside,12.516,10.422,9.949,9.044,-
 Dracula,Star Orchard,10.861,14.087,9.406,12.410,-
 Dracula,Ember,10.833,17.056,9.401,10.257,-
+Dracula,Dune,12.621,10.051,8.729,9.508,-
 Dracula,Canyon Clay,14.693,12.933,10.071,11.934,-
 Dracula,Holly Stitch,16.290,11.571,9.159,9.732,-
 Dracula,Oxblood,7.961,16.223,6.337,7.577,-
@@ -1532,6 +1577,7 @@ Dracula,Stone,5.475,18.697,4.393,5.297,-
 Glacial Run,Poolside,3.418,2.811,3.270,2.657,Both
 Glacial Run,Star Orchard,11.939,9.000,10.712,8.792,-
 Glacial Run,Ember,18.994,20.664,14.773,12.849,-
+Glacial Run,Dune,15.330,15.182,13.934,13.178,-
 Glacial Run,Canyon Clay,15.313,15.081,14.699,14.067,-
 Glacial Run,Holly Stitch,17.468,19.219,16.586,15.851,-
 Glacial Run,Oxblood,14.534,23.484,12.943,12.978,-
@@ -1542,6 +1588,7 @@ Glacial Run,Walnut,17.834,25.913,13.198,11.556,-
 Glacial Run,Stone,11.595,23.022,7.823,6.615,-
 Poolside,Star Orchard,10.492,8.293,9.335,8.139,-
 Poolside,Ember,19.049,20.113,15.113,13.253,-
+Poolside,Dune,16.009,15.492,14.556,13.804,-
 Poolside,Canyon Clay,15.924,15.419,15.035,14.475,-
 Poolside,Holly Stitch,17.591,18.545,16.173,15.691,-
 Poolside,Oxblood,14.279,22.745,12.844,13.064,-
@@ -1551,6 +1598,7 @@ Poolside,Maroon,17.572,26.227,13.676,12.325,-
 Poolside,Walnut,17.249,25.044,12.585,11.688,-
 Poolside,Stone,11.010,22.153,7.211,6.746,-
 Star Orchard,Ember,10.779,17.181,7.693,8.378,-
+Star Orchard,Dune,10.058,14.034,8.087,10.887,-
 Star Orchard,Canyon Clay,8.940,11.577,7.471,9.069,-
 Star Orchard,Holly Stitch,12.843,17.702,9.787,13.739,-
 Star Orchard,Oxblood,7.351,22.568,6.440,10.946,-
@@ -1559,6 +1607,7 @@ Star Orchard,Navy,14.283,27.577,11.921,12.472,-
 Star Orchard,Maroon,9.792,25.602,7.469,10.156,-
 Star Orchard,Walnut,8.763,21.584,4.997,5.794,-
 Star Orchard,Stone,8.562,25.179,6.708,9.358,-
+Ember,Dune,7.624,11.042,2.742,3.317,-
 Ember,Canyon Clay,12.341,11.680,5.426,2.710,-
 Ember,Holly Stitch,15.728,9.473,6.007,6.476,-
 Ember,Oxblood,7.893,6.657,3.319,3.941,-
@@ -1567,6 +1616,14 @@ Ember,Navy,13.494,16.143,12.912,10.441,-
 Ember,Maroon,5.562,10.853,3.982,5.067,-
 Ember,Walnut,4.202,8.345,3.284,2.696,-
 Ember,Stone,10.156,13.031,8.254,7.256,-
+Dune,Canyon Clay,6.221,6.317,4.043,3.956,-
+Dune,Holly Stitch,9.793,6.376,4.446,4.243,-
+Dune,Oxblood,9.546,12.139,2.849,2.995,-
+Dune,Forest,14.082,22.600,9.617,10.036,-
+Dune,Navy,16.756,22.840,12.352,10.275,-
+Dune,Maroon,8.946,16.804,4.351,4.210,-
+Dune,Walnut,8.815,18.700,4.366,5.654,-
+Dune,Stone,13.068,19.934,7.924,7.370,-
 Canyon Clay,Holly Stitch,6.712,10.695,5.199,5.994,-
 Canyon Clay,Oxblood,9.602,17.360,5.238,6.082,-
 Canyon Clay,Forest,14.441,24.557,9.171,10.167,-
