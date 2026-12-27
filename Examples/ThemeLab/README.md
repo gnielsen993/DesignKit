@@ -16,6 +16,16 @@ Customize sits beside Apply when space permits. Use Color intensity below the th
 
 The slider scales each anchor's distance from gray in linear RGB while keeping its luminance. Each color stops when a channel reaches the edge of the available range. The editor saves the resulting colors as the new copy’s starting point. The opposite appearance stays intact. Copies are in memory only. See Tests/IntensityChecks.swift for checks on a simulator build with the lab sources, excluding ThemeLab.swift and Tests/main.swift.
 
+## All candidates
+
+Choose All candidates in the ellipsis or launch with `candidates`. [Compare the 48 Stack palettes and eight flagged pairs](Candidates.pdf). Classic opens on Forest. Categories jumps between nine families and Holiday. Gilt Ribbon and Evergreen appear once each, under Holiday. The individual reviews retain the alternatives, including Star Orchard in Water for the upcoming expressive round.
+
+All 96 Stack sample renders cleared 3:1 for chart and check and 4.5:1 for both text levels on the base ground and card. The spectrum thresholds flagged eight of 1,128 pairs. The last two pages show both modes for each pair. This review covers the ruled Progress sample only.
+
+- Classic retains all five original palettes. Forest and Stone share the same neutral surfaces, as do Maroon and Walnut. Their accent colors distinguish them.
+- Stone, Paper and Graphite flag in all three combinations when lightness is excluded. Lightness is a deliberate part of these neutral palettes.
+- Compare Matcha and Cool Sage in both modes, Honeycomb and Gilt Ribbon by day, and Arctic and Snowmelt at night. Keep both yellows for their different dark treatments.
+
 ## Clay and wine
 
 Choose Clay and wine in the ellipsis or launch with `clay` to start on Ember in light mode. [Compare five candidates with Rose Gold, two classics and two holiday palettes](ClayReview.png).
@@ -89,7 +99,7 @@ Open Green review from the ellipsis or launch with `greens` to start on Matcha i
 
 ## Spectrum study
 
-[Compare nine families in both appearances](Spectrum.pdf). The PDF shows the original study. The live Spectrum gallery now includes 34 Stack presets and 24 studies with [Dune in Clay and wine](ClayAndWine.png) and the revised dark Honeycomb. The order is hand arranged by color and purpose. Use Categories to jump between families and Display to change appearance without reordering. The ellipsis switches between Clay and wine, Water review, Blues review, Orchids review, Blush review, Gold and violet, Quiet review, Green review, Spectrum, Full catalog (earlier grouping) and Shortlist. The lab defaults to Spectrum. Launch with `all` or `shortlist` for the earlier comparisons.
+[Compare nine families in both appearances](Spectrum.pdf). The PDF shows the original study. The live Spectrum gallery now includes 34 Stack presets and 24 studies with [Dune in Clay and wine](ClayAndWine.png) and the revised dark Honeycomb. The order is hand arranged by color and purpose. Use Categories to jump between families and Display to change appearance without reordering. The ellipsis switches between All candidates, Clay and wine, Water review, Blues review, Orchids review, Blush review, Gold and violet, Quiet review, Green review, Spectrum, Full catalog (earlier grouping) and Shortlist. The lab defaults to Spectrum. Launch with `all` or `shortlist` for the earlier comparisons.
 
 Gabe found the shortlist too narrow. Preserve quiet, vivid and distinctive choices within a family. Keep existing favorites reachable. Review the candidates in context before deciding which to combine.
 

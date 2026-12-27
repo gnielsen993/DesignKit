@@ -174,7 +174,7 @@ extension LabChoice {
         Collection(title: "First collection", choices: studies)
     ]
 
-    private static let giltRibbon = tonal("Gilt Ribbon", .cream, .lemonade, .walnut, strength: 0.18)
+    static let giltRibbon = tonal("Gilt Ribbon", .cream, .lemonade, .walnut, strength: 0.18)
 
     private static let canyonClay = tonal("Canyon Clay", .sand, .coral, .walnut, strength: 0.34)
     private static let hollyStitch = tonal("Holly Stitch", .oxblood, .maroon, .maroon, strength: 0.32)
