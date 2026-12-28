@@ -26,9 +26,9 @@ struct ThemeSampleSheet<Sample: View, Unlock: View>: View {
         saved.id == item.id && (item.fixedScheme != nil || mode == initial)
     }
     private var caption: String {
-        if item.fixedScheme != nil { return "Fixed colors" }
-        let appearance = mode == .dark ? "Dark" : "Light"
-        return followsSystem && mode == initial ? appearance + " · Match System" : appearance
+        let status = unchanged ? "In use" : "Preview"
+        if item.fixedScheme != nil { return status + " · Fixed colors" }
+        return followsSystem && mode == initial ? status + " · Match System" : status
     }
     private var theme: Theme { item.resolve(mode, finish) }
     private var c: ThemeColors {
@@ -66,6 +66,15 @@ struct ThemeSampleSheet<Sample: View, Unlock: View>: View {
                             .frame(width: 44, height: 44)
                     }.accessibilityLabel("Close preview")
                 }
+            if item.fixedScheme == nil {
+                Picker("Preview appearance", selection: Binding(get: { mode }, set: { selection = $0 })) {
+                    Text("Light").tag(ColorScheme.light)
+                    Text("Dark").tag(ColorScheme.dark)
+                }
+                .pickerStyle(.segmented)
+                .frame(maxWidth: 280)
+                .environment(\.colorScheme, mode)
+            }
             AppearanceComparison(item: item, finish: finish,
                                  mode: Binding(get: { mode }, set: { selection = $0 }), preview: preview)
                 .frame(minHeight: attached ? 180 : nil)
