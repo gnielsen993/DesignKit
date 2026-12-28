@@ -125,6 +125,8 @@ public struct ChartOverrides {
 }
 
 public struct ThemeOverrides {
+    /// A single authored appearance. Nil keeps legacy system and paired colors.
+    public var fixedScheme: ColorScheme?
     public var colors: ThemeColorOverrides?
     /// When absent, the original colors apply to both appearances.
     public var darkColors: ThemeColorOverrides?
@@ -137,6 +139,7 @@ public struct ThemeOverrides {
     public init(
         colors: ThemeColorOverrides? = nil,
         darkColors: ThemeColorOverrides? = nil,
+        fixedScheme: ColorScheme? = nil,
         typography: TypographyTokens? = nil,
         spacing: SpacingTokens? = nil,
         radii: RadiusTokens? = nil,
@@ -145,6 +148,7 @@ public struct ThemeOverrides {
     ) {
         self.colors = colors
         self.darkColors = darkColors
+        self.fixedScheme = fixedScheme
         self.typography = typography
         self.spacing = spacing
         self.radii = radii

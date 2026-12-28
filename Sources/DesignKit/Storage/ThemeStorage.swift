@@ -7,6 +7,8 @@ public protocol ThemeStorage {
     func savePreset(_ preset: ThemePreset)
     func loadOverrides() -> ThemeOverrides?
     func saveOverrides(_ overrides: ThemeOverrides?)
+    func loadActiveCustomID() -> UUID?
+    func saveActiveCustomID(_ id: UUID?)
     func loadCustomThemes() -> [CustomTheme]
     func saveCustomThemes(_ customs: [CustomTheme])
     func loadSurfaceFinish() -> SurfaceFinish
@@ -14,6 +16,8 @@ public protocol ThemeStorage {
 }
 
 public extension ThemeStorage {
+    func loadActiveCustomID() -> UUID? { nil }
+    func saveActiveCustomID(_ id: UUID?) {}
     func loadOverrides() -> ThemeOverrides? { nil }
     func saveOverrides(_ overrides: ThemeOverrides?) {}
     func loadCustomThemes() -> [CustomTheme] { [] }
@@ -102,6 +106,14 @@ public final class UserDefaultsThemeStorage: ThemeStorage {
         } catch {
             defaults.removeObject(forKey: overridesKey)
         }
+    }
+
+    public func loadActiveCustomID() -> UUID? {
+        defaults.string(forKey: customsKey + ".selected").flatMap(UUID.init(uuidString:))
+    }
+
+    public func saveActiveCustomID(_ id: UUID?) {
+        defaults.set(id?.uuidString, forKey: customsKey + ".selected")
     }
 
     public func loadCustomThemes() -> [CustomTheme] {

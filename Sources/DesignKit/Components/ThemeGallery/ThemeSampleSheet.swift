@@ -20,9 +20,13 @@ struct ThemeSampleSheet<Sample: View, Unlock: View>: View {
     @Environment(\.dynamicTypeSize) private var size
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
-    private var mode: ColorScheme { selection ?? initial }
-    private var unchanged: Bool { saved.id == item.id && mode == initial }
+    private var mode: ColorScheme { item.fixedScheme ?? selection ?? initial }
+    private var editableCopy: Bool { item.fixedScheme != nil && item.customID != nil }
+    private var unchanged: Bool {
+        saved.id == item.id && (item.fixedScheme != nil || mode == initial)
+    }
     private var caption: String {
+        if item.fixedScheme != nil { return "Fixed colors" }
         let appearance = mode == .dark ? "Dark" : "Light"
         return followsSystem && mode == initial ? appearance + " · Match System" : appearance
     }
@@ -76,7 +80,7 @@ struct ThemeSampleSheet<Sample: View, Unlock: View>: View {
                 }
             }
             .sheet(isPresented: $editing) {
-                ThemeCopyEditor(source: item, mode: mode, finish: finish, save: { choice in
+                ThemeCopyEditor(source: item, mode: mode, finish: finish, editingExisting: editableCopy, save: { choice in
                     editing = false
                     apply(choice, mode)
                 }, preview: preview)
@@ -100,7 +104,7 @@ struct ThemeSampleSheet<Sample: View, Unlock: View>: View {
 
     private var editButton: some View {
         Button { editing = true } label: {
-            Text("Customize").font(.headline)
+            Text(editableCopy ? "Edit" : "Customize").font(.headline)
                 .padding(s.l)
                 .foregroundStyle(c.textPrimary)
                 .background(c.surfaceFocus, in: Capsule())

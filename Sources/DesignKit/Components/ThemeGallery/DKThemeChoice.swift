@@ -8,6 +8,27 @@ public struct DKThemeChoice: Identifiable {
     var overrides: ThemeOverrides?
     public var id: String { customID?.uuidString ?? (overrides == nil ? base.id : "unsaved") }
     public var displayName: String { name ?? base.displayName }
+    var fixedScheme: ColorScheme? { overrides?.fixedScheme }
+
+    /// Capture the resolved anchors, including any the user left untouched.
+    /// A missing anchor must never be supplied by the opposite appearance.
+    func fixedCopy(for mode: ColorScheme, finish: SurfaceFinish) -> DKThemeChoice {
+        var result = self
+        var snapshot = overrides ?? ThemeOverrides()
+        let resolved = resolve(mode, finish).colors
+        var colors = mode == .dark ? dark : light
+        colors.background = resolved.background
+        colors.surface = resolved.surfaceFocus
+        colors.textPrimary = resolved.textPrimary
+        colors.textSecondary = resolved.textSecondary
+        colors.accentPrimary = resolved.accentPrimary
+        snapshot.colors = colors
+        snapshot.darkColors = nil
+        snapshot.fixedScheme = mode
+        result.overrides = snapshot
+        return result
+    }
+
     var light: ThemeColorOverrides { overrides?.colors ?? ThemeColorOverrides() }
     var dark: ThemeColorOverrides { overrides?.darkColors ?? light }
 

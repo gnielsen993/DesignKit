@@ -5,6 +5,7 @@ struct ThemeCopyEditor<Sample: View>: View {
     let source: DKThemeChoice
     let mode: ColorScheme
     let finish: SurfaceFinish
+    var editingExisting = false
     let save: (DKThemeChoice) -> Void
     @ViewBuilder let preview: (Theme) -> Sample
     @Environment(\.dismiss) private var dismiss
@@ -63,7 +64,10 @@ struct ThemeCopyEditor<Sample: View>: View {
                         intensityControl.padding(.vertical, s.s)
                     }
                     VStack(alignment: .leading, spacing: 0) {
-                        Text(mode == .dark ? "Dark colors" : "Light colors").font(.headline)
+                        Text("Colors").font(.headline)
+                        Text("These colors stay the same in light and dark mode.")
+                            .font(.subheadline).foregroundStyle(.secondary)
+                            .fixedSize(horizontal: false, vertical: true)
                         row("Accent", $changes.accentPrimary, c.accentPrimary)
                         DKRule(theme: original)
                         row("Background", $changes.background, c.background)
@@ -83,15 +87,17 @@ struct ThemeCopyEditor<Sample: View>: View {
                 }.padding(s.l)
             }
             .scrollDismissesKeyboard(.interactively)
-            .navigationTitle("Custom").navigationBarTitleDisplayMode(.inline)
+            .navigationTitle(editingExisting ? "Edit Theme" : "Custom").navigationBarTitleDisplayMode(.inline)
+            .onAppear { if editingExisting && name.isEmpty { name = source.displayName } }
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } }
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Save and apply") {
-                        var choice = draft
+                        var choice = draft.fixedCopy(for: mode, finish: finish)
                         let title = name.trimmingCharacters(in: .whitespacesAndNewlines)
-                        choice.name = String((title.isEmpty ? "My " + source.displayName : title).prefix(32))
-                        choice.customID = UUID()
+                        let fallback = editingExisting ? source.displayName : "My " + source.displayName
+                        choice.name = String((title.isEmpty ? fallback : title).prefix(32))
+                        if !editingExisting { choice.customID = UUID() }
                         save(choice)
                     }.disabled(!canSave)
                 }

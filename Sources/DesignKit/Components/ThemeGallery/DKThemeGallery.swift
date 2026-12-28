@@ -76,7 +76,7 @@ public struct DKThemeGallery<Sample: View, Unlock: View, Controls: View>: View {
         self.content = content
     }
 
-    private var appearance: ColorScheme { manager.resolvedScheme(using: scheme) }
+    private var appearance: ColorScheme { manager.builtInScheme(using: scheme) }
     private var saved: DKThemeChoice {
         if let custom = manager.customThemes.first(where: { $0.id == manager.activeCustomThemeID }) {
             return DKThemeChoice(custom)
@@ -223,7 +223,7 @@ public struct DKThemeGallery<Sample: View, Unlock: View, Controls: View>: View {
             }
         }
             .sheet(item: $editor) { source in
-                ThemeCopyEditor(source: source, mode: appearance, finish: manager.surfaceFinish,
+                ThemeCopyEditor(source: source, mode: source.fixedScheme ?? appearance, finish: manager.surfaceFinish,
                     save: { choice in
                         apply(choice, appearance)
                         editor = nil
@@ -242,7 +242,13 @@ public struct DKThemeGallery<Sample: View, Unlock: View, Controls: View>: View {
             .alert("Delete saved theme?", isPresented: showing($deletion), presenting: deletion) { item in
                 Button("Delete", role: .destructive) { manager.deleteCustomTheme(id: item.id) }
                 Button("Cancel", role: .cancel) {}
-            } message: { item in Text("Removes “" + item.name + "” from Saved. Your current colors stay in place.") }
+            } message: { item in
+                if item.id == manager.activeCustomThemeID {
+                    Text("Delete “" + item.name + "” and switch to " + manager.preset.displayName + "?")
+                } else {
+                    Text("Delete “" + item.name + "” from your saved themes?")
+                }
+            }
     }
 
     private var customToolbar: some ToolbarContent {
@@ -262,17 +268,12 @@ public struct DKThemeGallery<Sample: View, Unlock: View, Controls: View>: View {
 
     private func apply(_ choice: DKThemeChoice, _ mode: ColorScheme) {
         guard allowed(choice) else { return }
-        let target = manager.mode.applying(mode, current: appearance)
-        if target != manager.mode { manager.mode = target }
-        if let id = choice.customID, let overrides = choice.overrides {
-            if let existing = manager.customThemes.first(where: { $0.id == id }) {
-                manager.applyCustomTheme(existing)
-            } else {
-                let copy = CustomTheme(id: id, name: choice.displayName,
-                                       basePresetID: choice.base.rawValue, overrides: overrides)
-                manager.customThemes.append(copy)
-                manager.applyCustomTheme(copy)
-            }
+        if choice.fixedScheme == nil {
+            let target = manager.mode.applying(mode, current: appearance)
+            if target != manager.mode { manager.mode = target }
+        }
+        if choice.customID != nil {
+            manager.saveAndApply(choice)
         } else if choice.overrides == nil {
             manager.preset = choice.base
             manager.resetOverrides()
@@ -314,7 +315,7 @@ public struct DKThemeGallery<Sample: View, Unlock: View, Controls: View>: View {
         }
         .buttonStyle(.plain)
         .accessibilityLabel(item.displayName + " theme" + (allowed(item) ? "" : ", locked"))
-        .accessibilityHint("Preview light and dark appearances")
+        .accessibilityHint(item.fixedScheme == nil ? "Preview light and dark appearances" : "Preview saved colors")
         .accessibilityAddTraits(saved.id == item.id ? .isSelected : [])
         .contextMenu {
             if item.customID != nil {

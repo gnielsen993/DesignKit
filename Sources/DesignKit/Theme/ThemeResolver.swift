@@ -7,6 +7,7 @@ public enum ThemeResolver {
         overrides: ThemeOverrides? = nil,
         finish: SurfaceFinish = .standard
     ) -> Theme {
+        let scheme = overrides?.fixedScheme ?? scheme
         let palette = scheme == .dark ? overrides?.darkColors ?? overrides?.colors : overrides?.colors
         let baseColors = Palette.colors(for: preset, scheme: scheme)
 

@@ -22,32 +22,38 @@ struct AppearanceComparison<Sample: View>: View {
             let scale = max(0, min((space.size.width - 2 * reach) / 360, space.size.height / 480, 0.76))
             let width = 360 * scale
             let height = 480 * scale
-            ComparisonReveal(
-                share: drag ?? start, pressed: drag != nil,
-                width: width, height: height, scale: scale, theme: day,
-                dark: scene(night, .dark, scale), light: scene(day, .light, scale)
-            )
-            .animation(reduceMotion ? nil : .easeInOut(duration: day.motion.slow), value: mode)
-            .animation(drag == nil && !reduceMotion ? .easeInOut(duration: day.motion.slow) : nil,
-                       value: drag == nil)
-            .padding(.horizontal, reach)
-            .contentShape(Rectangle())
-            .gesture(gesture(width: width, height: height))
-            .accessibilityElement(children: .ignore)
-            .accessibilityLabel("Theme appearance")
-            .accessibilityValue(mode == .light ? "Light" : "Dark")
-            .accessibilityHint("Double tap to switch, or adjust to choose an appearance.")
-            .accessibilityAction { mode = opposite }
-            .accessibilityAdjustableAction { adjustment in
-                switch adjustment {
-                case .increment: mode = .light
-                case .decrement: mode = .dark
-                @unknown default: break
+            if let fixed = item.fixedScheme {
+                scene(fixed == .dark ? night : day, fixed, scale)
+                    .clipShape(RoundedRectangle(cornerRadius: day.radii.sheet * scale))
+                    .frame(width: space.size.width, height: space.size.height)
+            } else {
+                ComparisonReveal(
+                    share: drag ?? start, pressed: drag != nil,
+                    width: width, height: height, scale: scale, theme: day,
+                    dark: scene(night, .dark, scale), light: scene(day, .light, scale)
+                )
+                .animation(reduceMotion ? nil : .easeInOut(duration: day.motion.slow), value: mode)
+                .animation(drag == nil && !reduceMotion ? .easeInOut(duration: day.motion.slow) : nil,
+                           value: drag == nil)
+                .padding(.horizontal, reach)
+                .contentShape(Rectangle())
+                .gesture(gesture(width: width, height: height))
+                .accessibilityElement(children: .ignore)
+                .accessibilityLabel("Theme appearance")
+                .accessibilityValue(mode == .light ? "Light" : "Dark")
+                .accessibilityHint("Double tap to switch, or adjust to choose an appearance.")
+                .accessibilityAction { mode = opposite }
+                .accessibilityAdjustableAction { adjustment in
+                    switch adjustment {
+                    case .increment: mode = .light
+                    case .decrement: mode = .dark
+                    @unknown default: break
+                    }
                 }
+                .sensoryFeedback(.selection, trigger: mode)
+                .environment(\.layoutDirection, .leftToRight)
+                .frame(width: space.size.width, height: space.size.height)
             }
-            .sensoryFeedback(.selection, trigger: mode)
-            .environment(\.layoutDirection, .leftToRight)
-            .frame(width: space.size.width, height: space.size.height)
         }
     }
 

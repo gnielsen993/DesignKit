@@ -31,8 +31,10 @@ public struct CustomTheme: Identifiable {
         let basePreset = ThemePreset(rawValue: basePresetID) ?? .forest
         let baseTheme = PresetCatalog.theme(for: basePreset)
 
-        let light = applied(to: baseTheme.light)
-        let dark = applied(to: baseTheme.dark, dark: true)
+        let day = applied(to: baseTheme.light)
+        let night = applied(to: baseTheme.dark, dark: true)
+        let light = overrides.fixedScheme == .dark ? night : day
+        let dark = overrides.fixedScheme == .light ? day : night
 
         return PresetTheme(
             id: "custom:\(id.uuidString)",

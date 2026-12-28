@@ -36,7 +36,9 @@ public final class ThemeManager: ObservableObject {
 
     /// Non-nil while a saved custom is applied and its anchors haven't been
     /// manually changed since. Lets the picker highlight the active saved chip.
-    @Published public var activeCustomThemeID: UUID?
+    @Published public var activeCustomThemeID: UUID? {
+        didSet { storage.saveActiveCustomID(activeCustomThemeID) }
+    }
 
     private let storage: ThemeStorage
     private var isApplyingCustom = false
@@ -56,14 +58,20 @@ public final class ThemeManager: ObservableObject {
                 try? ThemeBackupCodec.encodeJSON(.init(mode: .system, preset: base, overrides: value))
             }
             if let snapshot = encoded(overrides) {
-                activeCustomThemeID = customThemes.last {
+                let matching = customThemes.filter {
                     $0.basePresetID == base.rawValue && encoded($0.overrides) == snapshot
-                }?.id
+                }
+                let storedID = storage.loadActiveCustomID()
+                activeCustomThemeID = matching.first { $0.id == storedID }?.id ?? matching.last?.id
             }
         }
     }
 
     public func resolvedScheme(using systemScheme: ColorScheme) -> ColorScheme {
+        overrides?.fixedScheme ?? builtInScheme(using: systemScheme)
+    }
+
+    func builtInScheme(using systemScheme: ColorScheme) -> ColorScheme {
         switch mode {
         case .system: systemScheme
         case .light: .light
@@ -78,7 +86,7 @@ public final class ThemeManager: ObservableObject {
     public func theme(using systemScheme: ColorScheme, overrides: ThemeOverrides?) -> Theme {
         Theme.resolve(
             preset: preset,
-            scheme: resolvedScheme(using: systemScheme),
+            scheme: builtInScheme(using: systemScheme),
             overrides: overrides,
             finish: surfaceFinish
         )
@@ -139,6 +147,7 @@ public final class ThemeManager: ObservableObject {
         } else {
             overrides = ThemeOverrides(
                 colors: current,
+                fixedScheme: overrides?.fixedScheme,
                 typography: overrides?.typography,
                 spacing: overrides?.spacing,
                 radii: overrides?.radii,
@@ -179,12 +188,29 @@ public final class ThemeManager: ObservableObject {
         activeCustomThemeID = custom.id
     }
 
-    /// Delete a saved custom theme. If it was the active one, clears the active flag.
-    public func deleteCustomTheme(id: UUID) {
-        customThemes.removeAll { $0.id == id }
-        if activeCustomThemeID == id {
-            activeCustomThemeID = nil
+    /// Persist an editor commit. A preview never writes to the collection.
+    func saveAndApply(_ choice: DKThemeChoice) {
+        guard let id = choice.customID, let overrides = choice.overrides else { return }
+        if let index = customThemes.firstIndex(where: { $0.id == id }) {
+            var updated = customThemes[index]
+            updated.name = choice.displayName
+            updated.overrides = overrides
+            customThemes[index] = updated
+            applyCustomTheme(updated)
+        } else {
+            let copy = CustomTheme(id: id, name: choice.displayName,
+                                   basePresetID: choice.base.rawValue, overrides: overrides)
+            customThemes.append(copy)
+            applyCustomTheme(copy)
         }
+    }
+
+    /// Clearing only the identity lets the picker recreate an unnamed copy.
+    /// The current preset already identifies the saved theme’s underlying palette.
+    public func deleteCustomTheme(id: UUID) {
+        guard customThemes.contains(where: { $0.id == id }) else { return }
+        if activeCustomThemeID == id { resetOverrides() }
+        customThemes.removeAll { $0.id == id }
     }
 
     /// Rename an existing saved custom theme.

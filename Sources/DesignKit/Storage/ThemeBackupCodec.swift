@@ -44,6 +44,8 @@ public struct ThemeBackupConfiguration {
 }
 
 public struct ThemeOverridesPayload: Codable {
+    /// Optional for schema 1 archives created before single-appearance copies.
+    public var fixedDark: Bool?
     public var colors: ThemeColorOverridesPayload?
     public var darkColors: ThemeColorOverridesPayload?
     public var spacing: SpacingOverridesPayload?
@@ -54,6 +56,7 @@ public struct ThemeOverridesPayload: Codable {
     public init(
         colors: ThemeColorOverridesPayload? = nil,
         darkColors: ThemeColorOverridesPayload? = nil,
+        fixedDark: Bool? = nil,
         spacing: SpacingOverridesPayload? = nil,
         radii: RadiusOverridesPayload? = nil,
         motion: MotionOverridesPayload? = nil,
@@ -61,6 +64,7 @@ public struct ThemeOverridesPayload: Codable {
     ) {
         self.colors = colors
         self.darkColors = darkColors
+        self.fixedDark = fixedDark
         self.spacing = spacing
         self.radii = radii
         self.motion = motion
@@ -363,6 +367,7 @@ public enum ThemeBackupCodec {
         return ThemeOverridesPayload(
             colors: colorsPayload,
             darkColors: darkPayload,
+            fixedDark: overrides.fixedScheme.map { $0 == .dark },
             spacing: spacingPayload,
             radii: radiiPayload,
             motion: motionPayload,
@@ -446,6 +451,7 @@ public enum ThemeBackupCodec {
         return ThemeOverrides(
             colors: try payload.colors.map(decodeColors),
             darkColors: try payload.darkColors.map(decodeColors),
+            fixedScheme: payload.fixedDark.map { $0 ? .dark : .light },
             spacing: spacing,
             radii: radii,
             motion: motion,
