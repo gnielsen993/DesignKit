@@ -1,6 +1,18 @@
 #if os(iOS)
 import SwiftUI
 
+/// Presentation hooks for apps that supply their own theme list. Applying a
+/// selection and confirming destructive changes stay inside the gallery.
+@MainActor
+public struct ThemeGalleryActions {
+    public let current: DKThemeChoice
+    public let saved: [DKThemeChoice]
+    public let preview: (DKThemeChoice) -> Void
+    public let create: () -> Void
+    public let rename: (DKThemeChoice) -> Void
+    public let delete: (DKThemeChoice) -> Void
+}
+
 /// The host supplies an inert scene, access policy, and the upgrade route.
 /// Opening a sample only creates local state. Apply is the sole commit point.
 public struct DKThemeGallery<Sample: View, Unlock: View, Controls: View>: View {
@@ -18,7 +30,8 @@ public struct DKThemeGallery<Sample: View, Unlock: View, Controls: View>: View {
     private let canCustomize: Bool
     private let preview: (Theme) -> Sample
     private let unlock: (String) -> Unlock
-    private let controls: () -> Controls
+    private let content: (ThemeGalleryActions) -> Controls
+    private var defaultLayout = false
     private let fullScreenTitle: String?
     private let families: [ThemeGalleryFamily]
     private let previous: ThemePreset?
@@ -35,6 +48,21 @@ public struct DKThemeGallery<Sample: View, Unlock: View, Controls: View>: View {
                 @ViewBuilder preview: @escaping (Theme) -> Sample,
                 @ViewBuilder unlock: @escaping (String) -> Unlock,
                 @ViewBuilder controls: @escaping () -> Controls) {
+        self.init(manager: manager, fullScreenTitle: fullScreenTitle, families: families,
+                  previous: previous, artwork: artwork, canApply: canApply, canCustomize: canCustomize,
+                  didApply: didApply, preview: preview, unlock: unlock, content: { _ in controls() })
+        defaultLayout = true
+    }
+
+    /// Replace only the browsing surface. Hosts own layout and access affordances.
+    public init(manager: ThemeManager, fullScreenTitle: String? = nil,
+                families: [ThemeGalleryFamily]? = nil, previous: ThemePreset? = nil,
+                artwork: @escaping (Theme) -> AnyView? = { _ in nil },
+                canApply: @escaping (ThemePreset) -> Bool,
+                canCustomize: Bool, didApply: @escaping () -> Void,
+                @ViewBuilder preview: @escaping (Theme) -> Sample,
+                @ViewBuilder unlock: @escaping (String) -> Unlock,
+                @ViewBuilder content: @escaping (ThemeGalleryActions) -> Controls) {
         self.manager = manager
         self.fullScreenTitle = fullScreenTitle
         self.families = families ?? ThemeGalleryFamily.standard
@@ -45,7 +73,7 @@ public struct DKThemeGallery<Sample: View, Unlock: View, Controls: View>: View {
         self.didApply = didApply
         self.preview = preview
         self.unlock = unlock
-        self.controls = controls
+        self.content = content
     }
 
     private var appearance: ColorScheme { manager.resolvedScheme(using: scheme) }
@@ -130,10 +158,24 @@ public struct DKThemeGallery<Sample: View, Unlock: View, Controls: View>: View {
         }
     }
 
-    private var gallery: some View {
+    private var actions: ThemeGalleryActions {
+        ThemeGalleryActions(current: saved, saved: copies, preview: { present($0) },
+                            create: { if canCustomize { editor = saved } },
+                            rename: { choice in
+                                guard let copy = custom(choice) else { return }
+                                title = copy.name
+                                rename = copy
+                            }, delete: { deletion = custom($0) })
+    }
+
+    private func custom(_ choice: DKThemeChoice) -> CustomTheme? {
+        manager.customThemes.first { $0.id == choice.customID }
+    }
+
+    private var standardGallery: some View {
         ScrollViewReader { scroll in
             VStack(spacing: s.s) {
-                controls()
+                content(actions)
                 HStack(spacing: s.s) {
                     Menu {
                         if !copies.isEmpty { Button("Saved") { scroll.scrollTo("Saved", anchor: .top) } }
@@ -169,6 +211,17 @@ public struct DKThemeGallery<Sample: View, Unlock: View, Controls: View>: View {
             .foregroundStyle(host.colors.textPrimary)
             .tint(host.colors.textPrimary)
             .background(host.colors.background.ignoresSafeArea())
+        }
+    }
+
+    private var gallery: some View {
+        Group {
+            if defaultLayout {
+                standardGallery
+            } else {
+                content(actions)
+            }
+        }
             .sheet(item: $editor) { source in
                 ThemeCopyEditor(source: source, mode: appearance, finish: manager.surfaceFinish,
                     save: { choice in
@@ -177,13 +230,8 @@ public struct DKThemeGallery<Sample: View, Unlock: View, Controls: View>: View {
                     }, preview: preview)
             }
             .toolbar {
-                ToolbarItem(placement: .topBarTrailing) {
-                    if canCustomize {
-                        Button("Custom") { editor = saved }
-                            .accessibilityHint("Create a copy of the current theme")
-                    } else {
-                        unlock("Custom").fixedSize()
-                    }
+                if defaultLayout {
+                    customToolbar
                 }
             }
             .alert("Rename theme", isPresented: showing($rename), presenting: rename) { item in
@@ -195,6 +243,16 @@ public struct DKThemeGallery<Sample: View, Unlock: View, Controls: View>: View {
                 Button("Delete", role: .destructive) { manager.deleteCustomTheme(id: item.id) }
                 Button("Cancel", role: .cancel) {}
             } message: { item in Text("Removes “" + item.name + "” from Saved. Your current colors stay in place.") }
+    }
+
+    private var customToolbar: some ToolbarContent {
+        ToolbarItem(placement: .topBarTrailing) {
+            if canCustomize {
+                Button("Custom") { actions.create() }
+                    .accessibilityHint("Create a copy of the current theme")
+            } else {
+                unlock("Custom").fixedSize()
+            }
         }
     }
 
@@ -259,9 +317,9 @@ public struct DKThemeGallery<Sample: View, Unlock: View, Controls: View>: View {
         .accessibilityHint("Preview light and dark appearances")
         .accessibilityAddTraits(saved.id == item.id ? .isSelected : [])
         .contextMenu {
-            if let copy = manager.customThemes.first(where: { $0.id == item.customID }) {
-                Button("Rename") { title = copy.name; rename = copy }
-                Button("Delete", role: .destructive) { deletion = copy }
+            if item.customID != nil {
+                Button("Rename") { actions.rename(item) }
+                Button("Delete", role: .destructive) { actions.delete(item) }
             }
         }
     }

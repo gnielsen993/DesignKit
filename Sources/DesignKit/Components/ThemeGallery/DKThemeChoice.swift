@@ -1,15 +1,19 @@
 import SwiftUI
 
 /// A draft does not mutate the manager until the host accepts it.
-struct DKThemeChoice: Identifiable {
-    let base: ThemePreset
+public struct DKThemeChoice: Identifiable {
+    public let base: ThemePreset
     var name: String?
-    var customID: UUID?
+    public internal(set) var customID: UUID?
     var overrides: ThemeOverrides?
-    var id: String { customID?.uuidString ?? (overrides == nil ? base.id : "unsaved") }
-    var displayName: String { name ?? base.displayName }
+    public var id: String { customID?.uuidString ?? (overrides == nil ? base.id : "unsaved") }
+    public var displayName: String { name ?? base.displayName }
     var light: ThemeColorOverrides { overrides?.colors ?? ThemeColorOverrides() }
     var dark: ThemeColorOverrides { overrides?.darkColors ?? light }
+
+    public init(_ preset: ThemePreset) {
+        self.init(base: preset)
+    }
 
     init(base: ThemePreset, overrides: ThemeOverrides? = nil, name: String? = nil, id: UUID? = nil) {
         self.base = base
@@ -23,7 +27,7 @@ struct DKThemeChoice: Identifiable {
                   overrides: custom.overrides, name: custom.name, id: custom.id)
     }
 
-    func resolve(_ mode: ColorScheme, _ finish: SurfaceFinish) -> Theme {
+    public func resolve(_ mode: ColorScheme, _ finish: SurfaceFinish) -> Theme {
         Theme.resolve(preset: base, scheme: mode, overrides: overrides, finish: finish)
     }
 
